@@ -76,6 +76,12 @@
 
 <section>
   <h2>2. 通常枠</h2>
+  <label>★4の合計（選ぶと ★3・★2 が自動で入ります）</label>
+  <div class="seg" id="s4Seg">
+    <label><input type="radio" name="star4Target" value="5"><span>★4 5%<br><small>★3 35%／★2 60%</small></span></label>
+    <label><input type="radio" name="star4Target" value="7"><span>★4 7%<br><small>★3 35%／★2 58%</small></span></label>
+    <label><input type="radio" name="star4Target" value="" checked><span>指定なし</span></label>
+  </div>
   <div class="presets btns">
     <button type="button" data-preset="normal" data-target="normal">通常★4 106体</button>
     <button type="button" data-preset="legend" data-target="normal">レジェンダリー 145体</button>
@@ -174,7 +180,7 @@
   function blank(){
     return { bannerName:"", endsAt:"", type:"single", ticketPulls:"10",
       normal:[], gOn:"no", gOutOf:"", gSlots:"", guarantee:[], steps:[], stepLoop:true,
-      exPool:"normal", excluded:"", img:"no", memo:"" };
+      exPool:"normal", excluded:"", img:"no", memo:"", star4Target:"" };
   }
   function load(){ try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
@@ -226,6 +232,12 @@
     var head = ok ? "合計 " + fmt(t.total,5) + "%　OK" :
       (t.incomplete ? "未入力の欄があります（合計 " + fmt(t.total,5) + "%）" :
        "合計 " + fmt(t.total,5) + "%　100%と " + (diff>0?"+":"") + fmt(diff,5) + "% ずれています");
+    var tgt = list === "normal" ? num(state.star4Target) : NaN;
+    if (isFinite(tgt) && Math.abs(t.by[4] - tgt) > TOL){
+      ok = false;
+      head = "★4の合計が " + fmt(t.by[4],5) + "%（選んだ型は " + tgt + "%）";
+      el.className = "total ng";
+    }
     var detail = "★4 " + fmt(t.by[4],5) + "%　★3 " + fmt(t.by[3],5) + "%　★2 " + fmt(t.by[2],5) + "%" + (t.by[0] ? "　その他 " + fmt(t.by[0],5) + "%" : "");
     el.innerHTML = head + "<small>" + detail + (ok ? "" : "<br>数字の読み間違い（桁・似た数字）がないか確認してください") + "</small>";
   }
@@ -234,6 +246,14 @@
     state[list].push(p ? { category:p.category, rate:p.rate, count:String(p.count), newest:p.newest, oldest:p.oldest, names:"" }
                        : { category:"注目キャラ", rate:"", count:"", newest:"", oldest:"", names:"" });
     save(); renderRows(list); renderTotal(list);
+  }
+
+  // ★4の合計（5% / 7%）を選んだら、★3・★2を標準プールの型で入れ直す（学長指定の型 2026-11-29）
+  function applyStarPattern(v){
+    state.normal = state.normal.filter(function(r){ return r.category !== "★3" && r.category !== "★2"; });
+    state.normal.push({ category:"★3", rate:PRESETS.s3.rate, count:"14", newest:"", oldest:"", names:"" });
+    state.normal.push({ category:"★2", rate: v === "5" ? PRESETS.s2b.rate : PRESETS.s2.rate, count:"19", newest:"", oldest:"", names:"" });
+    save(); renderRows("normal"); renderTotal("normal");
   }
 
   // ===== ステップ =====
@@ -264,7 +284,7 @@
     ["bannerName","endsAt","ticketPulls","gOutOf","gSlots","excluded","memo"].forEach(function(k){ $(k).value = state[k] || ""; });
     $("exPool").value = state.exPool || "normal";
     $("stepLoop").checked = state.stepLoop !== false;
-    setRadio("type", state.type); setRadio("gOn", state.gOn); setRadio("img", state.img);
+    setRadio("type", state.type); setRadio("gOn", state.gOn); setRadio("img", state.img); setRadio("star4Target", state.star4Target || "");
     renderRows("normal"); renderRows("guarantee"); renderSteps();
     renderTotal("normal"); renderTotal("guarantee");
     applyVisibility();
@@ -285,7 +305,11 @@
   });
   document.addEventListener("change", function(e){
     var t = e.target;
-    if (t.type === "radio"){ state[t.name] = t.value; save(); applyVisibility(); return; }
+    if (t.type === "radio"){
+      state[t.name] = t.value; save(); applyVisibility();
+      if (t.name === "star4Target" && t.value){ applyStarPattern(t.value); }
+      return;
+    }
     if (t.id === "stepLoop"){ state.stepLoop = t.checked; save(); return; }
     if (t.id === "exPool"){ state.exPool = t.value; save(); return; }
     var item = t.closest(".item");
@@ -316,11 +340,13 @@
   function check(list){
     var t = totals(list);
     return { total: Number(t.total.toFixed(7)), star4: Number(t.by[4].toFixed(7)), star3: Number(t.by[3].toFixed(7)), star2: Number(t.by[2].toFixed(7)),
-             ok: state[list].length > 0 && !t.incomplete && Math.abs(t.total - 100) <= TOL };
+             ok: state[list].length > 0 && !t.incomplete && Math.abs(t.total - 100) <= TOL &&
+                 !(list === "normal" && isFinite(num(state.star4Target)) && Math.abs(t.by[4] - num(state.star4Target)) > TOL) };
   }
   function buildJson(){
     var j = { schema:"bounty-rates/v1", createdAt:new Date().toISOString(),
       bannerName: state.bannerName, endsAt: state.endsAt, type: state.type,
+      star4Target: state.star4Target ? num(state.star4Target) : null,
       ticketPulls: state.type === "ticket" ? num(state.ticketPulls) : null,
       normal: { rows: rowsOut("normal"), check: check("normal") },
       guarantee: state.gOn === "yes" ? { enabled:true, slots:num(state.gSlots), outOf:num(state.gOutOf), rows: rowsOut("guarantee"), check: check("guarantee") } : { enabled:false },
