@@ -61,8 +61,10 @@ def background(c,c2):
     return im
 def topbar(im,label,c1,c2):
     d=ImageDraw.Draw(im)
-    d.polygon([(52,58),(86,44),(120,58),(86,72)],fill=WHITE); d.rectangle([66,62,106,80],fill=WHITE)
-    d.text((134,38),'バウンティ大学',font=noto(38,'Black'),fill=WHITE)
+    lg=Image.open('brand/logo-mark.png').convert('RGB').resize((64,64),Image.LANCZOS)
+    lm=Image.new('L',(64,64),0); ImageDraw.Draw(lm).rounded_rectangle([0,0,63,63],14,fill=255)
+    im.paste(lg,(48,33),lm); d=ImageDraw.Draw(im)
+    d.text((126,38),'バウンティ大学',font=noto(38,'Black'),fill=WHITE)
     lf=noto(30,'Bold'); lw=int(d.textlength(label,font=lf))+60
     pill=hgrad(lw,58,c1,c2).convert('RGBA'); m=Image.new('L',(lw,58),0); ImageDraw.Draw(m).rounded_rectangle([0,0,lw,58],29,fill=255)
     pill.putalpha(m); im.alpha_composite(pill,(W-52-lw,36))
@@ -79,10 +81,18 @@ def face_box(im,fp,x,y,S,c1,c2,r=40):
     fi=Image.open(fp).convert('RGB').resize((S,S),Image.LANCZOS)
     mk=Image.new('L',(S,S),0); ImageDraw.Draw(mk).rounded_rectangle([0,0,S,S],r,fill=255)
     im.paste(fi,(x,y),mk)
-def chara(name,attr,style,score,comment,no,face,out):
+ICOLOR={'赤':'red','青':'blue','緑':'green','白':'white','黒':'black'}
+ISTYLE={'AT':'attacker','GT':'getter','DF':'defender'}
+def chara(name,attr,style,score,comment,no,face,out,icon_style=None):
     c=ATTR[attr]; T=tier(score); t1,t2=TIERC[T]
     im=background(c,t2); topbar(im,f'今日の1キャラ  No.{no:03d}',t1,t2)
     face_box(im,face,84,150,500,c,t2)
+    ist=icon_style or (style if style in ISTYLE else None)
+    if ist:
+        ic=Image.open(f'brand/icon-{ICOLOR[attr]}-{ISTYLE[ist]}.png').convert('RGBA'); ic=ic.resize((150,int(150*ic.height/ic.width)),Image.LANCZOS)
+        sh=Image.new('RGBA',im.size,(0,0,0,0)); sm=ic.split()[3].point(lambda v:int(v*0.6))
+        blk=Image.new('RGBA',ic.size,(0,0,0,255)); blk.putalpha(sm); sh.alpha_composite(blk,(484,550)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+        im.alpha_composite(ic,(476,540))
     d=ImageDraw.Draw(im)
     # right column
     cx=640; cw=380

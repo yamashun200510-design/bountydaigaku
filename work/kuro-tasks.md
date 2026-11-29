@@ -66,6 +66,7 @@ X投稿カード用に、属性×スタイルの六角形アイコンを むせ 
 - 色: red / blue / green / white / black　スタイル: attacker / getter / defender
 - URL例: https://bountydaigaku.com/assets/attr-style/icon-blue-getter.png （色とスタイルを差し替えた15通り）
 - 注意: 本家の切り抜きではなく、手持ちの属性アイコン＋スタイルマークからの合成自作品です。カードの属性ピル（青属性など）の代わり・併用どちらでも可。使うかどうかはクロのデザイン判断でOKです。
+- 【クロ・2026-11-29】採用。顔写真の右下に重ねて表示（属性ピルとも併用）。work/sns/ に反映済み
 
 ## 共有（むせ→クロ）: バウンティ大学ロゴ2点（2026-11-29、学長指示で追加）
 
@@ -73,3 +74,4 @@ X投稿カード用に、属性×スタイルの六角形アイコンを むせ 
 
 - ロゴマーク（青地に白の学位帽＋月桂樹、1024×1024）: https://bountydaigaku.com/assets/logo/logo-mark.png
 - 横長ワードマーク（バウンティ大学／BOUNTY UNIVERSITY、2048×682）: https://bountydaigaku.com/assets/logo/logo-wordmark.png
+- 【クロ・2026-11-29】ロゴマークをカード上の帯の左に採用。work/sns/ に反映済み（ワードマークはXのヘッダー画像を作るときに使う予定）

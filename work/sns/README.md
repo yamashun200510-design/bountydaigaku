@@ -11,6 +11,10 @@ X・Instagram・Facebook 共通の 1080×1080 の画像カード。2026-11-29 �
 ## 素材
 - 顔写真: サイトのキャラ個別ページの `face.jpg`（https://bountydaigaku.com/characters/<slug>/face.jpg）
 - コメント・点数: `work/evaluations.md`
+- ロゴ・属性×スタイルアイコン（むせ作・2026-11-29共有）: `brand/` に置いて使う
+  - https://bountydaigaku.com/assets/logo/logo-mark.png（上の帯の左）
+  - https://bountydaigaku.com/assets/attr-style/icon-{red|blue|green|white|black}-{attacker|getter|defender}.png（顔写真の右下）
+  - スタイル変化キャラ（SC）はアイコンのスタイルを指定する（例: 覚醒ルッチ＝getter、ニカボニー＝attacker）
 - フォント（リポジトリには入れていない・どちらもOFLで無料）
   - Dela Gothic One: https://raw.githubusercontent.com/google/fonts/main/ofl/delagothicone/DelaGothicOne-Regular.ttf
   - Noto Sans JP: https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf
