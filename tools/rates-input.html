@@ -8,7 +8,7 @@
 <style>
   :root{
     --bg:#f4f6fa; --card:#fff; --ink:#1b2333; --sub:#5d6880; --line:#d9dfea;
-    --blue:#1565c0; --ok:#1e8e3e; --okbg:#e6f4ea; --ng:#c62828; --ngbg:#fdecea; --warn:#9a6700;
+    --blue:#1565c0; --ok:#1e8e3e; --okbg:#e6f4ea; --ng:#c62828; --ngbg:#fdecea;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -18,136 +18,138 @@
   header p{margin:4px 0 0;font-size:13px;opacity:.9}
   main{max-width:640px;margin:0 auto;padding:12px}
   section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+  section.table-sec{border-width:2px}
   h2{font-size:17px;margin:0 0 10px}
-  label{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
+  h3{font-size:16px;margin:16px 0 6px;padding-top:12px;border-top:1px dashed var(--line)}
+  h3:first-of-type{border-top:0;padding-top:0}
+  label.l{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
   input[type=text],input[type=number],select,textarea{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  select{font-size:16px}
   textarea{min-height:70px;font-size:16px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .seg{display:flex;gap:8px;flex-wrap:wrap}
-  .seg label{margin:0;flex:1;min-width:30%;text-align:center;border:1px solid var(--line);border-radius:10px;padding:12px 6px;font-size:16px;color:var(--ink);cursor:pointer}
+  .seg label{flex:1;min-width:28%;text-align:center;border:1px solid var(--line);border-radius:10px;padding:12px 6px;font-size:16px;cursor:pointer;background:#fff}
   .seg input{display:none}
-  .seg input:checked+span{font-weight:700}
-  .seg label:has(input:checked){background:#e8f0fe;border-color:var(--blue)}
+  .seg label:has(input:checked){background:#e8f0fe;border-color:var(--blue);font-weight:700}
   .item{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:#fbfcfe}
   .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .item-head strong{font-size:15px}
   .sub{font-size:14px;color:var(--sub);margin-top:6px}
   button{font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
   button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
   button.del{padding:8px 12px;font-size:14px;color:var(--ng)}
-  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .presets button{font-size:14px;padding:10px 10px}
-  .total{margin-top:10px;padding:12px;border-radius:10px;font-weight:700;font-size:17px}
+  .total{margin-top:12px;padding:12px;border-radius:10px;font-weight:700;font-size:17px}
   .total.ok{background:var(--okbg);color:var(--ok)}
   .total.ng{background:var(--ngbg);color:var(--ng)}
   .total small{display:block;font-weight:400;font-size:14px;margin-top:2px}
-  .hidden{display:none}
+  .auto{background:#f1f4f9;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
+  .hidden{display:none !important}
   .out{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
   .out button{flex:1;max-width:210px;font-size:15px;padding:12px 6px}
   #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1b2333;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
   #toast.show{opacity:1}
   .note{font-size:13px;color:var(--sub)}
+  .chk{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:10px}
+  .chk input{width:22px;height:22px}
 </style>
 </head>
 <body>
 <header>
   <h1>提供割合入力（バウンティ大学）</h1>
-  <p>入力は自動で保存されます。最後に下のボタンで むせ に渡してください。</p>
+  <p>上から順に選ぶだけ。入力は自動で保存されます。最後に下のボタンで むせ に渡してください。</p>
 </header>
 <main>
 
 <section>
-  <h2>1. バナー</h2>
-  <label for="bannerName">バナー名（ゲーム内の表示そのまま）</label>
-  <input type="text" id="bannerName" placeholder="例：超バウンティフェス【全世界2.8億DL記念】">
-  <label for="endsAt">終了日時</label>
-  <input type="text" id="endsAt" placeholder="例：2026/12/03 01:59" inputmode="numeric">
-  <label>タイプ</label>
-  <div class="seg" id="typeSeg">
-    <label><input type="radio" name="type" value="single" checked><span>単発型<br><small>1回/11回</small></span></label>
+  <h2>バナー</h2>
+  <label class="l" for="bannerName">バナー名（ゲーム内の表示そのまま）</label>
+  <input type="text" id="bannerName" placeholder="例：チケットガシャ【エメト＆パシフィスタマークⅢ】">
+  <label class="l" for="endsAt">終了日時</label>
+  <input type="text" id="endsAt" placeholder="例：2026/12/03 01:59">
+  <label class="l">タイプ</label>
+  <div class="seg">
+    <label><input type="radio" name="type" value="single"><span>単発型<br><small>1回/11回</small></span></label>
     <label><input type="radio" name="type" value="step"><span>ステップ式</span></label>
     <label><input type="radio" name="type" value="ticket"><span>チケット式</span></label>
   </div>
   <div id="ticketBox" class="hidden">
-    <label for="ticketPulls">チケット1枚で何回？</label>
-    <input type="number" id="ticketPulls" inputmode="numeric" value="10">
+    <label class="l" for="ticketPulls">チケット1枚で何回？</label>
+    <input type="number" id="ticketPulls" inputmode="numeric">
   </div>
 </section>
 
 <section>
-  <h2>2. 通常枠</h2>
-  <label>★4の合計（選ぶと ★3・★2 が自動で入ります）</label>
-  <div class="seg" id="s4Seg">
-    <label><input type="radio" name="star4Target" value="5"><span>★4 5%<br><small>★3 35%／★2 60%</small></span></label>
-    <label><input type="radio" name="star4Target" value="7"><span>★4 7%<br><small>★3 35%／★2 58%</small></span></label>
-    <label><input type="radio" name="star4Target" value="" checked><span>指定なし</span></label>
-  </div>
-  <div class="presets btns">
-    <button type="button" data-preset="normal" data-target="normal">通常★4 106体</button>
-    <button type="button" data-preset="legend" data-target="normal">レジェンダリー 145体</button>
-    <button type="button" data-preset="s3" data-target="normal">★3 標準</button>
-    <button type="button" data-preset="s2" data-target="normal">★2 標準(58%)</button>
-    <button type="button" data-preset="s2b" data-target="normal">★2 (60%)</button>
-  </div>
-  <div id="normalRows"></div>
-  <button type="button" data-add="normal">＋ 区分を追加</button>
-  <div class="total" id="normalTotal"></div>
-</section>
-
-<section>
-  <h2>3. 確定枠</h2>
+  <h2>1. ★4の合計</h2>
   <div class="seg">
-    <label><input type="radio" name="gOn" value="no" checked><span>なし</span></label>
+    <label><input type="radio" name="star4Target" value="5"><span>★4 5%</span></label>
+    <label><input type="radio" name="star4Target" value="7"><span>★4 7%</span></label>
+  </div>
+  <div class="auto" id="autoStars">★4の合計を選ぶと、★3・★2 が自動で入ります。</div>
+</section>
+
+<section>
+  <h2>2. ガチャの種類</h2>
+  <div class="seg">
+    <label><input type="radio" name="kind" value="basic"><span>基本的なガチャ</span></label>
+    <label><input type="radio" name="kind" value="special"><span>特殊なガチャ</span></label>
+  </div>
+  <div id="specialBox" class="hidden">
+    <label class="l">どんな特殊ガチャ？</label>
+    <div class="seg">
+      <label><input type="radio" name="specialKind" value="movie"><span>映画キャラ限定</span></label>
+      <label><input type="radio" name="specialKind" value="attribute"><span>属性限定</span></label>
+      <label><input type="radio" name="specialKind" value="other"><span>その他</span></label>
+    </div>
+    <div id="attrBox" class="hidden">
+      <label class="l">どの属性？（複数可）</label>
+      <div class="seg" id="attrSeg">
+        <label><input type="checkbox" name="attr" value="赤"><span>赤</span></label>
+        <label><input type="checkbox" name="attr" value="青"><span>青</span></label>
+        <label><input type="checkbox" name="attr" value="緑"><span>緑</span></label>
+        <label><input type="checkbox" name="attr" value="黒"><span>黒</span></label>
+        <label><input type="checkbox" name="attr" value="白"><span>白</span></label>
+      </div>
+      <p class="note">属性限定のときは、下の「範囲」のかわりに体数を手で入れてください。</p>
+    </div>
+    <label class="l" for="specialNote">特殊ガチャのメモ（任意）</label>
+    <input type="text" id="specialNote" placeholder="例：FILM RED のキャラだけ">
+  </div>
+</section>
+
+<section class="table-sec" id="tbl-normal"></section>
+
+<section>
+  <h2>確定枠</h2>
+  <p class="note">チケット系・ステップ系で「★4確定」などの枠があるとき。</p>
+  <div class="seg">
+    <label><input type="radio" name="gOn" value="no"><span>なし</span></label>
     <label><input type="radio" name="gOn" value="yes"><span>あり</span></label>
   </div>
-  <div id="gBox" class="hidden">
+  <div id="gHead" class="hidden">
     <div class="row2">
-      <div><label for="gOutOf">何回中</label><input type="number" id="gOutOf" inputmode="numeric" placeholder="例：10"></div>
-      <div><label for="gSlots">何枠</label><input type="number" id="gSlots" inputmode="numeric" placeholder="例：1"></div>
+      <div><label class="l" for="gOutOf">何回中</label><input type="number" id="gOutOf" inputmode="numeric" placeholder="例：10"></div>
+      <div><label class="l" for="gSlots">何枠</label><input type="number" id="gSlots" inputmode="numeric" placeholder="例：1"></div>
     </div>
-    <p class="note">確定枠に出るキャラの表（確定枠だけの提供割合）を入れてください。</p>
-    <div class="presets btns">
-      <button type="button" data-preset="normal" data-target="guarantee">通常★4 106体</button>
-      <button type="button" data-preset="legend" data-target="guarantee">レジェンダリー 145体</button>
-    </div>
-    <div id="guaranteeRows"></div>
-    <button type="button" data-add="guarantee">＋ 区分を追加</button>
-    <div class="total" id="guaranteeTotal"></div>
   </div>
 </section>
+<section class="table-sec hidden" id="tbl-guarantee"></section>
 
 <section id="stepSection" class="hidden">
-  <h2>4. ステップ</h2>
+  <h2>ステップ</h2>
   <div id="stepRows"></div>
   <button type="button" id="addStep">＋ ステップを追加</button>
-  <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:12px">
-    <input type="checkbox" id="stepLoop" checked style="width:22px;height:22px"> 最後のステップの次は STEP1 に戻る（周回）
-  </label>
+  <label class="chk"><input type="checkbox" id="stepLoop"> 最後のステップの次は STEP1 に戻る（周回）</label>
 </section>
 
 <section>
-  <h2>5. 除外キャラ</h2>
-  <p class="note">いつものプールから外れているキャラがいれば。1行に1体。</p>
-  <label for="exPool">どのプールから？</label>
-  <select id="exPool">
-    <option value="normal">通常★4</option>
-    <option value="legend">レジェンダリー</option>
-    <option value="other">その他</option>
-  </select>
-  <label for="excluded">キャラ名</label>
-  <textarea id="excluded" placeholder="例：ひばり（SWORD）"></textarea>
-</section>
-
-<section>
-  <h2>6. その他</h2>
-  <label>バナー画像</label>
+  <h2>その他</h2>
+  <label class="l">バナー画像</label>
   <div class="seg">
     <label><input type="radio" name="img" value="yes"><span>あり</span></label>
-    <label><input type="radio" name="img" value="no" checked><span>なし</span></label>
+    <label><input type="radio" name="img" value="no"><span>なし</span></label>
   </div>
-  <label for="memo">メモ（自由に）</label>
+  <label class="l" for="memo">メモ（自由に）</label>
   <textarea id="memo"></textarea>
-  <div class="btns"><button type="button" id="clearAll" class="del">全部消して最初から</button></div>
+  <div style="margin-top:10px"><button type="button" id="clearAll" class="del">全部消して最初から</button></div>
 </section>
 
 </main>
@@ -162,217 +164,262 @@
 <script>
 (function(){
   "use strict";
-  var KEY = "bountyRatesInputV1";
-  var CATS = ["超レジェンダリー","レジェンダリー","注目キャラ","通常★4","★3","★2","その他"];
-  var STAR = { "超レジェンダリー":4, "レジェンダリー":4, "注目キャラ":4, "通常★4":4, "★3":3, "★2":2, "その他":0 };
-  // 既存プールの正本（むせ指定・2026-11-29）
-  var PRESETS = {
-    normal: { category:"通常★4", count:106, newest:"ひばり（SWORD）", oldest:"ルフィ（3000万ベリーの賞金首）", rate:"" },
-    legend: { category:"レジェンダリー", count:145, newest:"プリンス・グルス（SWORD）", oldest:"エース", rate:"" },
-    s3: { category:"★3", count:14, newest:"", oldest:"", rate:"2.5" },
-    s2: { category:"★2", count:19, newest:"", oldest:"", rate:"3.0526315" },
-    s2b: { category:"★2", count:19, newest:"", oldest:"", rate:"3.1578947" }
-  };
+  var KEY = "bountyRatesInputV2";
+  // シミュレーターのプール（work/gacha/index.html の FES_POOL、2026-11-29時点・新しい順）
+  var POOL_LEGEND = ["グルス（SWORD）", "コビー（SWORD）", "センゴク（頂上戦争）", "ドクQ（シクシク）", "ヴァン・オーガー（ワプワプ）", "エース＆サボ＆ルフィ", "ピーカ", "ルフィ（業火拳銃）", "ドルトン", "ワポル", "カク（因縁の共闘）", "ルッチ（因縁の共闘）", "ハイルディン", "キュロス", "ベポ（勝者島）", "くま＆ボニー", "ベガパンク", "フランキー（エッグヘッド）", "ジンベエ（エッグヘッド）", "チョッパー（エッグヘッド）", "ロビン（エッグヘッド）", "ブルック（エッグヘッド）", "ナミ（エッグヘッド）", "ウソップ（エッグヘッド）", "緑牛アラマキ（禁憎森々）", "藤虎イッショウ（盲目の剣豪）", "ニジ", "ヨンジ", "コビー（大佐）", "S-シャーク", "サイ", "シリュウ（スケスケ）", "バージェス", "イチジ", "サンジ（デービーバック）", "ルフィ（デービーバック）", "フォクシー", "レオ", "サンジ（エッグヘッド）", "S-ベア", "リリス（PUNK-02）", "ドリー", "ルフィ（エッグヘッド）", "戦桃丸", "パシフィスタ", "カルガラ", "ブルーノ（CP9）", "ジャブラ（CP9）", "ゾロ（エッグヘッド）", "S-ホーク", "ブロギー", "ステューシー（ベガパンクのスパイ）", "カク（覚醒フォルム）", "ノーランド", "レイリー（元ロジャー海賊団／副船長）", "光月おでん", "緑牛アラマキ（海軍本部／大将）", "モモの助", "チョッパー（鬼ヶ島討ち入り）", "フランキー（鬼ヶ島討ち入り）", "カラス", "ベロ・ベティ", "アルベル", "クイーン（絡繰人間）", "サンジ（鬼ヶ島討ち入り）", "チンジャオ", "ブリュレ", "クラッカー", "フーズ・フー", "ウソップ（鬼ヶ島討ち入り）", "ロビン（鬼ヶ島討ち入り）", "ブルック（鬼ヶ島討ち入り）", "ハクバ（ロンメルのカマイタチ）", "キラー（鬼ヶ島討ち入り）", "ホーディ・ジョーンズ", "ネプチューン", "ナミ（鬼ヶ島討ち入り）", "ジンベエ（鬼ヶ島討ち入り）", "キング（大看板）", "ディアマンテ", "トレーボル", "マルコ（ワノ国）", "ペロスペロー", "うるティ", "ページワン", "ジョズ", "シリュウ（元インペルダウン看守長）", "おそばマスク", "ジャッジ", "ビビ＆カルー", "ロー（鬼ヶ島討ち入り）", "キッド（鬼ヶ島討ち入り）", "ルフィ（鬼ヶ島討ち入り）", "ブルック（ホールケーキアイランド）", "ドフラミンゴ（ドンキホーテ海賊団／船長）", "シュガー", "ペル", "ジャック（大看板）", "クイーン（大看板）", "レイリー（ロジャー海賊団／副船長）", "ナミ（ホールケーキアイランド）", "チョッパー（怪物強化）", "ロビン（エニエス・ロビー）", "フランキー将軍", "ゴッドウソップ", "ニューゲート", "ガープ", "ゾロ（一大・三千・大千・世界）", "サンジ（ロイヤルウェディング）", "錦えもん", "ルフィ（ルフィ・ロー海賊同盟）", "クロコダイル（頂上戦争）", "モリア（頂上戦争）", "センゴク（海軍本部／元帥）", "イワンコフ", "マゼラン", "藤虎（海軍本部／大将）", "ルッチ（CP0）", "キッド（新世界）", "X・ドレーク", "レイリー（冥王／海賊王の右腕）", "ミホーク", "ハンコック（九蛇海賊団／船長）", "カタクリ（超人）", "エネル", "サボ（ルフィの兄）", "カイドウ（百獣海賊団／総督）", "くま（王下七武海）", "ジンベエ（王下七武海）", "カタクリ（スイート3将星）", "リンリン", "ルフィ（バウンドマン）", "ドフラミンゴ（王下七武海）", "ナミ（水着）", "ハンコック（水着）", "黄猿", "サボ（革命軍／参謀総長）", "クザン", "赤犬", "白ひげ（エドワード・ニューゲート）", "エース（二番隊隊長）", "ロー（ハートの海賊団／船長）", "キッド（キッド海賊団／船長）", "モリア（王下七武海）", "ハンコック（王下七武海）"];
+  var POOL_STANDARD = ["ひばり（SWORD）", "ミス・バレンタイン", "Mr.5", "コアラ", "ヘルメッポ", "ボニー（エッグヘッド）", "ヨーク（PUNK-06 欲）", "カリブー", "バンダー・デッケン九世", "イデオ", "エリザベローII世", "ブラックマリア", "イナズマ", "ハック", "ササキ", "アトラス（PUNK-05 暴）", "ガン・フォール", "キャロット", "お玉＆狛ちよ", "ペドロ", "オーブン", "プリン", "ドレーク（SWORD隊長）", "ヒョウ五郎", "雷ぞう", "しのぶ", "ベラミー", "フラの介", "ウソ八", "ビスタ", "バージェス（チャンピオン）", "戦桃丸（科学部隊隊長）", "コビー（曹長）", "ホネ吉", "おロビ", "モネ", "ヴェルゴ", "セニョール・ピンク", "ベビー5", "イゾウ", "黒炭カン十郎", "ジンベエ（ホールケーキアイランド）", "プリン（ビッグ・マム海賊団／船員）", "ミス・ゴールデンウィーク", "Mr.3", "ネコマムシ", "イヌアラシ", "コアラ（革命軍／幹部）", "キャロット（ミンク族）", "アシュラ童子", "居眠り狂死郎", "河松", "菊之丞", "エース（火拳）", "クザン（元海軍本部大将）", "アプー", "ウルージ", "ルフィ（スネイクマン）", "スモーカー（海軍GL第5支部／中将）", "コラソン", "ロー（死の外科医）", "ルフィ太郎", "おナミ", "スモーカー（シャンブルズ）", "ペローナ（ゴーストプリンセス）", "シーザー・クラウン", "バギー（王下七武海）", "ヒナ", "カク（CP9）", "ルッチ（CP9）", "キャベンディッシュ", "バルトロメオ", "マルコ（一番隊隊長）", "エース（海賊王の息子）", "ロビン（ハッピーホリデー）", "チョッパー（ハッピーホリデー）", "レイジュ", "サンジ（ホールケーキアイランド）", "ペローナ（スリラーバーク四怪人）", "希望の星 ナイトメア・ルフィ", "ワノ国 ゾロ十郎", "ワノ国 トラファルガー・ロー", "2年後／船大工 フランキー", "ブルック（2年後／音楽家）", "ロビン（2年後／考古学者）", "チョッパー（2年後／船医）", "ウソップ（2年後／狙撃手）", "サンジ（2年後／コック）", "ナミ（2年後／航海士）", "ゾロ（2年後／戦闘員）", "ルフィ（2年後／船長）", "カヤ", "ミホーク（王下七武海）", "スモーカー（海軍本部／大佐）", "ワポル（ドラム王国／元国王）", "ルフィ（ゴムゴムの暴風雨）", "ビビ（孔雀スラッシャー）", "ヤソップ", "アーロン", "チョッパー（腕力強化）", "ゾロ（百八煩悩鳳）", "ミス・オールサンデー", "Mr.2・ボン・クレー", "クロコダイル（王下七武海）", "エネル（神）", "ルフィ（3000万ベリーの賞金首）"];
+  var S3 = { count:14, rate:"2.5" };
+  var S2 = { "5": { count:19, rate:"3.1578947" }, "7": { count:19, rate:"3.0526315" } };
+  var TOL = 0.001;
   var GUARANTEE_KINDS = [["none","なし"],["star4","★4確定"],["legend","レジェ確定"],["featured","注目確定"]];
-  var TOL = 0.001; // 合計100%との許容差（%ポイント）。桁の読み違い（0.0001%台×体数）は拾える細かさ
+  var TIERS = ["超レジェンダリー","注目キャラ"];
 
-  var state = load() || blank();
+  function blankTable(){
+    return { pickups:[], legendOn:"", standardOn:"",
+      legend:{ from:"", to:"", count:"", exclude:"", rate:"" },
+      standard:{ from:"", to:"", count:"", exclude:"", rate:"" } };
+  }
   function blank(){
-    return { bannerName:"", endsAt:"", type:"single", ticketPulls:"10",
-      normal:[], gOn:"no", gOutOf:"", gSlots:"", guarantee:[], steps:[], stepLoop:true,
-      exPool:"normal", excluded:"", img:"no", memo:"", star4Target:"" };
+    return { bannerName:"", endsAt:"", type:"", ticketPulls:"10", star4Target:"", kind:"", specialKind:"", attrs:[], specialNote:"",
+      normal: blankTable(), gOn:"", gOutOf:"", gSlots:"", guarantee: blankTable(), steps:[], stepLoop:true, img:"", memo:"" };
   }
   function load(){ try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
+  var state = load() || blank();
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
 
   var $ = function(id){ return document.getElementById(id); };
-  function num(v){ if (v === null || v === undefined) return NaN; var s = String(v).replace(/[％%\s]/g,"").replace(/，/g,".").replace(/[０-９．]/g,function(c){ return c === "．" ? "." : String.fromCharCode(c.charCodeAt(0)-0xFEE0); }); return s === "" ? NaN : Number(s); }
+  function num(v){ if (v === null || v === undefined) return NaN; var s = String(v).replace(/[％%\s]/g,"").replace(/[０-９．]/g,function(c){ return c === "．" ? "." : String.fromCharCode(c.charCodeAt(0)-0xFEE0); }); return s === "" ? NaN : Number(s); }
   function fmt(x, d){ if (!isFinite(x)) return "—"; return String(parseFloat(x.toFixed(d === undefined ? 7 : d))); }
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function names(s){ return String(s||"").split(/[、,，\n]/).map(function(x){ return x.trim(); }).filter(Boolean); }
+  function isAttr(){ return state.kind === "special" && state.specialKind === "attribute"; }
 
-  // ===== 区分の行（通常枠・確定枠で共通）=====
-  function rowHtml(list, i, r){
-    var opts = CATS.map(function(c){ return '<option'+(c===r.category?' selected':'')+'>'+c+'</option>'; }).join("");
-    var sub = num(r.rate) * num(r.count);
-    return '<div class="item" data-list="'+list+'" data-i="'+i+'">'+
-      '<div class="item-head"><strong>区分 '+(i+1)+'</strong><button type="button" class="del" data-del="'+list+'" data-i="'+i+'">削除</button></div>'+
-      '<label>区分</label><select data-f="category">'+opts+'</select>'+
-      '<div class="row2">'+
-        '<div><label>1体あたり %</label><input type="text" inputmode="decimal" data-f="rate" value="'+esc(r.rate)+'" placeholder="例：0.0283018"></div>'+
-        '<div><label>体数</label><input type="number" inputmode="numeric" data-f="count" value="'+esc(r.count)+'"></div>'+
-      '</div>'+
-      '<div class="row2">'+
-        '<div><label>最新のキャラ</label><input type="text" data-f="newest" value="'+esc(r.newest)+'"></div>'+
-        '<div><label>最古のキャラ</label><input type="text" data-f="oldest" value="'+esc(r.oldest)+'"></div>'+
-      '</div>'+
-      '<label>キャラ名（注目キャラ・超レジェなど、読点「、」区切り。任意）</label>'+
-      '<input type="text" data-f="names" value="'+esc(r.names||"")+'" placeholder="例：エメト、パシフィスタマークⅢ">'+
-      '<div class="sub" data-sub>小計：'+fmt(sub,5)+'%</div>'+
-    '</div>';
+  // ===== プールの範囲 → 体数 =====
+  function poolList(which){ return which === "legend" ? POOL_LEGEND : POOL_STANDARD; }
+  function rangeInfo(which, p){
+    if (isAttr()) return { count: num(p.count), names: [] };
+    var list = poolList(which), a = list.indexOf(p.from), b = list.indexOf(p.to);
+    var auto = (a >= 0 && b >= 0) ? list.slice(Math.min(a,b), Math.max(a,b)+1) : [];
+    var ex = names(p.exclude);
+    var inRange = auto.filter(function(n){ return ex.indexOf(n) === -1; });
+    var manual = num(p.count);
+    return { count: isFinite(manual) ? manual : (auto.length ? inRange.length : NaN), auto: auto.length ? inRange.length : null, names: inRange };
   }
-  function renderRows(list){
-    var box = $(list+"Rows");
-    box.innerHTML = state[list].map(function(r,i){ return rowHtml(list,i,r); }).join("");
-  }
-  function totals(list){
-    var t = 0, by = {4:0,3:0,2:0,0:0}, bad = false;
-    state[list].forEach(function(r){
-      var s = num(r.rate) * num(r.count);
-      if (!isFinite(s)){ bad = true; return; }
-      t += s; by[STAR[r.category] || 0] += s;
+
+  // ===== 確率表（通常枠・確定枠で同じ形）=====
+  function tableHtml(key){
+    var t = state[key], isG = key === "guarantee";
+    var n = isG ? "" : "";
+    var h = '<h2>' + (isG ? "確定枠の確率表" : "通常枠の確率表") + '</h2>';
+    if (isG) h += '<p class="note">確定枠に出るキャラの表です（★4だけ・合計100%）。</p>';
+    // 3. pickups
+    h += '<h3>3. ピックアップ</h3><div data-pk="'+key+'">';
+    t.pickups.forEach(function(g,i){
+      var cnt = isFinite(num(g.count)) ? num(g.count) : names(g.names).length;
+      h += '<div class="item"><div class="item-head"><strong>ピックアップ '+(i+1)+'</strong><button type="button" class="del" data-delpk="'+key+'" data-i="'+i+'">削除</button></div>'+
+        '<div class="seg">' + TIERS.map(function(tr){ return '<label><input type="radio" name="tier-'+key+'-'+i+'" data-pkf="tier" data-k="'+key+'" data-i="'+i+'" value="'+tr+'"'+(g.tier===tr?' checked':'')+'><span>'+tr+'</span></label>'; }).join("") + '</div>'+
+        '<label class="l">キャラ名（「、」区切り）</label><input type="text" data-pkf="names" data-k="'+key+'" data-i="'+i+'" value="'+esc(g.names)+'" placeholder="例：エメト、パシフィスタマークⅢ">'+
+        '<div class="row2"><div><label class="l">体数（名前から自動）</label><input type="number" inputmode="numeric" data-pkf="count" data-k="'+key+'" data-i="'+i+'" value="'+esc(g.count)+'" placeholder="'+(names(g.names).length||"")+'"></div>'+
+        '<div><label class="l">1体あたり %</label><input type="text" inputmode="decimal" data-pkf="rate" data-k="'+key+'" data-i="'+i+'" value="'+esc(g.rate)+'" placeholder="例：0.2"></div></div>'+
+        '<div class="sub" data-pksub="'+key+'-'+i+'">小計：'+fmt(num(g.rate)*cnt,5)+'%</div></div>';
     });
-    return { total:t, by:by, incomplete:bad };
+    h += '</div><button type="button" data-addpk="'+key+'">＋ ピックアップを追加</button>';
+    // 4. legend / standard on-off
+    h += '<h3>4. ほかに出るキャラ</h3>';
+    [["legend","レジェンダリー"],["standard","恒常（通常★4）"]].forEach(function(p){
+      h += '<label class="l">'+p[1]+'</label><div class="seg">'+
+        '<label><input type="radio" name="'+key+'-'+p[0]+'On" data-on="'+p[0]+'" data-k="'+key+'" value="yes"'+(t[p[0]+"On"]==="yes"?' checked':'')+'><span>あり</span></label>'+
+        '<label><input type="radio" name="'+key+'-'+p[0]+'On" data-on="'+p[0]+'" data-k="'+key+'" value="no"'+(t[p[0]+"On"]==="no"?' checked':'')+'><span>なし</span></label></div>';
+    });
+    // 5. range
+    h += '<h3>5. 範囲（このキャラからこのキャラまで）</h3>';
+    var anyPool = false;
+    [["legend","レジェンダリー"],["standard","恒常"]].forEach(function(p){
+      if (t[p[0]+"On"] !== "yes") return; anyPool = true;
+      var d = t[p[0]], ri = rangeInfo(p[0], d);
+      h += '<div class="item"><strong>'+p[1]+'</strong>';
+      if (isAttr()){
+        h += '<label class="l">体数（属性で絞った数）</label><input type="number" inputmode="numeric" data-pf="count" data-k="'+key+'" data-p="'+p[0]+'" value="'+esc(d.count)+'">';
+      } else {
+        var opts = function(sel){ return '<option value="">選んでください</option>' + poolList(p[0]).map(function(n,i){ return '<option'+(n===sel?' selected':'')+'>'+esc(n)+'</option>'; }).join(""); };
+        h += '<label class="l">から（新しい側）</label><select data-pf="from" data-k="'+key+'" data-p="'+p[0]+'">'+opts(d.from)+'</select>'+
+             '<label class="l">まで（古い側）</label><select data-pf="to" data-k="'+key+'" data-p="'+p[0]+'">'+opts(d.to)+'</select>'+
+             '<label class="l">除外するキャラ（範囲の中で出ないキャラ・任意）</label><input type="text" data-pf="exclude" data-k="'+key+'" data-p="'+p[0]+'" value="'+esc(d.exclude)+'" placeholder="例：ひばり（SWORD）">'+
+             '<label class="l">体数（自動：'+(ri.auto == null ? "—" : ri.auto)+'体。違うときだけ手で入力）</label><input type="number" inputmode="numeric" data-pf="count" data-k="'+key+'" data-p="'+p[0]+'" value="'+esc(d.count)+'">';
+      }
+      h += '</div>';
+    });
+    if (!anyPool) h += '<p class="note">4で「あり」を選ぶと、ここに範囲の入力が出ます。</p>';
+    // 6. rates
+    h += '<h3>6. 確率（1体あたり %）</h3>';
+    [["legend","レジェンダリー"],["standard","恒常"]].forEach(function(p){
+      if (t[p[0]+"On"] !== "yes") return;
+      var d = t[p[0]], ri = rangeInfo(p[0], d);
+      h += '<label class="l">'+p[1]+'（'+(isFinite(ri.count)?ri.count:"?")+'体）</label><input type="text" inputmode="decimal" data-pf="rate" data-k="'+key+'" data-p="'+p[0]+'" value="'+esc(d.rate)+'" placeholder="例：0.0438095">'+
+           '<div class="sub" data-psub="'+key+'-'+p[0]+'">小計：'+fmt(num(d.rate)*ri.count,5)+'%</div>';
+    });
+    h += '<div class="total" id="total-'+key+'"></div>';
+    return h;
   }
-  function renderTotal(list){
-    var el = $(list+"Total"), t = totals(list);
-    if (!state[list].length){ el.className = "total ng"; el.innerHTML = "まだ区分がありません"; return; }
-    var ok = !t.incomplete && Math.abs(t.total - 100) <= TOL;
-    el.className = "total " + (ok ? "ok" : "ng");
-    var diff = t.total - 100;
-    var head = ok ? "合計 " + fmt(t.total,5) + "%　OK" :
-      (t.incomplete ? "未入力の欄があります（合計 " + fmt(t.total,5) + "%）" :
-       "合計 " + fmt(t.total,5) + "%　100%と " + (diff>0?"+":"") + fmt(diff,5) + "% ずれています");
-    var tgt = list === "normal" ? num(state.star4Target) : NaN;
-    if (isFinite(tgt) && Math.abs(t.by[4] - tgt) > TOL){
-      ok = false;
-      head = "★4の合計が " + fmt(t.by[4],5) + "%（選んだ型は " + tgt + "%）";
-      el.className = "total ng";
-    }
-    var detail = "★4 " + fmt(t.by[4],5) + "%　★3 " + fmt(t.by[3],5) + "%　★2 " + fmt(t.by[2],5) + "%" + (t.by[0] ? "　その他 " + fmt(t.by[0],5) + "%" : "");
-    el.innerHTML = head + "<small>" + detail + (ok ? "" : "<br>数字の読み間違い（桁・似た数字）がないか確認してください") + "</small>";
+  function calc(key){
+    var t = state[key], isG = key === "guarantee", s4 = 0, inc = false;
+    t.pickups.forEach(function(g){ var c = isFinite(num(g.count)) ? num(g.count) : names(g.names).length; var v = num(g.rate)*c; if (isFinite(v)) s4 += v; else inc = true; });
+    ["legend","standard"].forEach(function(p){
+      if (t[p+"On"] !== "yes") return;
+      var v = num(t[p].rate) * rangeInfo(p, t[p]).count; if (isFinite(v)) s4 += v; else inc = true;
+    });
+    var s3 = 0, s2 = 0;
+    if (!isG && S2[state.star4Target]){ s3 = S3.count * num(S3.rate); s2 = S2[state.star4Target].count * num(S2[state.star4Target].rate); }
+    var total = s4 + s3 + s2;
+    var target = isG ? 100 : num(state.star4Target);
+    var ok = !inc && Math.abs(total - 100) <= TOL && (isG || (isFinite(target) && Math.abs(s4 - target) <= TOL));
+    return { star4:s4, star3:s3, star2:s2, total:total, incomplete:inc, ok:ok, target:target };
   }
-  function addRow(list, preset){
-    var p = preset ? PRESETS[preset] : null;
-    state[list].push(p ? { category:p.category, rate:p.rate, count:String(p.count), newest:p.newest, oldest:p.oldest, names:"" }
-                       : { category:"注目キャラ", rate:"", count:"", newest:"", oldest:"", names:"" });
-    save(); renderRows(list); renderTotal(list);
+  function renderTotal(key){
+    var el = $("total-"+key); if (!el) return;
+    var c = calc(key), isG = key === "guarantee", head;
+    if (!isG && !isFinite(c.target)) head = "先に「1. ★4の合計」を選んでください";
+    else if (c.incomplete) head = "まだ入っていない欄があります（★4 " + fmt(c.star4,5) + "%）";
+    else if (c.ok) head = "合計 " + fmt(c.total,5) + "%　OK";
+    else if (!isG && Math.abs(c.star4 - c.target) > TOL) head = "★4の合計が " + fmt(c.star4,5) + "%（選んだのは " + c.target + "%）　" + (c.star4 > c.target ? "+" : "") + fmt(c.star4 - c.target,5) + "%";
+    else head = "合計 " + fmt(c.total,5) + "%（100%と " + (c.total>100?"+":"") + fmt(c.total-100,5) + "% ずれ）";
+    el.className = "total " + (c.ok ? "ok" : "ng");
+    el.innerHTML = head + "<small>" + (isG ? "★4 " + fmt(c.star4,5) + "%（確定枠は★4だけで100%）" : "★4 " + fmt(c.star4,5) + "%　★3 " + fmt(c.star3,5) + "%　★2 " + fmt(c.star2,5) + "%") +
+      (c.ok || c.incomplete ? "" : "<br>数字の読み間違い（桁・似た数字）や体数を確認してください") + "</small>";
   }
-
-  // ★4の合計（5% / 7%）を選んだら、★3・★2を標準プールの型で入れ直す（学長指定の型 2026-11-29）
-  function applyStarPattern(v){
-    state.normal = state.normal.filter(function(r){ return r.category !== "★3" && r.category !== "★2"; });
-    state.normal.push({ category:"★3", rate:PRESETS.s3.rate, count:"14", newest:"", oldest:"", names:"" });
-    state.normal.push({ category:"★2", rate: v === "5" ? PRESETS.s2b.rate : PRESETS.s2.rate, count:"19", newest:"", oldest:"", names:"" });
-    save(); renderRows("normal"); renderTotal("normal");
-  }
+  function renderTable(key){ $("tbl-"+key).innerHTML = tableHtml(key); renderTotal(key); }
 
   // ===== ステップ =====
-  function stepHtml(i, s){
-    var kinds = GUARANTEE_KINDS.map(function(k){ return '<option value="'+k[0]+'"'+(k[0]===s.gKind?' selected':'')+'>'+k[1]+'</option>'; }).join("");
-    return '<div class="item" data-step="'+i+'">'+
-      '<div class="item-head"><strong>STEP '+(i+1)+'</strong><button type="button" class="del" data-delstep="'+i+'">削除</button></div>'+
-      '<div class="row2">'+
-        '<div><label>ダイヤ数（無料は0）</label><input type="number" inputmode="numeric" data-sf="diamonds" value="'+esc(s.diamonds)+'"></div>'+
-        '<div><label>回数</label><input type="number" inputmode="numeric" data-sf="pulls" value="'+esc(s.pulls)+'"></div>'+
-      '</div>'+
-      '<div class="row2">'+
-        '<div><label>確定</label><select data-sf="gKind">'+kinds+'</select></div>'+
-        '<div><label>確定の体数</label><input type="number" inputmode="numeric" data-sf="gCount" value="'+esc(s.gCount)+'"></div>'+
-      '</div>'+
-    '</div>';
+  function renderSteps(){
+    $("stepRows").innerHTML = state.steps.map(function(s,i){
+      var kinds = GUARANTEE_KINDS.map(function(k){ return '<option value="'+k[0]+'"'+(k[0]===s.gKind?' selected':'')+'>'+k[1]+'</option>'; }).join("");
+      return '<div class="item"><div class="item-head"><strong>STEP '+(i+1)+'</strong><button type="button" class="del" data-delstep="'+i+'">削除</button></div>'+
+        '<div class="row2"><div><label class="l">ダイヤ数（無料は0）</label><input type="number" inputmode="numeric" data-sf="diamonds" data-i="'+i+'" value="'+esc(s.diamonds)+'"></div>'+
+        '<div><label class="l">回数</label><input type="number" inputmode="numeric" data-sf="pulls" data-i="'+i+'" value="'+esc(s.pulls)+'"></div></div>'+
+        '<div class="row2"><div><label class="l">確定</label><select data-sf="gKind" data-i="'+i+'">'+kinds+'</select></div>'+
+        '<div><label class="l">確定の体数</label><input type="number" inputmode="numeric" data-sf="gCount" data-i="'+i+'" value="'+esc(s.gCount)+'"></div></div></div>';
+    }).join("");
   }
-  function renderSteps(){ $("stepRows").innerHTML = state.steps.map(function(s,i){ return stepHtml(i,s); }).join(""); }
 
-  // ===== 画面と状態の同期 =====
+  // ===== 画面全体 =====
   function setRadio(name, v){ var el = document.querySelector('input[name="'+name+'"][value="'+v+'"]'); if (el) el.checked = true; }
   function applyVisibility(){
     $("ticketBox").classList.toggle("hidden", state.type !== "ticket");
     $("stepSection").classList.toggle("hidden", state.type !== "step");
-    $("gBox").classList.toggle("hidden", state.gOn !== "yes");
+    $("specialBox").classList.toggle("hidden", state.kind !== "special");
+    $("attrBox").classList.toggle("hidden", !isAttr());
+    $("gHead").classList.toggle("hidden", state.gOn !== "yes");
+    $("tbl-guarantee").classList.toggle("hidden", state.gOn !== "yes");
+    var a = $("autoStars");
+    a.innerHTML = S2[state.star4Target] ? "★3：" + S3.count + "種 × 各" + S3.rate + "% ＝ 35%<br>★2：" + S2[state.star4Target].count + "種 × 各" + S2[state.star4Target].rate + "% ＝ " + (state.star4Target === "5" ? 60 : 58) + "%"
+      : "★4の合計を選ぶと、★3・★2 が自動で入ります。";
   }
   function renderAll(){
-    ["bannerName","endsAt","ticketPulls","gOutOf","gSlots","excluded","memo"].forEach(function(k){ $(k).value = state[k] || ""; });
-    $("exPool").value = state.exPool || "normal";
+    ["bannerName","endsAt","ticketPulls","specialNote","gOutOf","gSlots","memo"].forEach(function(k){ $(k).value = state[k] || ""; });
+    ["type","star4Target","kind","specialKind","gOn","img"].forEach(function(k){ if (state[k]) setRadio(k, state[k]); });
+    document.querySelectorAll('input[name=attr]').forEach(function(c){ c.checked = state.attrs.indexOf(c.value) >= 0; });
     $("stepLoop").checked = state.stepLoop !== false;
-    setRadio("type", state.type); setRadio("gOn", state.gOn); setRadio("img", state.img); setRadio("star4Target", state.star4Target || "");
-    renderRows("normal"); renderRows("guarantee"); renderSteps();
-    renderTotal("normal"); renderTotal("guarantee");
-    applyVisibility();
+    renderTable("normal"); renderTable("guarantee"); renderSteps(); applyVisibility();
   }
 
   document.addEventListener("input", function(e){
-    var t = e.target;
-    if (t.id && Object.prototype.hasOwnProperty.call(state, t.id) && t.type !== "radio" && t.type !== "checkbox"){ state[t.id] = t.value; save(); return; }
-    var item = t.closest(".item");
-    if (item && t.dataset.f){
-      var list = item.dataset.list, i = +item.dataset.i;
-      state[list][i][t.dataset.f] = t.value; save();
-      var s = num(state[list][i].rate) * num(state[list][i].count);
-      item.querySelector("[data-sub]").textContent = "小計：" + fmt(s,5) + "%";
-      renderTotal(list); return;
+    var t = e.target, d = t.dataset;
+    if (d.pkf && d.pkf !== "tier"){
+      var g = state[d.k].pickups[+d.i]; g[d.pkf] = t.value; save();
+      var c = isFinite(num(g.count)) ? num(g.count) : names(g.names).length;
+      var sub = document.querySelector('[data-pksub="'+d.k+'-'+d.i+'"]'); if (sub) sub.textContent = "小計：" + fmt(num(g.rate)*c,5) + "%";
+      if (d.pkf === "names"){ var ci = document.querySelector('input[data-pkf=count][data-k="'+d.k+'"][data-i="'+d.i+'"]'); if (ci) ci.placeholder = names(g.names).length || ""; }
+      renderTotal(d.k); return;
     }
-    if (item && t.dataset.sf){ state.steps[+item.dataset.step][t.dataset.sf] = t.value; save(); }
-  });
-  document.addEventListener("change", function(e){
-    var t = e.target;
-    if (t.type === "radio"){
-      state[t.name] = t.value; save(); applyVisibility();
-      if (t.name === "star4Target" && t.value){ applyStarPattern(t.value); }
+    if (d.pf && t.tagName !== "SELECT"){
+      state[d.k][d.p][d.pf] = t.value; save();
+      if (d.pf === "rate"){ var s = document.querySelector('[data-psub="'+d.k+'-'+d.p+'"]'); if (s) s.textContent = "小計：" + fmt(num(t.value)*rangeInfo(d.p, state[d.k][d.p]).count,5) + "%"; renderTotal(d.k); }
       return;
     }
+    if (d.sf && t.tagName !== "SELECT"){ state.steps[+d.i][d.sf] = t.value; save(); return; }
+    if (t.id && Object.prototype.hasOwnProperty.call(state, t.id) && t.type !== "radio" && t.type !== "checkbox"){ state[t.id] = t.value; save(); }
+  });
+  document.addEventListener("change", function(e){
+    var t = e.target, d = t.dataset;
+    if (d.pkf === "tier"){ state[d.k].pickups[+d.i].tier = t.value; save(); return; }
+    if (d.on){ state[d.k][d.on+"On"] = t.value; save(); renderTable(d.k); return; }
+    if (d.pf && (t.tagName === "SELECT" || d.pf === "count" || d.pf === "exclude")){ state[d.k][d.p][d.pf] = t.value; save(); renderTable(d.k); return; }
+    if (d.sf){ state.steps[+d.i][d.sf] = t.value; save(); return; }
+    if (t.name === "attr"){ state.attrs = Array.prototype.map.call(document.querySelectorAll('input[name=attr]:checked'), function(c){ return c.value; }); save(); return; }
     if (t.id === "stepLoop"){ state.stepLoop = t.checked; save(); return; }
-    if (t.id === "exPool"){ state.exPool = t.value; save(); return; }
-    var item = t.closest(".item");
-    if (item && t.dataset.f === "category"){ state[item.dataset.list][+item.dataset.i].category = t.value; save(); renderTotal(item.dataset.list); }
-    if (item && t.dataset.sf){ state.steps[+item.dataset.step][t.dataset.sf] = t.value; save(); }
+    if (t.type === "radio" && Object.prototype.hasOwnProperty.call(state, t.name)){
+      state[t.name] = t.value; save(); applyVisibility();
+      if (t.name === "star4Target"){ renderTotal("normal"); }
+      if (t.name === "kind" || t.name === "specialKind"){ renderTable("normal"); renderTable("guarantee"); }
+    }
   });
   document.addEventListener("click", function(e){
-    var t = e.target.closest("button"); if (!t) return;
-    if (t.dataset.preset){ addRow(t.dataset.target, t.dataset.preset); return; }
-    if (t.dataset.add){ addRow(t.dataset.add); return; }
-    if (t.dataset.del){ state[t.dataset.del].splice(+t.dataset.i,1); save(); renderRows(t.dataset.del); renderTotal(t.dataset.del); return; }
-    if (t.dataset.delstep !== undefined){ state.steps.splice(+t.dataset.delstep,1); save(); renderSteps(); return; }
-    if (t.id === "addStep"){ state.steps.push({ diamonds:"", pulls:"11", gKind:"none", gCount:"" }); save(); renderSteps(); return; }
-    if (t.id === "clearAll"){ if (confirm("入力を全部消しますか？")){ state = blank(); save(); renderAll(); } return; }
-    if (t.id === "copyJson"){ copy(JSON.stringify(buildJson(), null, 2), "JSONをコピーしました"); return; }
-    if (t.id === "copyText"){ copy(buildText(), "要約をコピーしました"); return; }
-    if (t.id === "dlJson"){ download(); return; }
+    var b = e.target.closest("button"); if (!b) return; var d = b.dataset;
+    if (d.addpk){ state[d.addpk].pickups.push({ tier:"注目キャラ", names:"", count:"", rate:"" }); save(); renderTable(d.addpk); return; }
+    if (d.delpk){ state[d.delpk].pickups.splice(+d.i,1); save(); renderTable(d.delpk); return; }
+    if (d.delstep !== undefined){ state.steps.splice(+d.delstep,1); save(); renderSteps(); return; }
+    if (b.id === "addStep"){ state.steps.push({ diamonds:"", pulls:"11", gKind:"none", gCount:"" }); save(); renderSteps(); return; }
+    if (b.id === "clearAll"){ if (confirm("入力を全部消しますか？")){ state = blank(); save(); location.reload(); } return; }
+    if (b.id === "copyJson"){ copy(JSON.stringify(buildJson(), null, 2), "JSONをコピーしました"); return; }
+    if (b.id === "copyText"){ copy(buildText(), "要約をコピーしました"); return; }
+    if (b.id === "dlJson"){ download(); return; }
   });
 
   // ===== 出力 =====
-  function rowsOut(list){
-    return state[list].map(function(r){
-      var names = (r.names||"").split(/[、,，]/).map(function(s){ return s.trim(); }).filter(Boolean);
-      return { category:r.category, star: STAR[r.category] || null, ratePerUnit: num(r.rate), count: num(r.count),
-               subtotal: Number((num(r.rate)*num(r.count)).toFixed(7)), newest: r.newest||"", oldest: r.oldest||"", names: names };
-    });
-  }
-  function check(list){
-    var t = totals(list);
-    return { total: Number(t.total.toFixed(7)), star4: Number(t.by[4].toFixed(7)), star3: Number(t.by[3].toFixed(7)), star2: Number(t.by[2].toFixed(7)),
-             ok: state[list].length > 0 && !t.incomplete && Math.abs(t.total - 100) <= TOL &&
-                 !(list === "normal" && isFinite(num(state.star4Target)) && Math.abs(t.by[4] - num(state.star4Target)) > TOL) };
+  function tableOut(key){
+    var t = state[key], c = calc(key);
+    function pool(p){
+      if (t[p+"On"] !== "yes") return { enabled:false };
+      var ri = rangeInfo(p, t[p]);
+      return { enabled:true, from: isAttr() ? null : t[p].from, to: isAttr() ? null : t[p].to, exclude: names(t[p].exclude),
+               count: ri.count, ratePerUnit: num(t[p].rate), subtotal: Number((num(t[p].rate)*ri.count).toFixed(7)) };
+    }
+    var o = { pickups: t.pickups.map(function(g){ var cnt = isFinite(num(g.count)) ? num(g.count) : names(g.names).length;
+                return { tier: g.tier, names: names(g.names), count: cnt, ratePerUnit: num(g.rate), subtotal: Number((num(g.rate)*cnt).toFixed(7)) }; }),
+              legend: pool("legend"), standard: pool("standard"),
+              check: { star4: Number(c.star4.toFixed(7)), total: Number(c.total.toFixed(7)), ok: c.ok } };
+    if (key === "normal" && S2[state.star4Target]){
+      o.star3 = { count:S3.count, ratePerUnit:num(S3.rate) }; o.star2 = { count:S2[state.star4Target].count, ratePerUnit:num(S2[state.star4Target].rate) };
+    }
+    return o;
   }
   function buildJson(){
-    var j = { schema:"bounty-rates/v1", createdAt:new Date().toISOString(),
-      bannerName: state.bannerName, endsAt: state.endsAt, type: state.type,
-      star4Target: state.star4Target ? num(state.star4Target) : null,
+    return { schema:"bounty-rates/v2", createdAt:new Date().toISOString(),
+      bannerName: state.bannerName, endsAt: state.endsAt, type: state.type || null,
       ticketPulls: state.type === "ticket" ? num(state.ticketPulls) : null,
-      normal: { rows: rowsOut("normal"), check: check("normal") },
-      guarantee: state.gOn === "yes" ? { enabled:true, slots:num(state.gSlots), outOf:num(state.gOutOf), rows: rowsOut("guarantee"), check: check("guarantee") } : { enabled:false },
+      star4Target: num(state.star4Target) || null,
+      special: state.kind === "special" ? { enabled:true, kind: state.specialKind || null, attributes: isAttr() ? state.attrs : [], note: state.specialNote || "" } : { enabled:false },
+      normal: tableOut("normal"),
+      guarantee: state.gOn === "yes" ? Object.assign({ enabled:true, slots:num(state.gSlots), outOf:num(state.gOutOf) }, tableOut("guarantee")) : { enabled:false },
       steps: state.type === "step" ? state.steps.map(function(s,i){ return { step:i+1, diamonds:num(s.diamonds), pulls:num(s.pulls), guarantee:{ kind:s.gKind, count: s.gKind === "none" ? 0 : num(s.gCount) } }; }) : [],
       stepLoop: state.type === "step" ? state.stepLoop !== false : null,
-      excluded: (state.excluded||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean).map(function(n){ return { pool: state.exPool, name:n }; }),
       hasBannerImage: state.img === "yes", memo: state.memo || "" };
-    return j;
+  }
+  function tableText(o, L){
+    o.pickups.forEach(function(g){ L.push("・" + (g.tier||"ピックアップ") + " " + (g.names.join("／") || "（名前なし）") + " " + g.count + "体 × 各" + fmt(g.ratePerUnit) + "% = " + fmt(g.subtotal,5) + "%"); });
+    [["legend","レジェンダリー"],["standard","恒常"]].forEach(function(p){
+      var x = o[p[0]]; if (!x.enabled){ L.push("・" + p[1] + "：なし"); return; }
+      L.push("・" + p[1] + " " + (x.from ? x.from + "〜" + x.to : "（属性で絞り込み）") + (x.exclude.length ? "（除外：" + x.exclude.join("、") + "）" : "") + " " + fmt(x.count,0) + "体 × 各" + fmt(x.ratePerUnit) + "% = " + fmt(x.subtotal,5) + "%");
+    });
   }
   function buildText(){
     var j = buildJson(), L = [];
-    var typeName = { single:"単発型（1回/11回）", step:"ステップ式", ticket:"チケット式（" + (j.ticketPulls||"?") + "回）" }[j.type];
+    var typeName = { single:"単発型", step:"ステップ式", ticket:"チケット式（" + (j.ticketPulls||"?") + "回）" }[j.type] || "未選択";
     L.push("【提供割合】" + (j.bannerName || "（バナー名未入力）"));
-    L.push("終了：" + (j.endsAt || "未入力") + "　タイプ：" + typeName);
-    L.push("■通常枠（合計 " + fmt(j.normal.check.total,5) + "%・" + (j.normal.check.ok ? "OK" : "要確認") + "）");
-    j.normal.rows.forEach(function(r){ L.push("・" + r.category + " " + (r.names.length ? r.names.join("／") + " " : "") + fmt(r.count,0) + "体 × 各" + fmt(r.ratePerUnit) + "% = " + fmt(r.subtotal,5) + "%" + (r.newest||r.oldest ? "（" + r.newest + "〜" + r.oldest + "）" : "")); });
+    L.push("終了：" + (j.endsAt || "未入力") + "　タイプ：" + typeName + "　★4合計：" + (j.star4Target ? j.star4Target + "%" : "未選択"));
+    if (j.special.enabled) L.push("特殊ガチャ：" + ({ movie:"映画キャラ限定", attribute:"属性限定（" + j.special.attributes.join("・") + "）", other:"その他" }[j.special.kind] || "") + (j.special.note ? "　" + j.special.note : ""));
+    L.push("■通常枠（★4 " + fmt(j.normal.check.star4,5) + "%・合計 " + fmt(j.normal.check.total,5) + "%・" + (j.normal.check.ok ? "OK" : "要確認") + "）");
+    tableText(j.normal, L);
+    if (j.normal.star3) L.push("・★3 14種 × 各2.5% ／ ★2 19種 × 各" + fmt(j.normal.star2.ratePerUnit) + "%");
     if (j.guarantee.enabled){
       L.push("■確定枠：" + (j.guarantee.outOf||"?") + "回中" + (j.guarantee.slots||"?") + "枠（合計 " + fmt(j.guarantee.check.total,5) + "%・" + (j.guarantee.check.ok ? "OK" : "要確認") + "）");
-      j.guarantee.rows.forEach(function(r){ L.push("・" + r.category + " " + (r.names.length ? r.names.join("／") + " " : "") + fmt(r.count,0) + "体 × 各" + fmt(r.ratePerUnit) + "% = " + fmt(r.subtotal,5) + "%"); });
+      tableText(j.guarantee, L);
     } else L.push("■確定枠：なし");
     if (j.steps.length){
-      var kindName = {}; GUARANTEE_KINDS.forEach(function(k){ kindName[k[0]] = k[1]; });
+      var kn = {}; GUARANTEE_KINDS.forEach(function(k){ kn[k[0]] = k[1]; });
       L.push("■ステップ（" + (j.stepLoop ? "周回あり" : "周回なし") + "）");
-      j.steps.forEach(function(s){ L.push("・STEP" + s.step + "：ダイヤ" + fmt(s.diamonds,0) + "・" + fmt(s.pulls,0) + "回・" + (s.guarantee.kind === "none" ? "確定なし" : kindName[s.guarantee.kind] + fmt(s.guarantee.count,0) + "体")); });
+      j.steps.forEach(function(s){ L.push("・STEP" + s.step + "：ダイヤ" + fmt(s.diamonds,0) + "・" + fmt(s.pulls,0) + "回・" + (s.guarantee.kind === "none" ? "確定なし" : kn[s.guarantee.kind] + fmt(s.guarantee.count,0) + "体")); });
     }
-    if (j.excluded.length) L.push("■除外：" + j.excluded.map(function(e){ return e.name; }).join("、"));
     L.push("■バナー画像：" + (j.hasBannerImage ? "あり" : "なし"));
     if (j.memo) L.push("■メモ：" + j.memo);
     return L.join("\n");
@@ -383,15 +430,12 @@
     if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ toast(msg); }, fallback); } else fallback();
   }
   function download(){
-    var j = buildJson();
-    var blob = new Blob([JSON.stringify(j, null, 2)], { type:"application/json" });
-    var a = document.createElement("a");
-    var name = (j.bannerName || "banner").replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,40);
-    a.href = URL.createObjectURL(blob); a.download = "rates-" + name + ".json";
+    var j = buildJson(), blob = new Blob([JSON.stringify(j, null, 2)], { type:"application/json" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "rates-" + (j.bannerName || "banner").replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,40) + ".json";
     document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast("ファイルを保存しました");
   }
-
+  window.__ratesInput = { buildJson: buildJson };
   renderAll();
 })();
 </script>
