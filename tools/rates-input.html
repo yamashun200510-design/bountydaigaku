@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>提供割合入力</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#fff; --ink:#1b2333; --sub:#5d6880; --line:#d9dfea;
+    --blue:#1565c0; --ok:#1e8e3e; --okbg:#e6f4ea; --ng:#c62828; --ngbg:#fdecea; --warn:#9a6700;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;padding:0 0 120px}
+  header{background:var(--blue);color:#fff;padding:14px 16px}
+  header h1{margin:0;font-size:19px}
+  header p{margin:4px 0 0;font-size:13px;opacity:.9}
+  main{max-width:640px;margin:0 auto;padding:12px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+  h2{font-size:17px;margin:0 0 10px}
+  label{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
+  input[type=text],input[type=number],select,textarea{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:70px;font-size:16px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg label{margin:0;flex:1;min-width:30%;text-align:center;border:1px solid var(--line);border-radius:10px;padding:12px 6px;font-size:16px;color:var(--ink);cursor:pointer}
+  .seg input{display:none}
+  .seg input:checked+span{font-weight:700}
+  .seg label:has(input:checked){background:#e8f0fe;border-color:var(--blue)}
+  .item{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:#fbfcfe}
+  .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .item-head strong{font-size:15px}
+  .sub{font-size:14px;color:var(--sub);margin-top:6px}
+  button{font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+  button.del{padding:8px 12px;font-size:14px;color:var(--ng)}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .presets button{font-size:14px;padding:10px 10px}
+  .total{margin-top:10px;padding:12px;border-radius:10px;font-weight:700;font-size:17px}
+  .total.ok{background:var(--okbg);color:var(--ok)}
+  .total.ng{background:var(--ngbg);color:var(--ng)}
+  .total small{display:block;font-weight:400;font-size:14px;margin-top:2px}
+  .hidden{display:none}
+  .out{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+  .out button{flex:1;max-width:210px;font-size:15px;padding:12px 6px}
+  #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1b2333;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.show{opacity:1}
+  .note{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <h1>提供割合入力（バウンティ大学）</h1>
+  <p>入力は自動で保存されます。最後に下のボタンで むせ に渡してください。</p>
+</header>
+<main>
+
+<section>
+  <h2>1. バナー</h2>
+  <label for="bannerName">バナー名（ゲーム内の表示そのまま）</label>
+  <input type="text" id="bannerName" placeholder="例：超バウンティフェス【全世界2.8億DL記念】">
+  <label for="endsAt">終了日時</label>
+  <input type="text" id="endsAt" placeholder="例：2026/12/03 01:59" inputmode="numeric">
+  <label>タイプ</label>
+  <div class="seg" id="typeSeg">
+    <label><input type="radio" name="type" value="single" checked><span>単発型<br><small>1回/11回</small></span></label>
+    <label><input type="radio" name="type" value="step"><span>ステップ式</span></label>
+    <label><input type="radio" name="type" value="ticket"><span>チケット式</span></label>
+  </div>
+  <div id="ticketBox" class="hidden">
+    <label for="ticketPulls">チケット1枚で何回？</label>
+    <input type="number" id="ticketPulls" inputmode="numeric" value="10">
+  </div>
+</section>
+
+<section>
+  <h2>2. 通常枠</h2>
+  <div class="presets btns">
+    <button type="button" data-preset="normal" data-target="normal">通常★4 106体</button>
+    <button type="button" data-preset="legend" data-target="normal">レジェンダリー 145体</button>
+    <button type="button" data-preset="s3" data-target="normal">★3 標準</button>
+    <button type="button" data-preset="s2" data-target="normal">★2 標準(58%)</button>
+    <button type="button" data-preset="s2b" data-target="normal">★2 (60%)</button>
+  </div>
+  <div id="normalRows"></div>
+  <button type="button" data-add="normal">＋ 区分を追加</button>
+  <div class="total" id="normalTotal"></div>
+</section>
+
+<section>
+  <h2>3. 確定枠</h2>
+  <div class="seg">
+    <label><input type="radio" name="gOn" value="no" checked><span>なし</span></label>
+    <label><input type="radio" name="gOn" value="yes"><span>あり</span></label>
+  </div>
+  <div id="gBox" class="hidden">
+    <div class="row2">
+      <div><label for="gOutOf">何回中</label><input type="number" id="gOutOf" inputmode="numeric" placeholder="例：10"></div>
+      <div><label for="gSlots">何枠</label><input type="number" id="gSlots" inputmode="numeric" placeholder="例：1"></div>
+    </div>
+    <p class="note">確定枠に出るキャラの表（確定枠だけの提供割合）を入れてください。</p>
+    <div class="presets btns">
+      <button type="button" data-preset="normal" data-target="guarantee">通常★4 106体</button>
+      <button type="button" data-preset="legend" data-target="guarantee">レジェンダリー 145体</button>
+    </div>
+    <div id="guaranteeRows"></div>
+    <button type="button" data-add="guarantee">＋ 区分を追加</button>
+    <div class="total" id="guaranteeTotal"></div>
+  </div>
+</section>
+
+<section id="stepSection" class="hidden">
+  <h2>4. ステップ</h2>
+  <div id="stepRows"></div>
+  <button type="button" id="addStep">＋ ステップを追加</button>
+  <label class="note" style="display:flex;gap:8px;align-items:center;margin-top:12px">
+    <input type="checkbox" id="stepLoop" checked style="width:22px;height:22px"> 最後のステップの次は STEP1 に戻る（周回）
+  </label>
+</section>
+
+<section>
+  <h2>5. 除外キャラ</h2>
+  <p class="note">いつものプールから外れているキャラがいれば。1行に1体。</p>
+  <label for="exPool">どのプールから？</label>
+  <select id="exPool">
+    <option value="normal">通常★4</option>
+    <option value="legend">レジェンダリー</option>
+    <option value="other">その他</option>
+  </select>
+  <label for="excluded">キャラ名</label>
+  <textarea id="excluded" placeholder="例：ひばり（SWORD）"></textarea>
+</section>
+
+<section>
+  <h2>6. その他</h2>
+  <label>バナー画像</label>
+  <div class="seg">
+    <label><input type="radio" name="img" value="yes"><span>あり</span></label>
+    <label><input type="radio" name="img" value="no" checked><span>なし</span></label>
+  </div>
+  <label for="memo">メモ（自由に）</label>
+  <textarea id="memo"></textarea>
+  <div class="btns"><button type="button" id="clearAll" class="del">全部消して最初から</button></div>
+</section>
+
+</main>
+
+<div class="out">
+  <button type="button" class="primary" id="copyJson">JSONをコピー</button>
+  <button type="button" id="dlJson">ファイル保存</button>
+  <button type="button" id="copyText">要約をコピー</button>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "bountyRatesInputV1";
+  var CATS = ["超レジェンダリー","レジェンダリー","注目キャラ","通常★4","★3","★2","その他"];
+  var STAR = { "超レジェンダリー":4, "レジェンダリー":4, "注目キャラ":4, "通常★4":4, "★3":3, "★2":2, "その他":0 };
+  // 既存プールの正本（むせ指定・2026-11-29）
+  var PRESETS = {
+    normal: { category:"通常★4", count:106, newest:"ひばり（SWORD）", oldest:"ルフィ（3000万ベリーの賞金首）", rate:"" },
+    legend: { category:"レジェンダリー", count:145, newest:"プリンス・グルス（SWORD）", oldest:"エース", rate:"" },
+    s3: { category:"★3", count:14, newest:"", oldest:"", rate:"2.5" },
+    s2: { category:"★2", count:19, newest:"", oldest:"", rate:"3.0526315" },
+    s2b: { category:"★2", count:19, newest:"", oldest:"", rate:"3.1578947" }
+  };
+  var GUARANTEE_KINDS = [["none","なし"],["star4","★4確定"],["legend","レジェ確定"],["featured","注目確定"]];
+  var TOL = 0.001; // 合計100%との許容差（%ポイント）。桁の読み違い（0.0001%台×体数）は拾える細かさ
+
+  var state = load() || blank();
+  function blank(){
+    return { bannerName:"", endsAt:"", type:"single", ticketPulls:"10",
+      normal:[], gOn:"no", gOutOf:"", gSlots:"", guarantee:[], steps:[], stepLoop:true,
+      exPool:"normal", excluded:"", img:"no", memo:"" };
+  }
+  function load(){ try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  var $ = function(id){ return document.getElementById(id); };
+  function num(v){ if (v === null || v === undefined) return NaN; var s = String(v).replace(/[％%\s]/g,"").replace(/，/g,".").replace(/[０-９．]/g,function(c){ return c === "．" ? "." : String.fromCharCode(c.charCodeAt(0)-0xFEE0); }); return s === "" ? NaN : Number(s); }
+  function fmt(x, d){ if (!isFinite(x)) return "—"; return String(parseFloat(x.toFixed(d === undefined ? 7 : d))); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  // ===== 区分の行（通常枠・確定枠で共通）=====
+  function rowHtml(list, i, r){
+    var opts = CATS.map(function(c){ return '<option'+(c===r.category?' selected':'')+'>'+c+'</option>'; }).join("");
+    var sub = num(r.rate) * num(r.count);
+    return '<div class="item" data-list="'+list+'" data-i="'+i+'">'+
+      '<div class="item-head"><strong>区分 '+(i+1)+'</strong><button type="button" class="del" data-del="'+list+'" data-i="'+i+'">削除</button></div>'+
+      '<label>区分</label><select data-f="category">'+opts+'</select>'+
+      '<div class="row2">'+
+        '<div><label>1体あたり %</label><input type="text" inputmode="decimal" data-f="rate" value="'+esc(r.rate)+'" placeholder="例：0.0283018"></div>'+
+        '<div><label>体数</label><input type="number" inputmode="numeric" data-f="count" value="'+esc(r.count)+'"></div>'+
+      '</div>'+
+      '<div class="row2">'+
+        '<div><label>最新のキャラ</label><input type="text" data-f="newest" value="'+esc(r.newest)+'"></div>'+
+        '<div><label>最古のキャラ</label><input type="text" data-f="oldest" value="'+esc(r.oldest)+'"></div>'+
+      '</div>'+
+      '<label>キャラ名（注目キャラ・超レジェなど、読点「、」区切り。任意）</label>'+
+      '<input type="text" data-f="names" value="'+esc(r.names||"")+'" placeholder="例：エメト、パシフィスタマークⅢ">'+
+      '<div class="sub" data-sub>小計：'+fmt(sub,5)+'%</div>'+
+    '</div>';
+  }
+  function renderRows(list){
+    var box = $(list+"Rows");
+    box.innerHTML = state[list].map(function(r,i){ return rowHtml(list,i,r); }).join("");
+  }
+  function totals(list){
+    var t = 0, by = {4:0,3:0,2:0,0:0}, bad = false;
+    state[list].forEach(function(r){
+      var s = num(r.rate) * num(r.count);
+      if (!isFinite(s)){ bad = true; return; }
+      t += s; by[STAR[r.category] || 0] += s;
+    });
+    return { total:t, by:by, incomplete:bad };
+  }
+  function renderTotal(list){
+    var el = $(list+"Total"), t = totals(list);
+    if (!state[list].length){ el.className = "total ng"; el.innerHTML = "まだ区分がありません"; return; }
+    var ok = !t.incomplete && Math.abs(t.total - 100) <= TOL;
+    el.className = "total " + (ok ? "ok" : "ng");
+    var diff = t.total - 100;
+    var head = ok ? "合計 " + fmt(t.total,5) + "%　OK" :
+      (t.incomplete ? "未入力の欄があります（合計 " + fmt(t.total,5) + "%）" :
+       "合計 " + fmt(t.total,5) + "%　100%と " + (diff>0?"+":"") + fmt(diff,5) + "% ずれています");
+    var detail = "★4 " + fmt(t.by[4],5) + "%　★3 " + fmt(t.by[3],5) + "%　★2 " + fmt(t.by[2],5) + "%" + (t.by[0] ? "　その他 " + fmt(t.by[0],5) + "%" : "");
+    el.innerHTML = head + "<small>" + detail + (ok ? "" : "<br>数字の読み間違い（桁・似た数字）がないか確認してください") + "</small>";
+  }
+  function addRow(list, preset){
+    var p = preset ? PRESETS[preset] : null;
+    state[list].push(p ? { category:p.category, rate:p.rate, count:String(p.count), newest:p.newest, oldest:p.oldest, names:"" }
+                       : { category:"注目キャラ", rate:"", count:"", newest:"", oldest:"", names:"" });
+    save(); renderRows(list); renderTotal(list);
+  }
+
+  // ===== ステップ =====
+  function stepHtml(i, s){
+    var kinds = GUARANTEE_KINDS.map(function(k){ return '<option value="'+k[0]+'"'+(k[0]===s.gKind?' selected':'')+'>'+k[1]+'</option>'; }).join("");
+    return '<div class="item" data-step="'+i+'">'+
+      '<div class="item-head"><strong>STEP '+(i+1)+'</strong><button type="button" class="del" data-delstep="'+i+'">削除</button></div>'+
+      '<div class="row2">'+
+        '<div><label>ダイヤ数（無料は0）</label><input type="number" inputmode="numeric" data-sf="diamonds" value="'+esc(s.diamonds)+'"></div>'+
+        '<div><label>回数</label><input type="number" inputmode="numeric" data-sf="pulls" value="'+esc(s.pulls)+'"></div>'+
+      '</div>'+
+      '<div class="row2">'+
+        '<div><label>確定</label><select data-sf="gKind">'+kinds+'</select></div>'+
+        '<div><label>確定の体数</label><input type="number" inputmode="numeric" data-sf="gCount" value="'+esc(s.gCount)+'"></div>'+
+      '</div>'+
+    '</div>';
+  }
+  function renderSteps(){ $("stepRows").innerHTML = state.steps.map(function(s,i){ return stepHtml(i,s); }).join(""); }
+
+  // ===== 画面と状態の同期 =====
+  function setRadio(name, v){ var el = document.querySelector('input[name="'+name+'"][value="'+v+'"]'); if (el) el.checked = true; }
+  function applyVisibility(){
+    $("ticketBox").classList.toggle("hidden", state.type !== "ticket");
+    $("stepSection").classList.toggle("hidden", state.type !== "step");
+    $("gBox").classList.toggle("hidden", state.gOn !== "yes");
+  }
+  function renderAll(){
+    ["bannerName","endsAt","ticketPulls","gOutOf","gSlots","excluded","memo"].forEach(function(k){ $(k).value = state[k] || ""; });
+    $("exPool").value = state.exPool || "normal";
+    $("stepLoop").checked = state.stepLoop !== false;
+    setRadio("type", state.type); setRadio("gOn", state.gOn); setRadio("img", state.img);
+    renderRows("normal"); renderRows("guarantee"); renderSteps();
+    renderTotal("normal"); renderTotal("guarantee");
+    applyVisibility();
+  }
+
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (t.id && Object.prototype.hasOwnProperty.call(state, t.id) && t.type !== "radio" && t.type !== "checkbox"){ state[t.id] = t.value; save(); return; }
+    var item = t.closest(".item");
+    if (item && t.dataset.f){
+      var list = item.dataset.list, i = +item.dataset.i;
+      state[list][i][t.dataset.f] = t.value; save();
+      var s = num(state[list][i].rate) * num(state[list][i].count);
+      item.querySelector("[data-sub]").textContent = "小計：" + fmt(s,5) + "%";
+      renderTotal(list); return;
+    }
+    if (item && t.dataset.sf){ state.steps[+item.dataset.step][t.dataset.sf] = t.value; save(); }
+  });
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if (t.type === "radio"){ state[t.name] = t.value; save(); applyVisibility(); return; }
+    if (t.id === "stepLoop"){ state.stepLoop = t.checked; save(); return; }
+    if (t.id === "exPool"){ state.exPool = t.value; save(); return; }
+    var item = t.closest(".item");
+    if (item && t.dataset.f === "category"){ state[item.dataset.list][+item.dataset.i].category = t.value; save(); renderTotal(item.dataset.list); }
+    if (item && t.dataset.sf){ state.steps[+item.dataset.step][t.dataset.sf] = t.value; save(); }
+  });
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.preset){ addRow(t.dataset.target, t.dataset.preset); return; }
+    if (t.dataset.add){ addRow(t.dataset.add); return; }
+    if (t.dataset.del){ state[t.dataset.del].splice(+t.dataset.i,1); save(); renderRows(t.dataset.del); renderTotal(t.dataset.del); return; }
+    if (t.dataset.delstep !== undefined){ state.steps.splice(+t.dataset.delstep,1); save(); renderSteps(); return; }
+    if (t.id === "addStep"){ state.steps.push({ diamonds:"", pulls:"11", gKind:"none", gCount:"" }); save(); renderSteps(); return; }
+    if (t.id === "clearAll"){ if (confirm("入力を全部消しますか？")){ state = blank(); save(); renderAll(); } return; }
+    if (t.id === "copyJson"){ copy(JSON.stringify(buildJson(), null, 2), "JSONをコピーしました"); return; }
+    if (t.id === "copyText"){ copy(buildText(), "要約をコピーしました"); return; }
+    if (t.id === "dlJson"){ download(); return; }
+  });
+
+  // ===== 出力 =====
+  function rowsOut(list){
+    return state[list].map(function(r){
+      var names = (r.names||"").split(/[、,，]/).map(function(s){ return s.trim(); }).filter(Boolean);
+      return { category:r.category, star: STAR[r.category] || null, ratePerUnit: num(r.rate), count: num(r.count),
+               subtotal: Number((num(r.rate)*num(r.count)).toFixed(7)), newest: r.newest||"", oldest: r.oldest||"", names: names };
+    });
+  }
+  function check(list){
+    var t = totals(list);
+    return { total: Number(t.total.toFixed(7)), star4: Number(t.by[4].toFixed(7)), star3: Number(t.by[3].toFixed(7)), star2: Number(t.by[2].toFixed(7)),
+             ok: state[list].length > 0 && !t.incomplete && Math.abs(t.total - 100) <= TOL };
+  }
+  function buildJson(){
+    var j = { schema:"bounty-rates/v1", createdAt:new Date().toISOString(),
+      bannerName: state.bannerName, endsAt: state.endsAt, type: state.type,
+      ticketPulls: state.type === "ticket" ? num(state.ticketPulls) : null,
+      normal: { rows: rowsOut("normal"), check: check("normal") },
+      guarantee: state.gOn === "yes" ? { enabled:true, slots:num(state.gSlots), outOf:num(state.gOutOf), rows: rowsOut("guarantee"), check: check("guarantee") } : { enabled:false },
+      steps: state.type === "step" ? state.steps.map(function(s,i){ return { step:i+1, diamonds:num(s.diamonds), pulls:num(s.pulls), guarantee:{ kind:s.gKind, count: s.gKind === "none" ? 0 : num(s.gCount) } }; }) : [],
+      stepLoop: state.type === "step" ? state.stepLoop !== false : null,
+      excluded: (state.excluded||"").split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean).map(function(n){ return { pool: state.exPool, name:n }; }),
+      hasBannerImage: state.img === "yes", memo: state.memo || "" };
+    return j;
+  }
+  function buildText(){
+    var j = buildJson(), L = [];
+    var typeName = { single:"単発型（1回/11回）", step:"ステップ式", ticket:"チケット式（" + (j.ticketPulls||"?") + "回）" }[j.type];
+    L.push("【提供割合】" + (j.bannerName || "（バナー名未入力）"));
+    L.push("終了：" + (j.endsAt || "未入力") + "　タイプ：" + typeName);
+    L.push("■通常枠（合計 " + fmt(j.normal.check.total,5) + "%・" + (j.normal.check.ok ? "OK" : "要確認") + "）");
+    j.normal.rows.forEach(function(r){ L.push("・" + r.category + " " + (r.names.length ? r.names.join("／") + " " : "") + fmt(r.count,0) + "体 × 各" + fmt(r.ratePerUnit) + "% = " + fmt(r.subtotal,5) + "%" + (r.newest||r.oldest ? "（" + r.newest + "〜" + r.oldest + "）" : "")); });
+    if (j.guarantee.enabled){
+      L.push("■確定枠：" + (j.guarantee.outOf||"?") + "回中" + (j.guarantee.slots||"?") + "枠（合計 " + fmt(j.guarantee.check.total,5) + "%・" + (j.guarantee.check.ok ? "OK" : "要確認") + "）");
+      j.guarantee.rows.forEach(function(r){ L.push("・" + r.category + " " + (r.names.length ? r.names.join("／") + " " : "") + fmt(r.count,0) + "体 × 各" + fmt(r.ratePerUnit) + "% = " + fmt(r.subtotal,5) + "%"); });
+    } else L.push("■確定枠：なし");
+    if (j.steps.length){
+      var kindName = {}; GUARANTEE_KINDS.forEach(function(k){ kindName[k[0]] = k[1]; });
+      L.push("■ステップ（" + (j.stepLoop ? "周回あり" : "周回なし") + "）");
+      j.steps.forEach(function(s){ L.push("・STEP" + s.step + "：ダイヤ" + fmt(s.diamonds,0) + "・" + fmt(s.pulls,0) + "回・" + (s.guarantee.kind === "none" ? "確定なし" : kindName[s.guarantee.kind] + fmt(s.guarantee.count,0) + "体")); });
+    }
+    if (j.excluded.length) L.push("■除外：" + j.excluded.map(function(e){ return e.name; }).join("、"));
+    L.push("■バナー画像：" + (j.hasBannerImage ? "あり" : "なし"));
+    if (j.memo) L.push("■メモ：" + j.memo);
+    return L.join("\n");
+  }
+  function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 1600); }
+  function copy(text, msg){
+    function fallback(){ var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(msg); } catch(e){ toast("コピーできませんでした"); } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ toast(msg); }, fallback); } else fallback();
+  }
+  function download(){
+    var j = buildJson();
+    var blob = new Blob([JSON.stringify(j, null, 2)], { type:"application/json" });
+    var a = document.createElement("a");
+    var name = (j.bannerName || "banner").replace(/[\\/:*?"<>|\s]+/g,"_").slice(0,40);
+    a.href = URL.createObjectURL(blob); a.download = "rates-" + name + ".json";
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast("ファイルを保存しました");
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
