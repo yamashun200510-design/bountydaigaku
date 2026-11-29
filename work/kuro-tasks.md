@@ -91,6 +91,8 @@ X投稿カード用に、属性×スタイルの六角形アイコンを むせ 
   5. 範囲「このキャラからこのキャラまで」をプルダウンで選ぶ → 体数を自動で数える（除外キャラ・手入力の上書きも可）
   6. 確率（1体あたり%）
 - 確定枠「あり」にすると、同じ3〜6の入力セットが確定枠テーブル側にもう1つ出る（★4だけで合計100%を検算）
+- **イレギュラーな回数（学長追加・2026-11-29）**: 単発型は「ボタンの回数」を 1・5・10・11・20 から複数選べて、ほかの回数も自由に入力できる（JSONの pullButtons、例 [1,5,20]）。チケット式の回数とステップごとの回数も、1・5・10・11・20（ステップは30も）のボタンで入れられ、自由な数も可
+  - むせへ: シミュレーターの draw(count, …) は回数を自由に受け取れる。結果の並びは renderStage が 10・11回以外を「6体ずつの行」で並べるので、5回は1行、20回は6・6・6・2の4行になる（20回をきれいに5×4で並べたい場合は、依頼5の差分にある count === 20 の分岐が流用できる）
 - 範囲の候補は、シミュレーターの FES_POOL（2026-11-29時点）のレジェンダリー145体・恒常106体を新しい順に埋め込んだもの。新キャラが増えたら、このリストを更新する（クロがやる）
 - 検算: 通常枠は「★4が選んだ型どおりか」と「合計100%か」、確定枠は「★4だけで100%か」。0.001%を超えるずれは赤で警告
 - 出力: 「JSONをコピー」「ファイル保存」「要約をコピー」。JSONは schema "bounty-rates/v2"（bannerName / endsAt / type / ticketPulls / star4Target / special{enabled,kind,attributes,note} / normal{pickups[tier,names,count,ratePerUnit,subtotal], legend{enabled,from,to,exclude,count,ratePerUnit,subtotal}, standard{同}, star3, star2, check{star4,total,ok}} / guarantee{enabled,slots,outOf,＋normalと同じ形} / steps / stepLoop / hasBannerImage / memo）

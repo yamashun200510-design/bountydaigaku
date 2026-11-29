@@ -50,6 +50,11 @@
   .note{font-size:13px;color:var(--sub)}
   .chk{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:10px}
   .chk input{width:22px;height:22px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chips label{min-width:64px;text-align:center;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:16px;cursor:pointer;background:#fff}
+  .chips input{display:none}
+  .chips label:has(input:checked){background:#e8f0fe;border-color:var(--blue);font-weight:700}
+  .chips button{border-radius:999px;padding:8px 14px;font-size:15px}
 </style>
 </head>
 <body>
@@ -67,13 +72,28 @@
   <input type="text" id="endsAt" placeholder="例：2026/12/03 01:59">
   <label class="l">タイプ</label>
   <div class="seg">
-    <label><input type="radio" name="type" value="single"><span>単発型<br><small>1回/11回</small></span></label>
+    <label><input type="radio" name="type" value="single"><span>単発型<br><small>回数ボタン</small></span></label>
     <label><input type="radio" name="type" value="step"><span>ステップ式</span></label>
     <label><input type="radio" name="type" value="ticket"><span>チケット式</span></label>
   </div>
+  <div id="singleBox" class="hidden">
+    <label class="l">ガチャのボタンは何回？（あるものを全部）</label>
+    <div class="chips" id="pullChips">
+      <label><input type="checkbox" name="pullBtn" value="1"><span>1回</span></label>
+      <label><input type="checkbox" name="pullBtn" value="5"><span>5回</span></label>
+      <label><input type="checkbox" name="pullBtn" value="10"><span>10回</span></label>
+      <label><input type="checkbox" name="pullBtn" value="11"><span>11回</span></label>
+      <label><input type="checkbox" name="pullBtn" value="20"><span>20回</span></label>
+    </div>
+    <label class="l" for="pullOther">ほかの回数（あれば・「、」区切り）</label>
+    <input type="text" id="pullOther" inputmode="numeric" placeholder="例：3、30">
+  </div>
   <div id="ticketBox" class="hidden">
     <label class="l" for="ticketPulls">チケット1枚で何回？</label>
-    <input type="number" id="ticketPulls" inputmode="numeric">
+    <div class="chips">
+      <button type="button" data-tp="1">1</button><button type="button" data-tp="5">5</button><button type="button" data-tp="10">10</button><button type="button" data-tp="11">11</button><button type="button" data-tp="20">20</button>
+    </div>
+    <input type="number" id="ticketPulls" inputmode="numeric" style="margin-top:8px">
   </div>
 </section>
 
@@ -180,7 +200,7 @@
       standard:{ from:"", to:"", count:"", exclude:"", rate:"" } };
   }
   function blank(){
-    return { bannerName:"", endsAt:"", type:"", ticketPulls:"10", star4Target:"", kind:"", specialKind:"", attrs:[], specialNote:"",
+    return { bannerName:"", endsAt:"", type:"", ticketPulls:"10", pullBtns:[], pullOther:"", star4Target:"", kind:"", specialKind:"", attrs:[], specialNote:"",
       normal: blankTable(), gOn:"", gOutOf:"", gSlots:"", guarantee: blankTable(), steps:[], stepLoop:true, img:"", memo:"" };
   }
   function load(){ try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
@@ -296,6 +316,7 @@
       return '<div class="item"><div class="item-head"><strong>STEP '+(i+1)+'</strong><button type="button" class="del" data-delstep="'+i+'">削除</button></div>'+
         '<div class="row2"><div><label class="l">ダイヤ数（無料は0）</label><input type="number" inputmode="numeric" data-sf="diamonds" data-i="'+i+'" value="'+esc(s.diamonds)+'"></div>'+
         '<div><label class="l">回数</label><input type="number" inputmode="numeric" data-sf="pulls" data-i="'+i+'" value="'+esc(s.pulls)+'"></div></div>'+
+        '<div class="chips">' + ["1","5","10","11","20","30"].map(function(n){ return '<button type="button" data-sp="'+n+'" data-i="'+i+'">'+n+'回</button>'; }).join("") + '</div>'+
         '<div class="row2"><div><label class="l">確定</label><select data-sf="gKind" data-i="'+i+'">'+kinds+'</select></div>'+
         '<div><label class="l">確定の体数</label><input type="number" inputmode="numeric" data-sf="gCount" data-i="'+i+'" value="'+esc(s.gCount)+'"></div></div></div>';
     }).join("");
@@ -305,6 +326,7 @@
   function setRadio(name, v){ var el = document.querySelector('input[name="'+name+'"][value="'+v+'"]'); if (el) el.checked = true; }
   function applyVisibility(){
     $("ticketBox").classList.toggle("hidden", state.type !== "ticket");
+    $("singleBox").classList.toggle("hidden", state.type !== "single");
     $("stepSection").classList.toggle("hidden", state.type !== "step");
     $("specialBox").classList.toggle("hidden", state.kind !== "special");
     $("attrBox").classList.toggle("hidden", !isAttr());
@@ -315,9 +337,10 @@
       : "★4の合計を選ぶと、★3・★2 が自動で入ります。";
   }
   function renderAll(){
-    ["bannerName","endsAt","ticketPulls","specialNote","gOutOf","gSlots","memo"].forEach(function(k){ $(k).value = state[k] || ""; });
+    ["bannerName","endsAt","ticketPulls","pullOther","specialNote","gOutOf","gSlots","memo"].forEach(function(k){ $(k).value = state[k] || ""; });
     ["type","star4Target","kind","specialKind","gOn","img"].forEach(function(k){ if (state[k]) setRadio(k, state[k]); });
     document.querySelectorAll('input[name=attr]').forEach(function(c){ c.checked = state.attrs.indexOf(c.value) >= 0; });
+    document.querySelectorAll('input[name=pullBtn]').forEach(function(c){ c.checked = (state.pullBtns||[]).indexOf(c.value) >= 0; });
     $("stepLoop").checked = state.stepLoop !== false;
     renderTable("normal"); renderTable("guarantee"); renderSteps(); applyVisibility();
   }
@@ -345,6 +368,7 @@
     if (d.on){ state[d.k][d.on+"On"] = t.value; save(); renderTable(d.k); return; }
     if (d.pf && (t.tagName === "SELECT" || d.pf === "count" || d.pf === "exclude")){ state[d.k][d.p][d.pf] = t.value; save(); renderTable(d.k); return; }
     if (d.sf){ state.steps[+d.i][d.sf] = t.value; save(); return; }
+    if (t.name === "pullBtn"){ state.pullBtns = Array.prototype.map.call(document.querySelectorAll('input[name=pullBtn]:checked'), function(c){ return c.value; }); save(); return; }
     if (t.name === "attr"){ state.attrs = Array.prototype.map.call(document.querySelectorAll('input[name=attr]:checked'), function(c){ return c.value; }); save(); return; }
     if (t.id === "stepLoop"){ state.stepLoop = t.checked; save(); return; }
     if (t.type === "radio" && Object.prototype.hasOwnProperty.call(state, t.name)){
@@ -355,6 +379,8 @@
   });
   document.addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return; var d = b.dataset;
+    if (d.tp){ state.ticketPulls = d.tp; $("ticketPulls").value = d.tp; save(); return; }
+    if (d.sp !== undefined){ state.steps[+d.i].pulls = d.sp; save(); renderSteps(); return; }
     if (d.addpk){ state[d.addpk].pickups.push({ tier:"注目キャラ", names:"", count:"", rate:"" }); save(); renderTable(d.addpk); return; }
     if (d.delpk){ state[d.delpk].pickups.splice(+d.i,1); save(); renderTable(d.delpk); return; }
     if (d.delstep !== undefined){ state.steps.splice(+d.delstep,1); save(); renderSteps(); return; }
@@ -383,10 +409,15 @@
     }
     return o;
   }
+  function pullButtons(){
+    var a = (state.pullBtns||[]).map(Number).concat(names(state.pullOther).map(num)).filter(function(n){ return isFinite(n) && n > 0; });
+    return a.filter(function(n,i){ return a.indexOf(n) === i; }).sort(function(x,y){ return x - y; });
+  }
   function buildJson(){
     return { schema:"bounty-rates/v2", createdAt:new Date().toISOString(),
       bannerName: state.bannerName, endsAt: state.endsAt, type: state.type || null,
       ticketPulls: state.type === "ticket" ? num(state.ticketPulls) : null,
+      pullButtons: state.type === "single" ? pullButtons() : null,
       star4Target: num(state.star4Target) || null,
       special: state.kind === "special" ? { enabled:true, kind: state.specialKind || null, attributes: isAttr() ? state.attrs : [], note: state.specialNote || "" } : { enabled:false },
       normal: tableOut("normal"),
@@ -404,7 +435,7 @@
   }
   function buildText(){
     var j = buildJson(), L = [];
-    var typeName = { single:"単発型", step:"ステップ式", ticket:"チケット式（" + (j.ticketPulls||"?") + "回）" }[j.type] || "未選択";
+    var typeName = { single:"単発型（" + ((j.pullButtons||[]).length ? j.pullButtons.join("回・") + "回" : "回数未入力") + "）", step:"ステップ式", ticket:"チケット式（" + (j.ticketPulls||"?") + "回）" }[j.type] || "未選択";
     L.push("【提供割合】" + (j.bannerName || "（バナー名未入力）"));
     L.push("終了：" + (j.endsAt || "未入力") + "　タイプ：" + typeName + "　★4合計：" + (j.star4Target ? j.star4Target + "%" : "未選択"));
     if (j.special.enabled) L.push("特殊ガチャ：" + ({ movie:"映画キャラ限定", attribute:"属性限定（" + j.special.attributes.join("・") + "）", other:"その他" }[j.special.kind] || "") + (j.special.note ? "　" + j.special.note : ""));
