@@ -1,0 +1,2657 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/inl-1d658e473424.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/inl-db3ccb01298a.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/inl-f677b10264a4.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/inl-83301d2dc437.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/inl-e924b733710f.png" />
+<title>【最新ガチャ対応】バウンティラッシュ ガチャシミュレーター｜バウンティ大学</title>
+<meta name="description" content="【最新ガチャ対応】ONE PIECE バウンティラッシュのガチャシミュレーター。無料で何回でも回せます。排出率は本家と同じで、ピックアップ狙いの予行演習に最適です。" />
+<meta property="og:title" content="【最新ガチャ対応】バウンティラッシュ ガチャシミュレーター｜バウンティ大学" />
+<meta property="og:description" content="【最新ガチャ対応】無料で何回でも回せる、バウンティラッシュのガチャシミュレーター。排出率は本家と同じです。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://bountydaigaku.com/gacha/" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#e8f4fd; --bg2:#d6ecfb; --panel:#ffffff; --panel2:#f2f8ff;
+    --ink:#12304d; --muted:#5a7a94; --line:#c8e2f5;
+    --blue:#0b6fbf; --blue-dark:#084e86; --blue-soft:#dbefff;
+    --orange:#ff7a1a; --orange-dark:#e85f00; --orange-soft:#fff1e4;
+    --gold:#f5a800; --gold-bg:#fff7d6; --gold-line:#f0c93f;
+    --s3:#7c4dff; --s3-bg:#f0eaff; --s3-line:#b9a3ff;
+    --s2:#2e9e63; --s2-bg:#e6f7ee; --s2-line:#7fd3a3;
+    --shadow:0 10px 30px rgba(11,80,140,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#071a30; --bg2:#0a2442; --panel:#0e2c4d; --panel2:#12365e;
+      --ink:#eaf4ff; --muted:#9db9d4; --line:#24507e;
+      --blue:#3aa0f0; --blue-dark:#7cc2ff; --blue-soft:#143d66;
+      --orange:#ff8a2a; --orange-dark:#ffa04d; --orange-soft:#3d2a12;
+      --gold:#ffd23f; --gold-bg:#3a320e; --gold-line:#c9a227;
+      --s3:#c4b0ff; --s3-bg:#2c2150; --s3-line:#7c6bd6;
+      --s2:#7fe0ab; --s2-bg:#123a28; --s2-line:#2f7d55;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  /* スクロール土台：高さ固定や overflow:hidden でロックせず、
+     WebView内でも縦スクロールが常に効くように明示する */
+  html{
+    height:auto; overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch; overscroll-behavior-y:auto;
+  }
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--ink); line-height:1.6; -webkit-text-size-adjust:100%;
+    height:auto; min-height:100%; overflow-y:visible; overflow-x:hidden;
+    position:relative; touch-action:pan-y pinch-zoom;
+    -webkit-overflow-scrolling:touch;
+  }
+  a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  a{color:var(--blue)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+
+  /* series nav */
+  .series-nav{
+    background:var(--blue-dark);color:#fff;
+    margin:0 -16px;padding:10px 16px;
+  }
+  @media (prefers-color-scheme: dark){ .series-nav{background:#04101f} }
+  .series-nav-inner{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .brand-logo{display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:5px 10px;line-height:0;margin-right:4px;flex:none;text-decoration:none}
+  .brand-logo img{height:38px;width:auto;display:block}
+  .nav-links{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+  .nav-links a{
+    color:#fff;text-decoration:none;font-size:13px;font-weight:700;
+    border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.08);
+  }
+  .nav-links a.current{background:var(--orange);border-color:var(--orange);color:#fff}
+  .nav-links a:not(.current){opacity:.92}
+
+  /* hero */
+  .hero{padding:26px 0 6px;text-align:center}
+  .hero-badge{display:inline-block;background:var(--orange);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:4px 12px;border-radius:999px}
+  .hero h1{margin:12px 0 6px;font-size:clamp(26px,6vw,40px);line-height:1.2;color:var(--blue-dark);font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--orange-dark)}
+  .hero p{margin:0 auto;max-width:640px;color:var(--muted);font-size:15px}
+
+  /* ページヘッダーバナー（シリーズ共通デザイン） */
+  .page-banner{
+    margin:14px 0 0;border-radius:14px;overflow:hidden;line-height:0;
+    border:1.5px solid var(--line);box-shadow:var(--shadow);background:#141414;
+  }
+  .page-banner img{width:100%;height:auto;display:block;aspect-ratio:1983/793}
+  .visually-hidden{
+    position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px}
+  .panel h2{margin:0 0 12px;font-size:19px;color:var(--blue-dark);display:flex;align-items:center;gap:8px}
+  .panel h2::before{content:"";width:8px;height:22px;border-radius:4px;background:var(--orange);flex:none}
+
+  /* バナー選択画面（トップ） */
+  .select-head{margin:18px 0 0;font-size:19px;color:var(--blue-dark);display:flex;align-items:center;gap:8px}
+  .select-head::before{content:"";width:8px;height:22px;border-radius:4px;background:var(--orange);flex:none}
+  .select-note{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .select-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media (max-width:640px){ .select-grid{grid-template-columns:1fr;gap:12px} }
+  .select-card{
+    display:block;text-decoration:none;color:var(--ink);
+    background:var(--panel);border:2px solid var(--line);border-radius:16px;
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .select-card:active{transform:scale(.985)}
+  .select-card .sc-visual{line-height:0;background:#141414}
+  .select-card .sc-visual img{width:100%;height:auto;aspect-ratio:1618/610;object-fit:cover;display:block}
+  .select-card .sc-visual.wide img{aspect-ratio:1496/335}
+  .select-card .sc-visual.wide2 img{aspect-ratio:1496/363}
+  .select-card .sc-visual.fallback{display:flex;gap:0}
+  .select-card .sc-visual.fallback img{width:50%;aspect-ratio:1.35;object-position:top center}
+  .select-card .sc-body{padding:12px 14px 14px}
+  .select-card .sc-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .select-card .sc-num{
+    font-size:11px;font-weight:900;letter-spacing:.05em;color:#fff;
+    background:var(--blue);border-radius:999px;padding:2px 9px;
+  }
+  .select-card .sc-period{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .select-card .sc-rate{
+    margin-left:auto;font-size:11.5px;font-weight:900;color:var(--orange-dark);
+    background:var(--orange-soft);border:1px solid var(--orange);border-radius:999px;padding:2px 9px;
+  }
+  .select-card h3{margin:7px 0 3px;font-size:16.5px;line-height:1.4;color:var(--ink)}
+  .select-card .sc-pick{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .select-card .sc-go{display:inline-block;margin-top:8px;font-size:13px;font-weight:900;color:var(--blue)}
+  @media (max-width:560px){
+    .select-card h3{font-size:15.5px}
+    .select-card .sc-body{padding:10px 12px 12px}
+  }
+
+  /* バナー個別ページ */
+  .back-link{
+    display:inline-flex;align-items:center;gap:4px;margin-top:16px;min-height:42px;
+    font-size:14px;font-weight:900;color:var(--blue-dark);text-decoration:none;
+    background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:7px 16px 7px 12px;
+    box-shadow:var(--shadow);
+  }
+  .back-link:active{transform:scale(.97)}
+  .back-link.bottom{margin-top:18px}
+  .banner-art{margin:12px 0 0;line-height:0;border-radius:16px;overflow:hidden;border:3px solid var(--orange);box-shadow:var(--shadow);background:#141414}
+  .banner-art img{width:100%;height:auto;display:block}
+  .banner-art .art-fallback{display:flex}
+  .banner-art .art-fallback img{width:50%;aspect-ratio:1.5;object-fit:cover;object-position:top center}
+  .banner-title{margin:14px 0 0;font-size:clamp(19px,5vw,26px);line-height:1.35;color:var(--blue-dark);font-weight:900}
+  .banner-period{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:700}
+  .mobile-bar[hidden]{display:none !important}
+
+  /* pickup banner */
+  .pickup-banner{
+    margin-top:12px;background:var(--orange-soft);border:2px solid var(--orange);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .pickup-badge{
+    background:var(--orange);color:#fff;font-weight:900;font-size:13px;letter-spacing:.06em;
+    padding:6px 14px;border-radius:999px;white-space:nowrap;
+  }
+  .pickup-main{font-size:clamp(17px,4.5vw,23px);font-weight:900;line-height:1.35;color:var(--ink)}
+  .pickup-main .pickup-rate{color:var(--orange-dark)}
+  .pickup-sub{width:100%;font-size:13px;color:var(--muted);margin:0}
+
+  /* counters */
+  .counters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:560px){ .counters{grid-template-columns:1fr 1fr;gap:8px} .counter b{font-size:22px !important} }
+  .counter{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+  .counter small{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em}
+  .counter b{display:block;font-size:28px;line-height:1.2;color:var(--blue-dark)}
+  .counter b .unit{font-size:14px;color:var(--muted)}
+  .counter.gold b{color:var(--orange-dark)}
+  .dia-icon{display:inline-block;width:22px;height:19px;object-fit:contain;vertical-align:-3px}
+  .btn .dia-icon{width:15px;height:13px;vertical-align:-2px}
+  .mb-btn .dia-icon{width:14px;height:12px;vertical-align:-2px}
+  .pickup-breakdown{margin-top:12px;font-size:13px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;line-height:1.7}
+  .pickup-breakdown b{color:var(--orange-dark)}
+
+  /* 個人のガチャ統計パネル */
+  .stats-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .stats-head h2{margin:0}
+  .stats-reset{
+    appearance:none;cursor:pointer;font-family:inherit;flex:none;
+    background:transparent;color:var(--muted);border:1.5px solid var(--line);
+    font-size:12px;font-weight:800;padding:7px 10px;border-radius:10px;min-height:38px;
+  }
+  .stats-reset:hover{border-color:var(--muted);color:var(--ink)}
+  .stats-reset:active{transform:scale(.97)}
+  .stats-banner{margin:8px 0 0;font-size:13px;font-weight:800;color:var(--blue-dark)}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  @media (max-width:560px){ .stats-grid{grid-template-columns:1fr 1fr} }
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+  .stat small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.03em;line-height:1.4}
+  .stat b{display:block;font-size:21px;line-height:1.25;color:var(--blue-dark);margin-top:2px}
+  .stat b .unit{font-size:12px;color:var(--muted)}
+  .stat.gold b{color:var(--orange-dark)}
+  .stat .stat-sub{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .stat .stat-sub strong{color:var(--orange-dark)}
+  .stats-cats{margin-top:10px;font-size:13px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;line-height:1.7}
+  .stats-cats b{color:var(--orange-dark)}
+  .stats-note{margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+
+  /* buttons */
+  .gacha-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:16px}
+  @media (max-width:520px){ .gacha-actions{grid-template-columns:1fr} }
+  .btn{
+    appearance:none;border:0;cursor:pointer;border-radius:16px;padding:16px 14px;
+    font-family:inherit;font-weight:900;font-size:17px;line-height:1.3;text-align:center;
+    transition:transform .08s ease, filter .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn small{display:block;font-weight:700;font-size:12px;opacity:.9;margin-top:2px}
+  .btn-single{background:var(--blue);color:#fff;box-shadow:0 6px 0 #064a7d}
+  .btn-single:active{box-shadow:0 2px 0 #064a7d}
+  .btn-ten{background:linear-gradient(180deg,#ff9a3d,var(--orange));color:#fff;box-shadow:0 6px 0 #b34a00;font-size:19px}
+  .btn-ten:active{box-shadow:0 2px 0 #b34a00}
+  .btn-reset{background:transparent;color:var(--muted);border:1.5px solid var(--line);font-size:14px;padding:10px 14px;border-radius:12px;box-shadow:none;width:100%;margin-top:12px}
+  .btn-reset:hover{border-color:var(--muted);color:var(--ink)}
+  .cost-note{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+
+  /* バナー1専用：5ステップ式（本家風ステップ表示） */
+  .btn[hidden],.mb-btn[hidden]{display:none !important}
+  .gacha-actions.single-col{grid-template-columns:1fr}
+  .step-box{margin-top:16px;background:var(--panel2);border:2px solid var(--orange);border-radius:14px;padding:12px 14px}
+  .step-now{display:flex;align-items:baseline;gap:6px;justify-content:center}
+  .step-now .step-word{font-size:15px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+  .step-now b{font-size:38px;line-height:1;color:var(--orange-dark);font-weight:900}
+  .step-now .step-of{font-size:19px;font-weight:900;color:var(--muted)}
+  .step-next{margin:4px 0 0;text-align:center;font-size:12.5px;color:var(--muted);font-weight:700}
+  .step-cycle{margin:3px 0 0;text-align:center;font-size:14px;font-weight:900;letter-spacing:.08em;color:var(--blue-dark)}
+  .step-cycle[hidden]{display:none !important}
+  @media (max-width:460px){
+    .step-list li{flex-wrap:wrap}
+    .step-list li .sl-guarantee{margin-left:0;white-space:normal}
+  }
+  .step-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .step-list li{
+    display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+    background:var(--panel);border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;color:var(--muted);
+  }
+  .step-list li .sl-num{
+    flex:none;font-weight:900;font-size:11px;letter-spacing:.04em;color:#fff;
+    background:#22252b;border-radius:5px;padding:3px 7px;
+  }
+  .step-list li .sl-cost{font-weight:900;color:var(--ink);white-space:nowrap}
+  .step-list li .sl-free{color:var(--orange-dark)}
+  .step-list li .sl-guarantee{margin-left:auto;font-size:11.5px;font-weight:900;color:#9a6d00;background:var(--gold-bg);border:1px solid var(--gold-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .step-list li .sl-guarantee{color:var(--gold)} }
+  .step-list li.current{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,122,26,.25);color:var(--ink)}
+  .step-list li.current .sl-num{background:var(--orange)}
+
+  /* results */
+  .result-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;justify-content:space-between}
+  .result-summary{font-size:14px;color:var(--muted);font-weight:700}
+  .result-summary strong{color:var(--orange-dark)}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+  @media (max-width:760px){ .grid{grid-template-columns:repeat(3,1fr)} }
+  /* スマホでも3列を維持し、カード自体を小さくして結果が縦に伸びすぎないようにする */
+  @media (max-width:460px){
+    .grid{gap:8px}
+    .card{padding:10px 6px 9px;border-radius:12px}
+    .card .face{width:62px;height:62px;margin-top:6px}
+    .card .name{font-size:12px;margin-top:5px}
+    .card .stars{font-size:13px}
+    .card .tag{font-size:10px;padding:2px 6px}
+  }
+  .grid.single{grid-template-columns:minmax(180px,260px);justify-content:center}
+  .card{
+    border-radius:14px;padding:14px 10px 12px;text-align:center;border:2px solid;
+    animation:pop .45s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .card .stars{font-size:15px;letter-spacing:.06em;font-weight:900}
+  .card .face{
+    display:block;width:84px;height:84px;max-width:100%;object-fit:cover;object-position:top center;
+    margin:8px auto 0;border-radius:12px;border:2px solid var(--orange);
+    box-shadow:0 4px 12px rgba(232,95,0,.28);background:var(--panel);
+  }
+  .grid.single .card .face{width:120px;height:120px}
+  .card .name{font-weight:800;font-size:14px;line-height:1.4;margin-top:6px;word-break:break-word}
+  .bd-face{
+    width:22px;height:22px;object-fit:cover;object-position:top center;border-radius:50%;
+    border:1.5px solid var(--orange);vertical-align:-6px;margin-right:4px;background:var(--panel);
+  }
+  .card .tag{font-size:11px;margin-top:6px;display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;background:rgba(127,127,127,.14)}
+  .card.r4{background:var(--gold-bg);border-color:var(--gold-line);color:var(--ink)}
+  .card.r4 .stars{color:#c78a00}
+  @media (prefers-color-scheme: dark){ .card.r4 .stars{color:var(--gold)} }
+  .card.r4{box-shadow:0 0 0 3px rgba(245,168,0,.18), 0 8px 20px rgba(245,168,0,.22)}
+  .card.pickup{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,26,.28), 0 8px 22px rgba(255,122,26,.35)}
+  .card.pickup .stars{color:var(--orange-dark)}
+  .card.pickup .tag{background:var(--orange);color:#fff}
+  .card.r3{background:var(--s3-bg);border-color:var(--s3-line)}
+  .card.r3 .stars{color:var(--s3)}
+  .card.r2{background:var(--s2-bg);border-color:var(--s2-line)}
+  .card.r2 .stars{color:var(--s2)}
+  @keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  @media (prefers-reduced-motion: reduce){ .card{animation:none} .btn{transition:none} }
+  .empty{border:2px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+  .flash{animation:flashBg .5s ease}
+  @keyframes flashBg{0%{box-shadow:0 0 0 4px rgba(255,122,26,.55), var(--shadow)}100%{box-shadow:var(--shadow)}}
+  @media (prefers-reduced-motion: reduce){ .flash{animation:none} }
+
+  /* バナー1専用：本家風ガチャ結果ステージ（オレンジ幾何学背景＋半透明ダークパネル） */
+  .stage{
+    border-radius:16px;padding:12px;border:2px solid #d95d00;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0 2px, transparent 2px 88px),
+      repeating-linear-gradient(-45deg, rgba(120,40,0,.14) 0 2px, transparent 2px 88px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 14px, transparent 14px 28px),
+      linear-gradient(135deg,#ffa02e 0%,#f56b00 55%,#ff8a1e 100%);
+  }
+  .stage-panel{
+    background:rgba(22,17,28,.87);border-radius:12px;padding:12px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+  }
+  /* 結果ステージ（全バナー共通）：タイルはキャラ画像のみ・正方形・全タイル同一サイズ。
+     11回は上段5体＋下段6体で左端をそろえ、下段が1タイル分だけ右にはみ出す */
+  .grows{display:flex;flex-direction:column;gap:8px}
+  .grow{display:flex;gap:8px}
+  .grow.center{justify-content:center}
+  .grow .gtile{flex:0 0 calc((100% - 40px)/6);min-width:0}
+  @media (max-width:560px){
+    .grows{gap:6px}
+    .grow{gap:6px}
+    .grow .gtile{flex-basis:calc((100% - 30px)/6)}
+  }
+  .gtile{
+    background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.25);
+    border-radius:10px;padding:0;color:#fff;overflow:hidden;aspect-ratio:1;
+  }
+  @media (prefers-reduced-motion: reduce){ .gtile{animation:none} }
+  #resultPanel{scroll-margin-top:10px}
+  #resultPanel:focus{outline:none}
+  .gtile.cat-super{border-color:#ffcf3f;box-shadow:0 0 0 2px rgba(255,180,0,.45),0 6px 16px rgba(255,150,0,.35)}
+  .gtile.cat-pickup{border-color:#ff8a2a;box-shadow:0 0 0 2px rgba(255,122,26,.45),0 6px 16px rgba(255,122,26,.35)}
+  .gtile.cat-legend{border-color:rgba(245,168,0,.75)}
+  .gtile .gface{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:top center;
+    background:rgba(255,255,255,.12);
+  }
+  .gtile .gnameonly{
+    display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+    padding:4px;background:rgba(255,255,255,.08);color:#fff;
+    font-size:11px;font-weight:800;line-height:1.35;text-align:center;word-break:break-word;
+  }
+  /* キャラ個別ページへのリンク（結果タイル・プール一覧・履歴・ピックアップ表示） */
+  .gtile-link{display:block;width:100%;height:100%;text-decoration:none;color:inherit}
+  .pool-list a,.pickup-breakdown a,#historyList a,.pickup-main a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  /* 公式イラストもピックアップ顔写真も無いバナーの代替表示 */
+  .banner-art .art-fallback .art-name{
+    flex:1;display:flex;align-items:center;justify-content:center;padding:28px 12px;
+    color:#fff;font-weight:900;font-size:clamp(16px,4.5vw,24px);line-height:1.4;text-align:center;
+  }
+  .select-card .sc-visual.noart{display:flex;align-items:center;justify-content:center;aspect-ratio:1618/610;line-height:1.4}
+  .select-card .sc-visual.noart .sc-noart-text{color:#fff;font-weight:900;font-size:clamp(15px,4vw,20px);text-align:center;padding:10px}
+
+  /* rates table */
+  .rates{width:100%;border-collapse:collapse;font-size:14px}
+  .rates th,.rates td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .rates th{color:var(--blue-dark);font-size:12px;letter-spacing:.05em}
+  .rates td.rate{font-weight:900;font-size:16px;white-space:nowrap}
+  .chip{display:inline-block;font-weight:900;font-size:12px;padding:2px 9px;border-radius:999px;border:1.5px solid}
+  .chip.c4{color:#9a6d00;background:var(--gold-bg);border-color:var(--gold-line)}
+  .chip.cSuper{color:#5b2d00;background:linear-gradient(90deg,#ffe259,#ffa751);border-color:#f0a500}
+  .chip.cLegend{color:#7a5200;background:#ffedb3;border-color:#e3b505}
+  @media (prefers-color-scheme: dark){ .chip.cLegend{color:#ffd97a;background:#4a3a08;border-color:#c9a227} }
+  .pool-head{margin:12px 0 4px;font-weight:800;font-size:13px}
+  .pool-head:first-child{margin-top:10px}
+  .chip.c3{color:var(--s3);background:var(--s3-bg);border-color:var(--s3-line)}
+  .chip.c2{color:var(--s2);background:var(--s2-bg);border-color:var(--s2-line)}
+  .pool-list{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+  .pool-list li{margin:2px 0}
+  details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2)}
+  summary{cursor:pointer;font-weight:800;color:var(--blue-dark);font-size:14px}
+  .notice{background:var(--orange-soft);border:1px solid var(--orange);border-radius:14px;padding:14px 16px;font-size:14px;margin-top:18px}
+  .notice strong{color:var(--orange-dark)}
+  .history{font-size:13px;color:var(--muted)}
+  .history ul{margin:6px 0 0;padding-left:18px}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+  .btn-again{background:var(--blue-soft);color:var(--blue-dark);border:1.5px solid var(--line);font-size:14px;padding:12px 14px;border-radius:12px;width:100%;margin-top:14px;min-height:48px}
+  .btn-again:hover{border-color:var(--blue);color:var(--blue-dark)}
+
+  /* スマホ専用：画面下に固定する抽選バー（PCでは出さない） */
+  .mobile-bar{display:none}
+  @media (max-width:560px){
+    .mobile-bar{
+      display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:var(--panel);border-top:1px solid var(--line);
+      box-shadow:0 -6px 20px rgba(11,80,140,.14);
+    }
+    .mb-btn{
+      appearance:none;border:0;cursor:pointer;border-radius:14px;min-height:54px;
+      font-family:inherit;font-weight:900;font-size:16px;color:#fff;line-height:1.25;padding:7px 6px;
+    }
+    .mb-btn span{display:block;font-size:11px;font-weight:700;opacity:.92}
+    .mb-btn:active{transform:scale(.97)}
+    .mb-single{background:var(--blue);flex:.85;box-shadow:0 4px 0 #064a7d}
+    .mb-ten{background:linear-gradient(180deg,#ff9a3d,var(--orange));flex:1.15;font-size:17px;box-shadow:0 4px 0 #b34a00}
+  }
+
+  /* スマホ：ヘッダー類を圧縮して最初の画面でガチャボタンに届くようにし、
+     排出率テーブルは潰さず縦積みに変形する */
+  @media (max-width:560px){
+    /* 固定の抽選バーにフッターが隠れないよう、下にバーの高さ分の余白を足す */
+    .wrap{padding:0 12px calc(104px + env(safe-area-inset-bottom))}
+    .series-nav{margin:0 -12px;padding:8px 12px}
+    .brand-logo{padding:4px 8px}
+    .brand-logo img{height:32px}
+    .nav-links{gap:5px}
+    .nav-links a{font-size:12px;padding:6px 10px;min-height:38px;display:inline-flex;align-items:center}
+    .hero{padding:14px 0 2px}
+    .page-banner{margin-top:10px;border-radius:10px}
+    .hero h1{margin:8px 0 4px}
+    .hero p{font-size:14px}
+    .pickup-banner{margin-top:12px;padding:12px 14px;gap:8px}
+    .pickup-badge{font-size:12px;padding:4px 11px}
+    .panel{padding:16px 14px;margin-top:14px}
+    .btn{min-height:58px}
+    /* スマホでは主操作の11回ガチャを1回ガチャより上に置く */
+    .gacha-actions{grid-template-columns:1fr}
+    .btn-ten{order:-1}
+    .rates,.rates tbody,.rates tr,.rates td{display:block;width:100%}
+    .rates thead{display:none}
+    .rates tr{padding:9px 0;border-bottom:1px solid var(--line)}
+    .rates tr:last-child{border-bottom:0}
+    .rates td{border-bottom:0;padding:2px 0}
+    .rates td.rate{font-size:15px}
+    summary{padding:6px 0;min-height:40px;display:flex;align-items:center}
+  }
+</style>
+<link rel="canonical" href="https://bountydaigaku.com/gacha/" />
+</head>
+<body>
+<div class="wrap">
+
+  <!-- バウンティ大学シリーズ ナビ -->
+  <nav class="series-nav" aria-label="バウンティ大学シリーズ">
+    <div class="series-nav-inner">
+      <a class="brand-logo" href="/" aria-label="バウンティ大学 トップページへ"><img src="assets/inl-3586e8a7a512.png" alt="バウンティ大学 BOUNTY UNIVERSITY" width="1024" height="341"></a>
+      <div class="nav-links">
+        <a href="/" data-nav="main">メインサイト</a>
+        <a href="/characters/" data-nav="zukan">キャラ一覧</a>
+        <a href="/medal/" data-nav="medal">メダルシミュレーター</a>
+        <a href="#" class="current" aria-current="page">ガチャシミュレーター</a>
+        <a href="/ranking/" data-nav="ranking">最強キャラランキング</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-banner">
+    <img src="assets/inl-3e331672986a.jpg" alt="ガチャシミュレーター" width="1983" height="793" fetchpriority="high" decoding="async">
+  </div>
+
+  <header class="hero">
+    <span class="hero-badge">BOUNTY UNIVERSITY</span>
+    <h1 class="visually-hidden">ガチャシミュレーター</h1>
+    <p>仮想ダイヤで回す、遊び専用のガチャシミュレーション。回したいバナーを選ぶと、そのバナー専用のページで1回・11回ガチャを回せます。</p>
+  </header>
+
+  <!-- バナー選択画面（トップ） -->
+  <main id="homeView">
+    <h2 class="select-head">バナーを選ぶ</h2>
+    <p class="select-note">開催中のバナーはそれぞれ独立したページになっています。タップすると、そのバナーのガチャページに移動します。</p>
+    <div class="select-grid">
+      <a class="select-card" href="#/fes">
+        <div class="sc-visual wide"><img src="assets/inl-a01b34495568.jpg" alt="超バウンティフェス【五老星降星】の公式バナーイラスト" width="1496" height="335"></div>
+        <div class="sc-body">
+          <div class="sc-meta">
+            <span class="sc-num">バナー1</span>
+            <span class="sc-period">2026/11/11 13:59まで</span>
+            <span class="sc-rate">★4 7%</span>
+          </div>
+          <h3>超バウンティフェス【五老星降星】</h3>
+          <p class="sc-pick">ピックアップ：ウォーキュリー聖 ／ ピーター聖（超レジェンダリー・各0.2%）。提供割合表示の実データで抽選します。</p>
+          <span class="sc-go">このバナーを回す →</span>
+        </div>
+      </a>
+      <a class="select-card" href="#/ticket2">
+        <div class="sc-visual wide2"><img src="assets/inl-6df47c2c231a.jpg" alt="超バウンティフェス第2弾【五老星降星】の公式バナーイラスト" width="1496" height="363" loading="lazy"></div>
+        <div class="sc-body">
+          <div class="sc-meta">
+            <span class="sc-num">バナー2</span>
+            <span class="sc-period">2026/11/11 13:59まで</span>
+            <span class="sc-rate">★4 7%</span>
+          </div>
+          <h3>チケット第2弾ガシャ【五老星降星】</h3>
+          <p class="sc-pick">ピックアップ：ナス寿郎聖 ／ サターン聖 ／ マーズ聖（各0.2%）</p>
+          <span class="sc-go">このバナーを回す →</span>
+        </div>
+      </a>
+      <a class="select-card" href="#/uta">
+        <div class="sc-visual"><img src="assets/inl-84ab35cd8ef6.jpg" alt="【2026ウタ誕生日直前】バウンティフェスの公式バナーイラスト（ウタ2種）" width="1618" height="610" loading="lazy"></div>
+        <div class="sc-body">
+          <div class="sc-meta">
+            <span class="sc-num">バナー3</span>
+            <span class="sc-period">2026/10/30 13:59まで</span>
+            <span class="sc-rate">★4 7%</span>
+          </div>
+          <h3>バウンティフェス【2026ウタ誕生日直前】</h3>
+          <p class="sc-pick">ピックアップ：FILM REDウタ ／ ウタ（新時代の歌い手）（各1%）。提供割合表示の実データ構造で抽選します。</p>
+          <span class="sc-go">このバナーを回す →</span>
+        </div>
+      </a>
+      <a class="select-card" href="#/daily">
+        <div class="sc-visual"><img src="assets/inl-862aed7fc90d.jpg" alt="デイリースコアチケット第1弾ガシャの公式バナーイラスト（クマシー）" width="1618" height="610" loading="lazy"></div>
+        <div class="sc-body">
+          <div class="sc-meta">
+            <span class="sc-num">バナー4</span>
+            <span class="sc-period">2027/2/24 13:59まで</span>
+            <span class="sc-rate">★4 5%</span>
+          </div>
+          <h3>デイリースコアチケット第1弾ガシャ</h3>
+          <p class="sc-pick">ピックアップ：クマシー（赤・青・緑・黒・白）（各0.6%）</p>
+          <span class="sc-go">このバナーを回す →</span>
+        </div>
+      </a>
+      <a class="select-card" href="#/kinen">
+        <div class="sc-visual"><img src="assets/inl-43ad2dc8f448.jpg" alt="2ステップ シーズン187開幕記念ガシャの公式バナーイラスト（アラマキとクマ）" width="1455" height="611" loading="lazy"></div>
+        <div class="sc-body">
+          <div class="sc-meta">
+            <span class="sc-num">バナー5</span>
+            <span class="sc-period">2026/11/03 13:59まで</span>
+            <span class="sc-rate">★4 7%</span>
+          </div>
+          <h3>2ステップ シーズン187開幕記念ガシャ</h3>
+          <p class="sc-pick">ピックアップ：くま＆ボニー ／ アラマキ（各1%）。STEP1は無料5回（★4キャラ1体確定）、STEP2はダイヤ50個で30回（★4レジェンダリーキャラ1体確定）の2ステップ式。</p>
+          <span class="sc-go">このバナーを回す →</span>
+        </div>
+      </a>
+      <a class="select-card" href="#/emeth">
+        <div class="sc-visual noart"><span class="sc-noart-text">エメト＆パシフィスタマークⅢ</span></div>
+        <div class="sc-body">
+          <div class="sc-meta">
+            <span class="sc-num">バナー6</span>
+            <span class="sc-period">2026/12/28 13:59まで</span>
+            <span class="sc-rate">★4 7%</span>
+          </div>
+          <h3>バウンティフェス【エメト＆パシフィスタマークⅢ】</h3>
+          <p class="sc-pick">ピックアップ：エメト ／ パシフィスタマークⅢ（各1%）。開催中の最新バウンティフェスです。</p>
+          <span class="sc-go">このバナーを回す →</span>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <!-- バナー個別ページ -->
+  <div id="bannerView" hidden>
+    <a class="back-link" href="#/">← バナー選択に戻る</a>
+    <figure class="banner-art" id="bannerArt"></figure>
+    <h2 class="banner-title" id="bannerTitle"></h2>
+    <p class="banner-period" id="bannerPeriod"></p>
+
+  <!-- ピックアップ対象 -->
+  <section class="pickup-banner" aria-label="ピックアップ対象">
+    <span class="pickup-badge">PICKUP</span>
+    <div class="pickup-main" id="pickupMain"></div>
+    <p class="pickup-sub" id="pickupSub"></p>
+  </section>
+
+  <!-- カウンター -->
+  <section class="panel" id="playPanel" aria-label="ガチャを回す">
+    <h2>ガチャを回す</h2>
+    <div class="counters" aria-live="polite">
+      <div class="counter"><small>総回数</small><b><span id="countTotal">0</span><span class="unit"> 回</span></b></div>
+      <div class="counter"><small id="counterCostLabel">消費ダイヤ合計</small><b><img class="dia-icon" id="counterCostIcon" src="assets/inl-30c9cd72d46f.png" alt=""> <span id="countDia">0</span></b></div>
+      <div class="counter gold"><small>★4 獲得数</small><b><span id="countStar4">0</span><span class="unit"> 体</span></b></div>
+      <div class="counter gold"><small>ピックアップ獲得数</small><b><span id="countPickup">0</span><span class="unit"> 体</span></b></div>
+    </div>
+    <div class="pickup-breakdown" id="pickupBreakdown" aria-live="polite"></div>
+
+    <div class="step-box" id="stepBox" hidden>
+      <div class="step-now"><span class="step-word">STEP</span><b id="stepNowNum">1</b><span class="step-of" id="stepOf">/ 5</span></div>
+      <p class="step-cycle" id="stepCycle" hidden></p>
+      <p class="step-next" id="stepNextNote"></p>
+      <ul class="step-list" id="stepList">
+        <li data-step="1"><span class="sl-num">STEP 1</span><span class="sl-cost"><img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ"> ×10</span><span>11回</span></li>
+        <li data-step="2"><span class="sl-num">STEP 2</span><span class="sl-cost"><img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ"> ×50</span><span>11回</span></li>
+        <li data-step="3"><span class="sl-num">STEP 3</span><span class="sl-cost sl-free">無料</span><span>11回</span></li>
+        <li data-step="4"><span class="sl-num">STEP 4</span><span class="sl-cost"><img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ"> ×50</span><span>11回</span><span class="sl-guarantee">★4キャラ1体確定</span></li>
+        <li data-step="5"><span class="sl-num">STEP 5</span><span class="sl-cost"><img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ"> ×40</span><span>11回</span><span class="sl-guarantee">★4キャラ1体確定</span></li>
+      </ul>
+    </div>
+
+    <div class="gacha-actions" id="gachaActions">
+      <button type="button" class="btn btn-single" id="btnSingle">1回ガチャ<small><img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ"> 5個</small></button>
+      <button type="button" class="btn btn-ten" id="btnTen">11回ガチャ<small><img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ"> 50個</small></button>
+    </div>
+    <p class="cost-note" id="costNote">1回ガチャは仮想ダイヤ5個、11回ガチャは50個を消費します（ゲーム内アイテムとは無関係の架空の数値です）</p>
+    <button type="button" class="btn btn-reset" id="btnReset">カウンターと結果をリセット</button>
+  </section>
+
+  <!-- 結果 -->
+  <section class="panel" id="resultPanel" aria-label="ガチャ結果" tabindex="-1">
+    <div class="result-head">
+      <h2 style="margin:0">結果</h2>
+      <div class="result-summary" id="resultSummary">まだ回していません</div>
+    </div>
+    <div id="resultArea">
+      <div class="empty">「1回ガチャ」か「11回ガチャ」を押すと、ここに結果が表示されます。</div>
+    </div>
+    <button type="button" class="btn btn-again" id="btnAgain" hidden>↑ ガチャを回す場所へ戻る</button>
+    <div class="history" id="historyBox" hidden>
+      <p style="margin:14px 0 0;font-weight:800;color:var(--ink)">直近の★4 獲得履歴</p>
+      <ul id="historyList"></ul>
+    </div>
+  </section>
+
+  <!-- あなたのガチャ記録（この端末に保存される個人統計） -->
+  <section class="panel" id="statsPanel" aria-label="あなたのガチャ記録">
+    <div class="stats-head">
+      <h2>あなたのガチャ記録</h2>
+      <button type="button" class="stats-reset" id="btnStatsReset">このバナーの記録をリセット</button>
+    </div>
+    <p class="stats-banner" id="statsBannerLabel"></p>
+    <div class="stats-grid">
+      <div class="stat"><small>総回転数</small><b><span id="statsTotal">0</span><span class="unit"> 回</span></b></div>
+      <div class="stat"><small id="statsCostLabel">消費ダイヤ合計</small><b><img class="dia-icon" id="statsCostIcon" src="assets/inl-30c9cd72d46f.png" alt=""> <span id="statsDia">0</span></b></div>
+      <div class="stat gold"><small>★4 出現数</small><b><span id="statsStar4">0</span><span class="unit"> 体</span></b><span class="stat-sub" id="statsStar4Rate">出現率 ―（理論値 ―）</span></div>
+      <div class="stat gold"><small>ピックアップ総出現数</small><b><span id="statsPickup">0</span><span class="unit"> 体</span></b></div>
+      <div class="stat"><small>初めてピックアップが出るまで</small><b id="statsFirstPickup">―</b></div>
+      <div class="stat"><small>前回ピックアップから</small><b><span id="statsSinceLast">0</span><span class="unit"> 回</span></b><span class="stat-sub" id="statsSinceNote"></span></div>
+    </div>
+    <div class="stats-cats" id="statsCats" hidden></div>
+    <p class="stats-note">※ この記録は、あなたのブラウザ（この端末）にだけ保存される個人の記録です。サイトに来た全員の合算データではありません。上の「カウンターと結果をリセット」では消えず、このパネルのリセットボタンで、表示中のバナーの記録だけを消せます。</p>
+  </section>
+
+  <!-- 排出率・プール -->
+  <section class="panel" aria-label="排出率と排出プール">
+    <h2>排出率</h2>
+    <table class="rates">
+      <thead><tr><th>レアリティ</th><th>排出率</th><th>内容</th></tr></thead>
+      <tbody id="ratesBody"></tbody>
+    </table>
+    <p style="font-size:13px;color:var(--muted);margin:10px 0 0" id="ratesNote">※ バナー1（超バウンティフェス）の排出率は、2026/10/29にゲーム内の提供割合表示で確認した全区分の個別確率をそのまま使用しています（超レジェンダリー各0.2%／レジェンダリー各0.0193103%／★4各0.0358490%／★3各2.5%／★2各3.0526315%）。</p>
+    <p style="font-size:13px;color:var(--muted);margin:6px 0 0" id="guaranteeNote">※ 確率の判定は1回ごとに独立して行います。天井・確定枠はありません。</p>
+
+    <details>
+      <summary>排出プールを見る（<span id="poolSummary"></span>）</summary>
+      <div id="poolDetails"></div>
+    </details>
+  </section>
+
+    <a class="back-link bottom" href="#/">← バナー選択に戻る</a>
+  </div><!-- /#bannerView -->
+
+  <div class="notice" role="note">
+    <strong>このページについて：</strong>
+    このガチャシミュレーターは「バウンティ大学」の<strong>遊び専用のシミュレーション</strong>です（★4・ピックアップの排出率は実ゲームの公表値を参考にしています）。
+    実際のゲーム『ONE PIECE バウンティラッシュ』のガチャとは<strong>一切関係がありません</strong>。
+    また、<strong>課金要素は一切ありません</strong>。ここで使う「ダイヤ」はページ内だけの仮想カウンターで、購入したり実際のアイテムと交換したりすることはできません。
+  </div>
+
+  <footer>
+    バウンティ大学 ガチャシミュレーター ／ 排出率はバナーにより異なります（★4 7%または5% ・ ★3 35% ・ ★2 58%または60%、ピックアップ各0.2%／1%／0.6%）。詳細は各バナーの排出率表をご覧ください。<br>
+    本ページは非公式ファンコンテンツです。<br>
+    <a href="https://bountydaigaku.com/privacy/">プライバシーポリシー</a>
+  </footer>
+</div>
+
+<!-- スマホ専用：画面下固定の抽選バー（結果を見ながらそのまま回し直せる） -->
+<div class="mobile-bar" id="mobileBar" hidden>
+  <button type="button" class="mb-btn mb-single" id="btnSingleM">1回ガチャ<span><img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ">5個</span></button>
+  <button type="button" class="mb-btn mb-ten" id="btnTenM">11回ガチャ<span><img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ">50個</span></button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ===== 排出プール =====
+  // ★4・★3：図鑑収録キャラ（skills/ データ・images/ MANIFEST 収録キャラ）から選定
+  var POOL4 = [
+    "モンキー・D・ルフィ（ギア5）",
+    "ゴール・D・ロジャー",
+    "マーシャル・D・ティーチ（四皇）",
+    "カイドウ",
+    "シャーロット・リンリン",
+    "シャンクス（神避）",
+    "エドワード・ニューゲート（白ひげ）",
+    "キング",
+    "マーカス・マーズ聖",
+    "イーザンバロン・V・ナス寿郎聖",
+    "トラファルガー・ロー（勝者島）",
+    "くま＆ボニー",
+    "サボ（炎帝）",
+    "クザン",
+    "モンキー・D・ガープ",
+    "ジェイガルシア・サターン聖",
+    "トップマン・ウォーキュリー聖",
+    "シェパード・十・ピーター聖",
+    "光月おでん",
+    "FILM REDウタ",
+    "ルフィ＆エース",
+    "エース＆サボ＆ルフィ（ASL）"
+  ];
+  var POOL3 = [
+    "ロロノア・ゾロ",
+    "サンジ",
+    "ナミ",
+    "ニコ・ロビン",
+    "トニートニー・チョッパー",
+    "ブルック",
+    "フランキー（エッグヘッド）",
+    "ジンベエ（エッグヘッド）",
+    "ジュラキュール・ミホーク",
+    "クロコダイル",
+    "ボア・ハンコック",
+    "マルコ",
+    "ポートガス・D・エース",
+    "トラファルガー・ロー",
+    "ジュエリー・ボニー",
+    "シルバーズ・レイリー",
+    "ロブ・ルッチ",
+    "エネル",
+    "ドルトン",
+    "黄猿",
+    "戦桃丸",
+    "コビー",
+    "ひばり",
+    "キャロット",
+    "イッショウ（藤虎）",
+    "カク（覚醒フォルム）",
+    "スモーカー",
+    "ゲッコー・モリア",
+    "伝説の侍 リューマ",
+    "おそばマスク"
+  ];
+  var POOL2 = [
+    "海兵","海兵隊長","海賊","海賊船員","賞金稼ぎ","狙撃手","剣士","料理人",
+    "船大工","航海士の卵","バウンティハンター","魚人","巨人族の戦士","空島の戦士","革命軍兵士","村の自警団員"
+  ];
+
+  // ===== バナー1（超バウンティフェス）実データ =====
+  // 2026/10/29にゲーム内「提供割合表示」で確認した排出プール全量。
+  // f はキャラ一覧（図鑑）の顔写真と名前で照合できたもののみ（無いキャラは名前のみ表示）。
+  var FES_POOL = {"super": [{"n": "ウォーキュリー聖", "f": "assets/inl-56402db8fd85.jpg"}, {"n": "ピーター聖", "f": "assets/inl-7e7298945007.jpg"}], "legend": [{"n": "グルス（SWORD）", "f": "assets/inl-11d832bc8dd7.jpg"}, {"n": "コビー（SWORD）", "f": "assets/inl-d7b503082db3.jpg"}, {"n": "センゴク（頂上戦争）", "f": "assets/inl-eac479953d4a.jpg"}, {"n": "ドクQ（シクシク）", "f": "assets/inl-888374eb1eba.jpg"}, {"n": "ヴァン・オーガー（ワプワプ）", "f": "assets/inl-bef556ec4723.jpg"}, {"n": "エース＆サボ＆ルフィ", "f": "assets/inl-77a67cd87bd2.jpg"}, {"n": "ピーカ", "f": "assets/inl-6fbb4bf8634b.jpg"}, {"n": "ルフィ（業火拳銃）", "f": "assets/inl-f98b72797a6e.jpg"}, {"n": "ドルトン", "f": "assets/inl-33bc971fa99a.jpg"}, {"n": "ワポル", "f": "assets/inl-0e16fbf86f84.jpg"}, {"n": "カク（因縁の共闘）", "f": "assets/inl-d55e5913c950.jpg"}, {"n": "ルッチ（因縁の共闘）", "f": "assets/inl-d610b2ada656.jpg"}, {"n": "ハイルディン", "f": "assets/inl-a6acf2a87503.jpg"}, {"n": "キュロス", "f": "assets/inl-f0da7ac44c9d.jpg"}, {"n": "ベポ（勝者島）", "f": "assets/inl-7506dd26e5b4.jpg"}, {"n": "くま＆ボニー", "f": "assets/inl-ee8ed3026916.jpg"}, {"n": "ベガパンク", "f": "assets/inl-579a46011b4f.jpg"}, {"n": "フランキー（エッグヘッド）", "f": "assets/inl-298478041a9d.jpg"}, {"n": "ジンベエ（エッグヘッド）", "f": "assets/inl-f153d7fc4c61.jpg"}, {"n": "チョッパー（エッグヘッド）", "f": "assets/inl-70fbe8661aee.jpg"}, {"n": "ロビン（エッグヘッド）", "f": "assets/inl-a39b5b3fce4f.jpg"}, {"n": "ブルック（エッグヘッド）", "f": "assets/inl-923e7151eb34.jpg"}, {"n": "ナミ（エッグヘッド）", "f": "assets/inl-ee4e27fbf7ad.jpg"}, {"n": "ウソップ（エッグヘッド）", "f": "assets/inl-b112d2b2234e.jpg"}, {"n": "緑牛アラマキ（禁憎森々）", "f": "assets/inl-8b44162fba79.jpg"}, {"n": "藤虎イッショウ（盲目の剣豪）", "f": "assets/inl-9d5ad4eb8700.jpg"}, {"n": "ニジ", "f": "assets/inl-2c16ba234bd7.jpg"}, {"n": "ヨンジ", "f": "assets/inl-cfe142bdd142.jpg"}, {"n": "コビー（大佐）", "f": "assets/inl-bb4198e9413d.jpg"}, {"n": "S-シャーク", "f": "assets/inl-fc93f90337de.jpg"}, {"n": "サイ", "f": "assets/inl-b9aa1c460c8c.jpg"}, {"n": "シリュウ（スケスケ）", "f": "assets/inl-158469a40389.jpg"}, {"n": "バージェス", "f": "assets/inl-89567ef82f66.jpg"}, {"n": "イチジ", "f": "assets/inl-91ecc3cd5837.jpg"}, {"n": "サンジ（デービーバック）", "f": "assets/inl-decc30efdd5b.jpg"}, {"n": "ルフィ（デービーバック）", "f": "assets/inl-5c3e1b648abe.jpg"}, {"n": "フォクシー", "f": "assets/inl-2ff822e6df0a.jpg"}, {"n": "レオ", "f": "assets/inl-a2f34166f7e5.jpg"}, {"n": "サンジ（エッグヘッド）", "f": "assets/inl-a8cafef6007d.jpg"}, {"n": "S-ベア", "f": "assets/inl-e724d7445627.jpg"}, {"n": "リリス（PUNK-02）", "f": "assets/inl-5430df500c39.jpg"}, {"n": "ドリー", "f": "assets/inl-09709fe8e546.jpg"}, {"n": "ルフィ（エッグヘッド）", "f": "assets/inl-b00de2644115.jpg"}, {"n": "戦桃丸", "f": "assets/inl-528bd4befc71.jpg"}, {"n": "パシフィスタ", "f": "assets/inl-3bcb24ced461.jpg"}, {"n": "カルガラ", "f": "assets/inl-753d655bfb98.jpg"}, {"n": "ブルーノ（CP9）", "f": "assets/inl-579669f98f97.jpg"}, {"n": "ジャブラ（CP9）", "f": "assets/inl-1e7994718e4f.jpg"}, {"n": "ゾロ（エッグヘッド）", "f": "assets/inl-0ef6497db715.jpg"}, {"n": "S-ホーク", "f": "assets/inl-c00071222adc.jpg"}, {"n": "ブロギー", "f": "assets/inl-b21f4616d50c.jpg"}, {"n": "ステューシー（ベガパンクのスパイ）", "f": "assets/inl-a9473b9c3607.jpg"}, {"n": "カク（覚醒フォルム）", "f": "assets/inl-ff6d6ca7e945.jpg"}, {"n": "ノーランド", "f": "assets/inl-aaaccb80c212.jpg"}, {"n": "レイリー（元ロジャー海賊団／副船長）", "f": "assets/inl-ccbe2729bfad.jpg"}, {"n": "光月おでん", "f": "assets/inl-a591839c19a4.jpg"}, {"n": "緑牛アラマキ（海軍本部／大将）", "f": "assets/inl-0bab312b8daa.jpg"}, {"n": "モモの助", "f": "assets/inl-ba02f719c0c0.jpg"}, {"n": "チョッパー（鬼ヶ島討ち入り）", "f": "assets/inl-cf2885ac4d7e.jpg"}, {"n": "フランキー（鬼ヶ島討ち入り）", "f": "assets/inl-91244839d7c2.jpg"}, {"n": "カラス", "f": "assets/inl-13dd140969cb.jpg"}, {"n": "ベロ・ベティ", "f": "assets/inl-a1888f27b7a3.jpg"}, {"n": "アルベル", "f": "assets/inl-3fdeb9dc849d.jpg"}, {"n": "クイーン（絡繰人間）", "f": "assets/inl-c477b0d51bfc.jpg"}, {"n": "サンジ（鬼ヶ島討ち入り）", "f": "assets/inl-4499f71ad484.jpg"}, {"n": "チンジャオ", "f": "assets/inl-a28880c2bc7e.jpg"}, {"n": "ブリュレ", "f": "assets/inl-b0f129769e5a.jpg"}, {"n": "クラッカー", "f": "assets/inl-b496170c0498.jpg"}, {"n": "フーズ・フー", "f": "assets/inl-f662b6307be5.jpg"}, {"n": "ウソップ（鬼ヶ島討ち入り）", "f": "assets/inl-7960faa7cad5.jpg"}, {"n": "ロビン（鬼ヶ島討ち入り）", "f": "assets/inl-a39b5b3fce4f.jpg"}, {"n": "ブルック（鬼ヶ島討ち入り）", "f": "assets/inl-c6b546a61b33.jpg"}, {"n": "ハクバ（ロンメルのカマイタチ）", "f": "assets/inl-91dec22eb648.jpg"}, {"n": "キラー（鬼ヶ島討ち入り）", "f": "assets/inl-c98ed618370e.jpg"}, {"n": "ホーディ・ジョーンズ", "f": "assets/inl-543d92b1175f.jpg"}, {"n": "ネプチューン", "f": "assets/inl-af7e085a8367.jpg"}, {"n": "ナミ（鬼ヶ島討ち入り）", "f": "assets/inl-96814460811b.jpg"}, {"n": "ジンベエ（鬼ヶ島討ち入り）", "f": "assets/inl-0cb683176c2e.jpg"}, {"n": "キング（大看板）", "f": "assets/inl-946cc0eb6e9c.jpg"}, {"n": "ディアマンテ", "f": "assets/inl-f5823fd181ac.jpg"}, {"n": "トレーボル", "f": "assets/inl-257f3ac6e686.jpg"}, {"n": "マルコ（ワノ国）", "f": "assets/inl-b4aa46c4081a.jpg"}, {"n": "ペロスペロー", "f": "assets/inl-a54a390279ae.jpg"}, {"n": "うるティ", "f": "assets/inl-1088cfa5c2bd.jpg"}, {"n": "ページワン", "f": "assets/inl-36d7b8fb4655.jpg"}, {"n": "ジョズ", "f": "assets/inl-c5670939ca28.jpg"}, {"n": "シリュウ（元インペルダウン看守長）", "f": "assets/inl-4b4c8546e546.jpg"}, {"n": "おそばマスク", "f": "assets/inl-c53201b2bb5d.jpg"}, {"n": "ジャッジ", "f": "assets/inl-14ba31aeafe6.jpg"}, {"n": "ビビ＆カルー", "f": "assets/inl-7632a63ff4d2.jpg"}, {"n": "ロー（鬼ヶ島討ち入り）", "f": "assets/inl-515539dce052.jpg"}, {"n": "キッド（鬼ヶ島討ち入り）", "f": "assets/inl-8e4dbae8c8b7.jpg"}, {"n": "ルフィ（鬼ヶ島討ち入り）", "f": "assets/inl-ccee4cbc182b.jpg"}, {"n": "ブルック（ホールケーキアイランド）", "f": "assets/inl-b535e0a89574.jpg"}, {"n": "ドフラミンゴ（ドンキホーテ海賊団／船長）", "f": "assets/inl-bf8a0cc649e3.jpg"}, {"n": "シュガー", "f": "assets/inl-f675dd8426a5.jpg"}, {"n": "ペル", "f": "assets/inl-f2460076eaf7.jpg"}, {"n": "ジャック（大看板）", "f": "assets/inl-9c7e86d95868.jpg"}, {"n": "クイーン（大看板）", "f": "assets/inl-55288a3a5d0d.jpg"}, {"n": "レイリー（ロジャー海賊団／副船長）", "f": "assets/inl-e78fe0bf4590.jpg"}, {"n": "ナミ（ホールケーキアイランド）", "f": "assets/inl-e2e1c70833c8.jpg"}, {"n": "チョッパー（怪物強化）", "f": "assets/inl-2267f4769261.jpg"}, {"n": "ロビン（エニエス・ロビー）", "f": "assets/inl-5959cfdf3816.jpg"}, {"n": "フランキー将軍", "f": "assets/inl-6bf0174be750.jpg"}, {"n": "ゴッドウソップ", "f": "assets/inl-93bc5c32aab5.jpg"}, {"n": "ニューゲート", "f": "assets/inl-d4c08e72a7b8.jpg"}, {"n": "ガープ", "f": "assets/inl-29163cd65c65.jpg"}, {"n": "ゾロ（一大・三千・大千・世界）", "f": "assets/inl-8392f35f9d48.jpg"}, {"n": "サンジ（ロイヤルウェディング）", "f": "assets/inl-0d70fef2f792.jpg"}, {"n": "錦えもん", "f": "assets/inl-254edc7adc78.jpg"}, {"n": "ルフィ（ルフィ・ロー海賊同盟）", "f": "assets/inl-a729ed496bc7.jpg"}, {"n": "クロコダイル（頂上戦争）", "f": "assets/inl-afb13eb0621a.jpg"}, {"n": "モリア（頂上戦争）", "f": "assets/inl-a0f28673b3f9.jpg"}, {"n": "センゴク（海軍本部／元帥）", "f": "assets/inl-c0438c00a23c.jpg"}, {"n": "イワンコフ", "f": "assets/inl-498059e50cdb.jpg"}, {"n": "マゼラン", "f": "assets/inl-7308ca5cb749.jpg"}, {"n": "藤虎（海軍本部／大将）", "f": "assets/inl-ab42c1977094.jpg"}, {"n": "ルッチ（CP0）", "f": "assets/inl-a9851cf0863c.jpg"}, {"n": "キッド（新世界）", "f": "assets/inl-62be08c811d0.jpg"}, {"n": "X・ドレーク", "f": "assets/inl-1f66d6b7d06d.jpg"}, {"n": "レイリー（冥王／海賊王の右腕）", "f": "assets/inl-35b3b218fa32.jpg"}, {"n": "ミホーク", "f": "assets/inl-cf7ce5c55a88.jpg"}, {"n": "ハンコック（九蛇海賊団／船長）", "f": "assets/inl-2169130f819e.jpg"}, {"n": "カタクリ（超人）", "f": "assets/inl-881c07f87555.jpg"}, {"n": "エネル", "f": "assets/inl-5fe873dcdbb4.jpg"}, {"n": "サボ（ルフィの兄）", "f": "assets/inl-31d8dd017247.jpg"}, {"n": "カイドウ（百獣海賊団／総督）", "f": "assets/inl-aa8185adc667.jpg"}, {"n": "くま（王下七武海）", "f": "assets/inl-209bb68e9b58.jpg"}, {"n": "ジンベエ（王下七武海）", "f": "assets/inl-34a5a4850427.jpg"}, {"n": "カタクリ（スイート3将星）", "f": "assets/inl-47508cf1f975.jpg"}, {"n": "リンリン", "f": "assets/inl-d18c2cd1b6fe.jpg"}, {"n": "ルフィ（バウンドマン）", "f": "assets/inl-061551720e2c.jpg"}, {"n": "ドフラミンゴ（王下七武海）", "f": "assets/inl-b097c232e7e8.jpg"}, {"n": "ナミ（水着）", "f": "assets/inl-693df56d4418.jpg"}, {"n": "ハンコック（水着）", "f": "assets/inl-8b882ac416f1.jpg"}, {"n": "黄猿", "f": "assets/inl-f83e1d86ebf1.jpg"}, {"n": "サボ（革命軍／参謀総長）", "f": "assets/inl-52832b063fab.jpg"}, {"n": "クザン", "f": "assets/inl-fb064e552852.jpg"}, {"n": "赤犬", "f": "assets/inl-7eac9833172c.jpg"}, {"n": "白ひげ（エドワード・ニューゲート）", "f": "assets/inl-1d25504cac68.jpg"}, {"n": "エース（二番隊隊長）", "f": "assets/inl-94360adcd341.jpg"}, {"n": "ロー（ハートの海賊団／船長）", "f": "assets/inl-b019506a5540.jpg"}, {"n": "キッド（キッド海賊団／船長）", "f": "assets/inl-271ed74211db.jpg"}, {"n": "モリア（王下七武海）", "f": "assets/inl-7650f31404e6.jpg"}, {"n": "ハンコック（王下七武海）", "f": "assets/inl-3d899e096ba8.jpg"}], "normal": [{"n": "ひばり（SWORD）", "f": "assets/inl-2fe38f39e931.jpg"}, {"n": "ミス・バレンタイン", "f": "assets/inl-a9e46c8a9ccd.jpg"}, {"n": "Mr.5", "f": "assets/inl-41a22b8af5d7.jpg"}, {"n": "コアラ", "f": "assets/inl-7e80db13194b.jpg"}, {"n": "ヘルメッポ", "f": "assets/inl-9660c2de81b9.jpg"}, {"n": "ボニー（エッグヘッド）", "f": "assets/inl-fe6b779b05df.jpg"}, {"n": "ヨーク（PUNK-06 欲）", "f": "assets/inl-61f3b990eaa9.jpg"}, {"n": "カリブー", "f": "assets/inl-9ee993fb9c71.jpg"}, {"n": "バンダー・デッケン九世", "f": "assets/inl-2c5117b9565e.jpg"}, {"n": "イデオ", "f": "assets/inl-db141dda7a1d.jpg"}, {"n": "エリザベローII世", "f": "assets/inl-c4b5cdcf2805.jpg"}, {"n": "ブラックマリア", "f": "assets/inl-b2056455a54b.jpg"}, {"n": "イナズマ", "f": "assets/inl-15f485f119de.jpg"}, {"n": "ハック", "f": "assets/inl-0b6981a718de.jpg"}, {"n": "ササキ", "f": "assets/inl-217d84b8033c.jpg"}, {"n": "アトラス（PUNK-05 暴）", "f": "assets/inl-7d01438cadc1.jpg"}, {"n": "ガン・フォール", "f": "assets/inl-10fbcb0342bc.jpg"}, {"n": "キャロット", "f": "assets/inl-d8dc5b0d1028.jpg"}, {"n": "お玉＆狛ちよ", "f": "assets/inl-5790bfcf57b9.jpg"}, {"n": "ペドロ", "f": "assets/inl-574a3fcd8e0b.jpg"}, {"n": "オーブン", "f": "assets/inl-337980844f34.jpg"}, {"n": "プリン", "f": "assets/inl-c6f5d74345e8.jpg"}, {"n": "ドレーク（SWORD隊長）", "f": "assets/inl-1f66d6b7d06d.jpg"}, {"n": "ヒョウ五郎", "f": "assets/inl-d76d227fe693.jpg"}, {"n": "雷ぞう", "f": "assets/inl-5c9944127fef.jpg"}, {"n": "しのぶ", "f": "assets/inl-fd02769e0eb8.jpg"}, {"n": "ベラミー", "f": "assets/inl-53218851e01f.jpg"}, {"n": "フラの介", "f": "assets/inl-18a21d74affd.jpg"}, {"n": "ウソ八", "f": "assets/inl-da66d3367c71.jpg"}, {"n": "ビスタ", "f": "assets/inl-ab43d107b2ef.jpg"}, {"n": "バージェス（チャンピオン）", "f": "assets/inl-89567ef82f66.jpg"}, {"n": "戦桃丸（科学部隊隊長）", "f": "assets/inl-528bd4befc71.jpg"}, {"n": "コビー（曹長）", "f": "assets/inl-2eef680aecd0.jpg"}, {"n": "ホネ吉", "f": "assets/inl-a22855c1d9ed.jpg"}, {"n": "おロビ", "f": "assets/inl-c71a26a3ee09.jpg"}, {"n": "モネ", "f": "assets/inl-b2bec6c0ac0c.jpg"}, {"n": "ヴェルゴ", "f": "assets/inl-81939f350a56.jpg"}, {"n": "セニョール・ピンク", "f": "assets/inl-87e232aa4904.jpg"}, {"n": "ベビー5", "f": "assets/inl-eab1528369ac.jpg"}, {"n": "イゾウ", "f": "assets/inl-9e4e0aa3daee.jpg"}, {"n": "黒炭カン十郎", "f": "assets/inl-dfb1869bc38e.jpg"}, {"n": "ジンベエ（ホールケーキアイランド）", "f": "assets/inl-26b4ce42bde3.jpg"}, {"n": "プリン（ビッグ・マム海賊団／船員）", "f": "assets/inl-7a50085bb4cd.jpg"}, {"n": "ミス・ゴールデンウィーク", "f": "assets/inl-1c2bb8641ff5.jpg"}, {"n": "Mr.3", "f": "assets/inl-229cee3220e7.jpg"}, {"n": "ネコマムシ", "f": "assets/inl-ad6285ea25ab.jpg"}, {"n": "イヌアラシ", "f": "assets/inl-9790a5c19c95.jpg"}, {"n": "コアラ（革命軍／幹部）", "f": "assets/inl-f013ce2ac8c7.jpg"}, {"n": "キャロット（ミンク族）", "f": "assets/inl-822686a31bc6.jpg"}, {"n": "アシュラ童子", "f": "assets/inl-c4ed44cd1272.jpg"}, {"n": "居眠り狂死郎", "f": "assets/inl-a658d4157711.jpg"}, {"n": "河松", "f": "assets/inl-11aa6ada12b4.jpg"}, {"n": "菊之丞", "f": "assets/inl-06d4c48ad09f.jpg"}, {"n": "エース（火拳）", "f": "assets/inl-3e7dae63622b.jpg"}, {"n": "クザン（元海軍本部大将）", "f": "assets/inl-4c97f682cef8.jpg"}, {"n": "アプー", "f": "assets/inl-2856b8316637.jpg"}, {"n": "ウルージ", "f": "assets/inl-c504fb7b3815.jpg"}, {"n": "ルフィ（スネイクマン）", "f": "assets/inl-177c993f2f46.jpg"}, {"n": "スモーカー（海軍GL第5支部／中将）", "f": "assets/inl-931309ac90fb.jpg"}, {"n": "コラソン", "f": "assets/inl-a63b380d5adc.jpg"}, {"n": "ロー（死の外科医）", "f": "assets/inl-bfcea0cd2d17.jpg"}, {"n": "ルフィ太郎", "f": "assets/inl-e6a9dd094aeb.jpg"}, {"n": "おナミ", "f": "assets/inl-430b8e9d6948.jpg"}, {"n": "スモーカー（シャンブルズ）", "f": "assets/inl-c59b5ff03c30.jpg"}, {"n": "ペローナ（ゴーストプリンセス）", "f": "assets/inl-a74bf0b7671f.jpg"}, {"n": "シーザー・クラウン", "f": "assets/inl-d75a92c91a5d.jpg"}, {"n": "バギー（王下七武海）", "f": "assets/inl-766ca5594d58.jpg"}, {"n": "ヒナ", "f": "assets/inl-7100f7f7cfa2.jpg"}, {"n": "カク（CP9）", "f": "assets/inl-91b008c751c7.jpg"}, {"n": "ルッチ（CP9）", "f": "assets/inl-77f999747b9c.jpg"}, {"n": "キャベンディッシュ", "f": "assets/inl-5e0605855b52.jpg"}, {"n": "バルトロメオ", "f": "assets/inl-2615bfa108b8.jpg"}, {"n": "マルコ（一番隊隊長）", "f": "assets/inl-4060f8896a09.jpg"}, {"n": "エース（海賊王の息子）", "f": "assets/inl-a3c8ea35f69a.jpg"}, {"n": "ロビン（ハッピーホリデー）", "f": "assets/inl-e9a5ff0a8aed.jpg"}, {"n": "チョッパー（ハッピーホリデー）", "f": "assets/inl-6ca516e0d3e4.jpg"}, {"n": "レイジュ", "f": "assets/inl-e2187816762c.jpg"}, {"n": "サンジ（ホールケーキアイランド）", "f": "assets/inl-4c660a618737.jpg"}, {"n": "ペローナ（スリラーバーク四怪人）", "f": "assets/inl-7433a7f43bdd.jpg"}, {"n": "希望の星 ナイトメア・ルフィ", "f": "assets/inl-1bc8f638375e.jpg"}, {"n": "ワノ国 ゾロ十郎", "f": "assets/inl-22faa5fc4bf1.jpg"}, {"n": "ワノ国 トラファルガー・ロー", "f": "assets/inl-d99dea788d9c.jpg"}, {"n": "2年後／船大工 フランキー", "f": "assets/inl-b42bce4fdc0a.jpg"}, {"n": "ブルック（2年後／音楽家）", "f": "assets/inl-94b4b7e897a1.jpg"}, {"n": "ロビン（2年後／考古学者）", "f": "assets/inl-ef8b9565b9bd.jpg"}, {"n": "チョッパー（2年後／船医）", "f": "assets/inl-6ac2307e27ef.jpg"}, {"n": "ウソップ（2年後／狙撃手）", "f": "assets/inl-f616825da74b.jpg"}, {"n": "サンジ（2年後／コック）", "f": "assets/inl-f4b6362b15a2.jpg"}, {"n": "ナミ（2年後／航海士）", "f": "assets/inl-eeb479f9f857.jpg"}, {"n": "ゾロ（2年後／戦闘員）", "f": "assets/inl-b92dcdd4e106.jpg"}, {"n": "ルフィ（2年後／船長）", "f": "assets/inl-63f90d7716ce.jpg"}, {"n": "カヤ", "f": "assets/inl-d63b555ece71.jpg"}, {"n": "ミホーク（王下七武海）", "f": "assets/inl-fed45a417dfa.jpg"}, {"n": "スモーカー（海軍本部／大佐）", "f": "assets/inl-8e58d874b08c.jpg"}, {"n": "ワポル（ドラム王国／元国王）", "f": "assets/inl-d7c596dd6712.jpg"}, {"n": "ルフィ（ゴムゴムの暴風雨）", "f": "assets/inl-495e85302c50.jpg"}, {"n": "ビビ（孔雀スラッシャー）", "f": "assets/inl-bcc3b309bef9.jpg"}, {"n": "ヤソップ", "f": "assets/inl-118e54ed1234.jpg"}, {"n": "アーロン", "f": "assets/inl-de2ee0e15f4f.jpg"}, {"n": "チョッパー（腕力強化）", "f": "assets/inl-428468802a8f.jpg"}, {"n": "ゾロ（百八煩悩鳳）", "f": "assets/inl-a43340944828.jpg"}, {"n": "ミス・オールサンデー", "f": "assets/inl-5a9e404bc826.jpg"}, {"n": "Mr.2・ボン・クレー", "f": "assets/inl-600f1c543bcf.jpg"}, {"n": "クロコダイル（王下七武海）", "f": "assets/inl-5271304a861b.jpg"}, {"n": "エネル（神）", "f": "assets/inl-ee83d767fcda.jpg"}, {"n": "ルフィ（3000万ベリーの賞金首）", "f": "assets/inl-f6853f9ce5ac.jpg"}], "s3": ["クロオビ", "チュウ", "はっちゃん", "キャプテン・クロ", "ギン", "ドン・クリーク", "ゼフ", "バギー（バギー海賊団／船長）", "アルビダ（スベスベの実）", "ナミ（天候棒）", "たしぎ", "ミス・ウェンズデー", "ウソップ（5tハンマー）", "サンジ（仔牛肉ショット）"], "s2": ["サンジ（麦わらの一味／コック）", "ナミ（航海士）", "チョッパー（船医）", "ロビン（考古学者）", "ルフィ（船長）", "ゾロ（戦闘員）", "ウソップ（狙撃手）", "ブチ", "コビー（雑用）", "ヘルメッポ（七光り）", "カバジ", "アルビダ（アルビダ海賊団／船長）", "ヒグマ", "ジョニー", "モーガン", "ヨサク", "ジャンゴ", "フランキー（船大工）", "ブルック（音楽家）"]};
+  var FES_RATES = { super:0.002, legend:0.000193103, normal:0.000358490, s3:0.025, s2:0.030526315 };
+  var CAT_LABELS = { super:"超レジェンダリー", legend:"レジェンダリー", normal:"★4", s3:"★3", s2:"★2", pickup:"ピックアップ" };
+
+  // ===== バナー3（バウンティフェス／ウタ）実データ =====
+  // ピックアップ以外の★4は、バナー1の★4プール253体（超レジェ2＋レジェンダリー145＋通常★4 106）から
+  // コビー（SWORD）とグルス（SWORD）の2体を除いた251体。顔写真はバナー1の紐付けをそのまま使う。
+  var UTA_EXCLUDE = ["コビー（SWORD）", "グルス（SWORD）"];
+  var UTA_POOL4 = [];
+  ["super", "legend", "normal"].forEach(function(cat){
+    FES_POOL[cat].forEach(function(e){
+      if (UTA_EXCLUDE.indexOf(e.n) === -1) UTA_POOL4.push({ n: e.n, f: e.f || null });
+    });
+  });
+
+  // ===== バナー5（シーズン187開幕記念）★4プール =====
+  // ピックアップ以外の★4は、バナー1の★4プール253体（超レジェ2＋レジェンダリー145＋通常★4 106）から
+  // ピックアップ2体（くま＆ボニー／緑牛アラマキ（禁憎森々））を除いた251体。区分（cat）と顔写真はバナー1の紐付けをそのまま使う。
+  var KINEN_EXCLUDE = ["くま＆ボニー", "緑牛アラマキ（禁憎森々）"];
+  var KINEN_POOL4 = [];
+  ["super", "legend", "normal"].forEach(function(cat){
+    FES_POOL[cat].forEach(function(e){
+      if (KINEN_EXCLUDE.indexOf(e.n) === -1) KINEN_POOL4.push({ n: e.n, f: e.f || null, cat: cat });
+    });
+  });
+
+  // ===== バナー4（デイリースコアチケット第1弾／クマシー）実データプール =====
+  // レジェンダリーはバナー1のレジェンダリーリスト第79〜145番（キング（大看板）〜ハンコック（王下七武海））の67体、
+  // 普通の★4はバナー1の普通の★4リスト第23〜106番（ドレーク（SWORD隊長）〜ルフィ（3000万ベリーの賞金首））の84体。
+  // 顔写真はバナー1の紐付けをそのまま使う。★3・★2は他バナーと同じリスト。
+  var DAILY_LEGEND = FES_POOL.legend.slice(78, 145);
+  var DAILY_NORMAL = FES_POOL.normal.slice(22, 106);
+  var DAILY_RATES = { pickup: 0.006, legend: 0.000132450, normal: 0.000132450, s3: 0.025, s2: 0.031578947 };
+
+  // ===== バナー6（バウンティフェス／エメト＆パシフィスタマークⅢ）★4プール =====
+  // ピックアップ以外のレジェンダリーは、神ゲー攻略の同バナー「排出キャラ一覧」（2026/11/29確認）に
+  // 載っていたフェス限定47種。うち43種はバナー1のレジェンダリーと名前・顔写真を照合できたもの
+  // （神ゲー攻略の短縮表記は図鑑の表記に読み替えた）、残り4種（プリンス・グルス／コビー＆ヘルメッポ／
+  // カク＆ゾロ／ルッチ＆ルフィ）はバナー1のデータに無い新しめのキャラのため名前のみで収録する。
+  // 通常の★4はバナー1の通常★4プール106種をそのまま使う。超レジェンダリーは排出対象外。
+  var EMETH_LEGEND_NAMES = [
+    "ハイルディン", "キュロス", "ピーカ", "ルフィ（業火拳銃）", "ドルトン", "ワポル",
+    "センゴク（頂上戦争）", "ドクQ（シクシク）", "ヴァン・オーガー（ワプワプ）", "エース＆サボ＆ルフィ",
+    "ベポ（勝者島）", "くま＆ボニー", "ベガパンク", "フランキー（エッグヘッド）", "ジンベエ（エッグヘッド）",
+    "チョッパー（エッグヘッド）", "ロビン（エッグヘッド）", "ブルック（エッグヘッド）", "ナミ（エッグヘッド）",
+    "ウソップ（エッグヘッド）", "緑牛アラマキ（禁憎森々）", "藤虎イッショウ（盲目の剣豪）", "サンジ（デービーバック）",
+    "ルフィ（デービーバック）", "フォクシー", "レオ", "サイ", "シリュウ（スケスケ）", "バージェス",
+    "イチジ", "ニジ", "ヨンジ", "コビー（大佐）", "S-シャーク", "サンジ（エッグヘッド）", "S-ベア",
+    "リリス（PUNK-02）", "ドリー", "ブロギー", "ステューシー（ベガパンクのスパイ）", "カク（覚醒フォルム）",
+    "ブルーノ（CP9）", "ジャブラ（CP9）"
+  ];
+  var EMETH_LEGEND_NEW = ["プリンス・グルス", "コビー＆ヘルメッポ", "カク＆ゾロ", "ルッチ＆ルフィ"];
+  var EMETH_LEGEND = [];
+  var EMETH_POOL4 = [];
+  (function(){
+    var byName = {};
+    FES_POOL.legend.forEach(function(e){ byName[e.n] = e; });
+    EMETH_LEGEND_NAMES.forEach(function(n){
+      var e = byName[n];
+      if (e){ var row = { n: e.n, f: e.f || null, cat: "legend" }; EMETH_LEGEND.push(row); EMETH_POOL4.push(row); }
+    });
+    EMETH_LEGEND_NEW.forEach(function(n){
+      var row = { n: n, f: null, cat: "legend" }; EMETH_LEGEND.push(row); EMETH_POOL4.push(row);
+    });
+    FES_POOL.normal.forEach(function(e){ EMETH_POOL4.push({ n: e.n, f: e.f || null, cat: "normal" }); });
+  })();
+
+  // ===== バナー定義（2026/10/28 ゲーム内表示で確認した排出率）=====
+  // ★3 は全バナー共通 35%。★4・★2・ピックアップ割合はバナーごとに異なる
+  var BANNERS = {
+    fes: {
+      label: "超バウンティフェス【五老星降星】",
+      art: "assets/inl-a01b34495568.jpg",
+      artAlt: "超バウンティフェス【五老星降星】の公式バナーイラスト",
+      artW: 1496,
+      artH: 335,
+      period: "2026/11/11 13:59まで",
+      // バナー1は提供割合表示の実データ（FES_POOL＋FES_RATES）で抽選する
+      real: true,
+      pickups: ["ウォーキュリー聖", "ピーター聖"],
+      pickupRate: 0.002,
+      otherRate: 0.066,
+      rate4: 0.07,
+      rate2: 0.58
+    },
+    ticket2: {
+      label: "チケット第2弾ガシャ【五老星降星】",
+      art: "assets/inl-6df47c2c231a.jpg",
+      artAlt: "超バウンティフェス第2弾【五老星降星】の公式バナーイラスト",
+      artW: 1496,
+      artH: 363,
+      period: "2026/11/11 13:59まで",
+      // バナー2は提供割合表示の実データ（T2テーブル）で抽選する4ステップ式
+      ticket2Real: true,
+      pickups: ["イーザンバロン・V・ナス寿郎聖", "ジェイガルシア・サターン聖", "マーカス・マーズ聖"],
+      pickupRate: 0.002,
+      otherRate: 0.064,
+      rate4: 0.07,
+      rate2: 0.58
+    },
+    uta: {
+      label: "バウンティフェス【2026ウタ誕生日直前】",
+      art: "assets/inl-84ab35cd8ef6.jpg",
+      artAlt: "【2026ウタ誕生日直前】バウンティフェスの公式バナーイラスト（ウタ2種）",
+      // バナー3は提供割合表示の実データ構造（UTA_POOL4＋FES_POOLの★3/★2）で抽選し、本家風ステージで表示する
+      utaReal: true,
+      stage: true,
+      // バナーに写るウタ2種（FILM REDウタ／新時代の歌い手）がピックアップ
+      pickups: ["FILM REDウタ", "ウタ（新時代の歌い手）"],
+      pickupRate: 0.01,
+      otherRate: 0.05,
+      rate4: 0.07,
+      rate2: 0.58,
+      period: "2026/10/30 13:59まで"
+    },
+    daily: {
+      label: "デイリースコアチケット第1弾ガシャ",
+      art: "assets/inl-862aed7fc90d.jpg",
+      artAlt: "デイリースコアチケット第1弾ガシャの公式バナーイラスト（クマシー）",
+      // バナー4は提供割合表示の実データ（DAILYテーブル）で抽選するチケットガチャ。
+      // ステップ式ではなく、チケット1枚で10回引く（本家のボタン表記は「10回」）。
+      dailyReal: true,
+      ticket: true,
+      // クマシーは属性で区別する表記（顔写真はキャラ一覧のクマシーの写真を属性ごとに紐付け）
+      pickups: ["クマシー（赤）", "クマシー（青）", "クマシー（緑）", "クマシー（黒）", "クマシー（白）"],
+      pickupRate: 0.006,
+      otherRate: 0.02,
+      rate4: 0.05,
+      rate2: 0.60,
+      period: "2027/02/24 13:59まで"
+    },
+    kinen: {
+      label: "2ステップ シーズン187開幕記念ガシャ",
+      art: "assets/inl-43ad2dc8f448.jpg",
+      artAlt: "2ステップ シーズン187開幕記念ガシャの公式バナーイラスト（アラマキとクマ）",
+      artW: 1455,
+      artH: 611,
+      // バナー5は2ステップ式。ピックアップ各1%はユーザー指定、その他は既存バナーの型で調整した数値で抽選する
+      kinenReal: true,
+      steps2: true,
+      pickups: ["くま＆ボニー", "緑牛アラマキ（禁憎森々）"],
+      pickupRate: 0.01,
+      otherRate: 0.05,
+      rate4: 0.07,
+      rate2: 0.58,
+      period: "2026/11/03 13:59まで"
+    },
+    emeth: {
+      label: "バウンティフェス【エメト＆パシフィスタマークⅢ】",
+      // バナー6は公式バナーイラストを用意していないため art なし。
+      // ピックアップ2体の顔写真も無いため、先頭のイラスト欄はピックアップ名の代替表示になる
+      emethReal: true,
+      stage: true,
+      pickups: ["エメト", "パシフィスタマークⅢ"],
+      pickupRate: 0.01,
+      otherRate: 0.05,
+      rate4: 0.07,
+      rate2: 0.58,
+      period: "2026/12/28 13:59まで"
+    }
+  };
+  var RATE3 = 0.35;
+  // ピックアップ★4の顔画像（図鑑収録の実在顔写真のみ。表示専用で抽選には一切影響しない）
+  // ウタは2種とも図鑑の顔写真があるため、両種に付ける。
+  // クマシー（バナー4）は5属性すべて同一の顔写真のため、全属性に同じ画像を付ける。
+  var PICKUP_FACES = {
+    "ウォーキュリー聖": "assets/inl-56402db8fd85.jpg",
+    "ピーター聖": "assets/inl-7e7298945007.jpg",
+    "トップマン・ウォーキュリー聖": "assets/inl-56402db8fd85.jpg",
+    "シェパード・十・ピーター聖": "assets/inl-7e7298945007.jpg",
+    "イーザンバロン・V・ナス寿郎聖": "assets/inl-8ac1419928dc.jpg",
+    "ジェイガルシア・サターン聖": "assets/inl-c19c2713afdd.jpg",
+    "マーカス・マーズ聖": "assets/inl-8d1a976a9a3c.jpg",
+    "FILM REDウタ": "assets/inl-6013ad3e3b68.jpg",
+    "ウタ（新時代の歌い手）": "assets/inl-fa6667303b08.jpg",
+    "クマシー（赤）": "assets/inl-9c112abe608f.jpg",
+    "クマシー（青）": "assets/inl-9c112abe608f.jpg",
+    "クマシー（緑）": "assets/inl-9c112abe608f.jpg",
+    "クマシー（黒）": "assets/inl-9c112abe608f.jpg",
+    "クマシー（白）": "assets/inl-9c112abe608f.jpg",
+    "くま＆ボニー": "assets/inl-ee8ed3026916.jpg",
+    "緑牛アラマキ（禁憎森々）": "assets/inl-8b44162fba79.jpg"
+  };
+  // 文字列プール（★3・★2・従来バナーの★4）の顔写真対応表。
+  // キャラ一覧の収録写真を、別バージョン・表記ゆれを含む同一キャラとして照合したもの
+  var CHAR_FACE = {
+    "クロオビ": "assets/inl-76ee698761d4.jpg",
+    "チュウ": "assets/inl-792d3d81103d.jpg",
+    "はっちゃん": "assets/inl-d2710aabeb5c.jpg",
+    "キャプテン・クロ": "assets/inl-7deb31ba7400.jpg",
+    "ギン": "assets/inl-88f8f91c5cb4.jpg",
+    "ドン・クリーク": "assets/inl-d05a57d69a8e.jpg",
+    "ゼフ": "assets/inl-ba45ecb5cd7f.jpg",
+    "バギー（バギー海賊団／船長）": "assets/inl-56446d44cdf2.jpg",
+    "アルビダ（スベスベの実）": "assets/inl-9986a9b20ccf.jpg",
+    "ナミ（天候棒）": "assets/inl-c867acb6ed00.jpg",
+    "たしぎ": "assets/inl-c20ac0ecc68d.jpg",
+    "ミス・ウェンズデー": "assets/inl-490d55b6608f.jpg",
+    "ウソップ（5tハンマー）": "assets/inl-601619a230cb.jpg",
+    "サンジ（仔牛肉ショット）": "assets/inl-d77359362292.jpg",
+    "サンジ（麦わらの一味／コック）": "assets/inl-5df118e7433b.jpg",
+    "ナミ（航海士）": "assets/inl-11368898a4b6.jpg",
+    "チョッパー（船医）": "assets/inl-cf2885ac4d7e.jpg",
+    "ロビン（考古学者）": "assets/inl-ef8b9565b9bd.jpg",
+    "ルフィ（船長）": "assets/inl-7eefaaf1c8fc.jpg",
+    "ゾロ（戦闘員）": "assets/inl-05631bdb746a.jpg",
+    "ウソップ（狙撃手）": "assets/inl-219e36765a10.jpg",
+    "ブチ": "assets/inl-8a4fcdae095e.jpg",
+    "コビー（雑用）": "assets/inl-271b41f7da87.jpg",
+    "ヘルメッポ（七光り）": "assets/inl-988bb6625cf7.jpg",
+    "カバジ": "assets/inl-e0af01b629fd.jpg",
+    "アルビダ（アルビダ海賊団／船長）": "assets/inl-b1abfd48d830.jpg",
+    "ヒグマ": "assets/inl-2cc6a9c27198.jpg",
+    "ジョニー": "assets/inl-65a7af2e4f51.jpg",
+    "モーガン": "assets/inl-5a6f86f23612.jpg",
+    "ヨサク": "assets/inl-1ad1508eb8d2.jpg",
+    "ジャンゴ": "assets/inl-0c058d691c28.jpg",
+    "フランキー（船大工）": "assets/inl-f5d092cfe889.jpg",
+    "ブルック（音楽家）": "assets/inl-9a39a769af6f.jpg",
+    "モンキー・D・ルフィ（ギア5）": "assets/inl-0617e7ccd853.jpg",
+    "ゴール・D・ロジャー": "assets/inl-c2e8f6ec0a44.jpg",
+    "マーシャル・D・ティーチ（四皇）": "assets/inl-ee6b7a026acc.jpg",
+    "カイドウ": "assets/inl-aa8185adc667.jpg",
+    "シャーロット・リンリン": "assets/inl-d18c2cd1b6fe.jpg",
+    "シャンクス（神避）": "assets/inl-436d23033276.jpg",
+    "エドワード・ニューゲート（白ひげ）": "assets/inl-1d25504cac68.jpg",
+    "キング": "assets/inl-946cc0eb6e9c.jpg",
+    "マーカス・マーズ聖": "assets/inl-8bc3e312a1d7.jpg",
+    "イーザンバロン・V・ナス寿郎聖": "assets/inl-fc0814fafaeb.jpg",
+    "トラファルガー・ロー（勝者島）": "assets/inl-d99dea788d9c.jpg",
+    "くま＆ボニー": "assets/inl-ee8ed3026916.jpg",
+    "サボ（炎帝）": "assets/inl-012cf15f9893.jpg",
+    "クザン": "assets/inl-fb064e552852.jpg",
+    "モンキー・D・ガープ": "assets/inl-29163cd65c65.jpg",
+    "ジェイガルシア・サターン聖": "assets/inl-c19c2713afdd.jpg",
+    "トップマン・ウォーキュリー聖": "assets/inl-56402db8fd85.jpg",
+    "シェパード・十・ピーター聖": "assets/inl-7e7298945007.jpg",
+    "光月おでん": "assets/inl-a591839c19a4.jpg",
+    "FILM REDウタ": "assets/inl-6013ad3e3b68.jpg",
+    "ルフィ＆エース": "assets/inl-1e4e7174b845.jpg",
+    "エース＆サボ＆ルフィ（ASL）": "assets/inl-77a67cd87bd2.jpg",
+    "ロロノア・ゾロ": "assets/inl-8392f35f9d48.jpg",
+    "サンジ": "assets/inl-5df118e7433b.jpg",
+    "ナミ": "assets/inl-11368898a4b6.jpg",
+    "ニコ・ロビン": "assets/inl-be8ce705b294.jpg",
+    "トニートニー・チョッパー": "assets/inl-6ac2307e27ef.jpg",
+    "ブルック": "assets/inl-9a39a769af6f.jpg",
+    "フランキー（エッグヘッド）": "assets/inl-298478041a9d.jpg",
+    "ジンベエ（エッグヘッド）": "assets/inl-f153d7fc4c61.jpg",
+    "ジュラキュール・ミホーク": "assets/inl-fed45a417dfa.jpg",
+    "クロコダイル": "assets/inl-5271304a861b.jpg",
+    "ボア・ハンコック": "assets/inl-2169130f819e.jpg",
+    "マルコ": "assets/inl-4060f8896a09.jpg",
+    "ポートガス・D・エース": "assets/inl-94360adcd341.jpg",
+    "トラファルガー・ロー": "assets/inl-b019506a5540.jpg",
+    "ジュエリー・ボニー": "assets/inl-fe6b779b05df.jpg",
+    "シルバーズ・レイリー": "assets/inl-ccbe2729bfad.jpg",
+    "ロブ・ルッチ": "assets/inl-d610b2ada656.jpg",
+    "エネル": "assets/inl-5fe873dcdbb4.jpg",
+    "ドルトン": "assets/inl-33bc971fa99a.jpg",
+    "黄猿": "assets/inl-f83e1d86ebf1.jpg",
+    "戦桃丸": "assets/inl-528bd4befc71.jpg",
+    "コビー": "assets/inl-bb4198e9413d.jpg",
+    "ひばり": "assets/inl-2fe38f39e931.jpg",
+    "キャロット": "assets/inl-d8dc5b0d1028.jpg",
+    "イッショウ（藤虎）": "assets/inl-ab42c1977094.jpg",
+    "カク（覚醒フォルム）": "assets/inl-ff6d6ca7e945.jpg",
+    "スモーカー": "assets/inl-8e58d874b08c.jpg",
+    "ゲッコー・モリア": "assets/inl-7650f31404e6.jpg",
+    "伝説の侍 リューマ": "assets/inl-6931420ed1a2.jpg",
+    "おそばマスク": "assets/inl-c53201b2bb5d.jpg"
+  };
+  // キャラ名 → 個別ページ（/characters/<slug>/）の対応表。
+  // キャラ一覧（図鑑）のデータと、顔写真ファイル・名前・属性で照合できたものだけを収録する。
+  // 照合できなかった名前（汎用の★2など）はリンクしない。
+  var CHAR_SLUG = {
+    "2年後／船大工 フランキー": "franky-2years-shipwright-face-red",
+    "FILM REDウタ": "uta-film-red-face-red",
+    "Mr.2・ボン・クレー": "gr-mr2-face-green",
+    "Mr.3": "gr-mr3-face-green",
+    "Mr.5": "mr5-black",
+    "S-シャーク": "gr5-s-shark-face-green",
+    "S-ベア": "gr5-s-bear-face-green",
+    "S-ホーク": "s-hawk-seraphim-face-red",
+    "X・ドレーク": "drake-sword-face-blue",
+    "うるティ": "ulti-tobi-roppo-face-blue",
+    "おそばマスク": "gr-osoba-mask-face-green",
+    "おナミ": "gr5-onami-face-green",
+    "おロビ": "gr-orobi-face-green",
+    "お玉＆狛ちよ": "otama-komachiyo-wano-face-blue",
+    "くま＆ボニー": "kuma-bonney-father-daughter-face-red",
+    "くま（王下七武海）": "kuma-shichibukai-face-blue",
+    "しのぶ": "shinobu-veteran-face-blue",
+    "たしぎ": "tashigi-navy-socho-face-blue",
+    "はっちゃん": "hatchan-arlong-pirates-face-red",
+    "ひばり": "hibari-white",
+    "ひばり（SWORD）": "hibari-white",
+    "アシュラ童子": "gr5-ashura-doji-face-green",
+    "アトラス（PUNK-05 暴）": "atlas-black",
+    "アプー": "gr-apoo-face-green",
+    "アルビダ（アルビダ海賊団／船長）": "gr-alvida-face-green",
+    "アルビダ（スベスベの実）": "gr-alvida-smooth-face-green",
+    "アルベル": "alber-lunaria-face-red",
+    "アーロン": "arlong-arlong-pirates-face-blue",
+    "イゾウ": "izo-whitebeard-face-blue",
+    "イチジ": "ichiji-germa66-face-red",
+    "イッショウ（藤虎）": "issho-fujitora-face-blue",
+    "イデオ": "ideo-boxer-face-red",
+    "イナズマ": "inazuma-revolutionary-face-blue",
+    "イヌアラシ": "gr-inuarashi-face-green",
+    "イワンコフ": "gr5-ivankov-face-green",
+    "イーザンバロン・V・ナス寿郎聖": "nasujuro-gorosei-face-red",
+    "ウォーキュリー聖": "warcury-black",
+    "ウソップ（2年後／狙撃手）": "usopp-2y-sniper-face-blue",
+    "ウソップ（5tハンマー）": "usopp-5t-hammer-face-blue",
+    "ウソップ（エッグヘッド）": "usopp-egghead-white",
+    "ウソップ（狙撃手）": "usopp-sniper-face-blue",
+    "ウソップ（鬼ヶ島討ち入り）": "usopp-onigashima-face-blue",
+    "ウソ八": "uso-hachi-wano-face-red",
+    "ウタ（新時代の歌い手）": "uta-shinjidai-face-blue",
+    "ウルージ": "urouge-captain-face-red",
+    "エドワード・ニューゲート（白ひげ）": "newgate-white",
+    "エネル": "gr-enel-face-green",
+    "エネル（神）": "enel-raijin-face-blue",
+    "エメト": "emeth-face-red",
+    "エリザベローII世": "elizabello-ii-face-red",
+    "エース＆サボ＆ルフィ": "asl-white",
+    "エース＆サボ＆ルフィ（ASL）": "asl-white",
+    "エース（二番隊隊長）": "ace-whitebeard-2nd-face-blue",
+    "エース（海賊王の息子）": "gr-ace-face-green",
+    "エース（火拳）": "ace-hiken-face-blue",
+    "オーブン": "oven-big-mom-face-red",
+    "カイドウ": "gr-kaido-sotoku-face-green",
+    "カイドウ（百獣海賊団／総督）": "gr-kaido-sotoku-face-green",
+    "カク（CP9）": "kaku-cp9-face-red",
+    "カク（因縁の共闘）": "gr5-kaku-innen-face-green",
+    "カク（覚醒フォルム）": "kaku-white",
+    "カタクリ（スイート3将星）": "katakuri-sweet-commander-face-red",
+    "カタクリ（超人）": "gr5-katakuri-face-green",
+    "カバジ": "gr-cabaji-face-green",
+    "カヤ": "kaya-syrup-face-blue",
+    "カラス": "gr5-karasu-face-green",
+    "カリブー": "caribou-captain-face-red",
+    "カルガラ": "kalgara-shandora-face-blue",
+    "ガン・フォール": "gan-fall-black",
+    "ガープ": "garp-black",
+    "キッド（キッド海賊団／船長）": "kid-kid-pirates-face-blue",
+    "キッド（新世界）": "gr5-kid-face-green",
+    "キッド（鬼ヶ島討ち入り）": "kid-onigashima-face-red",
+    "キャプテン・クロ": "gr-kuro-face-green",
+    "キャベンディッシュ": "gr-cavendish-face-green",
+    "キャロット": "carrot-white",
+    "キャロット（ミンク族）": "gr-carrot-green-face-green",
+    "キュロス": "gr5-kyros-face-green",
+    "キラー（鬼ヶ島討ち入り）": "killer-onigashima-face-blue",
+    "キング": "king-face-red",
+    "キング（大看板）": "king-face-red",
+    "ギン": "gin-krieg-pirates-face-red",
+    "クイーン（大看板）": "queen-beasts-kanban-face-red",
+    "クイーン（絡繰人間）": "queen-karakuri-face-red",
+    "クザン": "kuzan-aokiji-navy-taisho-face-blue",
+    "クザン（元海軍本部大将）": "gr-kuzan-exadmiral-face-green",
+    "クマシー（白）": "gr5-kumacy-face-white",
+    "クマシー（緑）": "gr5-kumacy-face-green",
+    "クマシー（赤）": "gr5-kumacy-face-red",
+    "クマシー（青）": "gr5-kumacy-face-blue",
+    "クマシー（黒）": "gr5-kumacy-face-black",
+    "クラッカー": "cracker-sweet-commander-face-blue",
+    "クロオビ": "kuroobi-arlong-kanbu-face-blue",
+    "クロコダイル": "crocodile-shichibukai-face-blue",
+    "クロコダイル（王下七武海）": "crocodile-shichibukai-face-blue",
+    "クロコダイル（頂上戦争）": "gr-crocodile-marineford-face-green",
+    "ゲッコー・モリア": "gr-moria-face-green",
+    "コアラ": "koala-black",
+    "コアラ（革命軍／幹部）": "koala-revolutionary-face-red",
+    "コビー": "koby-black",
+    "コビー（SWORD）": "koby-sword-face-red",
+    "コビー（大佐）": "koby-black",
+    "コビー（曹長）": "koby-marine-face-blue",
+    "コビー（雑用）": "koby-zatsuyo-face-red",
+    "コラソン": "corazon-donquixote-face-blue",
+    "ゴッドウソップ": "usopp-god-face-red",
+    "ゴール・D・ロジャー": "gr-roger-face-green",
+    "サイ": "sai-white",
+    "ササキ": "gr-sasaki-face-green",
+    "サボ（ルフィの兄）": "sabo-luffy-brother-face-red",
+    "サボ（炎帝）": "gr-sabo-entei-face-green",
+    "サボ（革命軍／参謀総長）": "sabo-revolutionary-face-blue",
+    "サンジ": "sanji-cook-face-blue",
+    "サンジ（2年後／コック）": "gr-sanji-2years-face-green",
+    "サンジ（エッグヘッド）": "sanji-egghead-face-blue",
+    "サンジ（デービーバック）": "sanji-davyback-face-red",
+    "サンジ（ホールケーキアイランド）": "sanji-wholecake-face-red",
+    "サンジ（ロイヤルウェディング）": "sanji-royal-wedding-face-blue",
+    "サンジ（仔牛肉ショット）": "sanji-veal-face-blue",
+    "サンジ（鬼ヶ島討ち入り）": "gr-sanji-onigashima-face-green",
+    "サンジ（麦わらの一味／コック）": "sanji-cook-face-blue",
+    "シェパード・十・ピーター聖": "ju-peter-black",
+    "シャンクス（神避）": "shanks-akagami-face-red",
+    "シャーロット・リンリン": "gr-linlin-face-green",
+    "シュガー": "sugar-donquixote-face-red",
+    "シリュウ（スケスケ）": "gr-shiryu-face-green",
+    "シリュウ（元インペルダウン看守長）": "shiryu-kurohige-face-red",
+    "シルバーズ・レイリー": "rayleigh-black",
+    "シーザー・クラウン": "caesar-clown-face-red",
+    "ジェイガルシア・サターン聖": "saturn-black",
+    "ジャック（大看板）": "gr-jack-face-green",
+    "ジャッジ": "judge-germa66-face-blue",
+    "ジャブラ（CP9）": "gr5-jabra-face-green",
+    "ジャンゴ": "jango-kuroneko-face-red",
+    "ジュエリー・ボニー": "bonney-egghead-face-blue",
+    "ジュラキュール・ミホーク": "mihawk-shichibukai-face-red",
+    "ジョズ": "jozu-whitebeard-face-blue",
+    "ジョニー": "johnny-bountyhunter-face-blue",
+    "ジンベエ（エッグヘッド）": "jinbe-egghead-black",
+    "ジンベエ（ホールケーキアイランド）": "jinbe-wholecake-face-red",
+    "ジンベエ（王下七武海）": "jinbe-shichibukai-face-blue",
+    "ジンベエ（鬼ヶ島討ち入り）": "jinbe-onigashima-face-blue",
+    "ステューシー（ベガパンクのスパイ）": "gr5-stussy-face-green",
+    "スモーカー": "gr-smoker-face-green",
+    "スモーカー（シャンブルズ）": "smoker-shambles-face-red",
+    "スモーカー（海軍GL第5支部／中将）": "smoker-g5-chujo-face-blue",
+    "スモーカー（海軍本部／大佐）": "gr-smoker-face-green",
+    "セニョール・ピンク": "senor-pink-donquixote-face-red",
+    "センゴク（海軍本部／元帥）": "sengoku-fleet-admiral-face-blue",
+    "センゴク（頂上戦争）": "sengoku-marineford-face-blue",
+    "ゼフ": "zeff-baratie-face-red",
+    "ゾロ（2年後／戦闘員）": "gr-zoro-2years-face-green",
+    "ゾロ（エッグヘッド）": "zoro-egghead-white",
+    "ゾロ（一大・三千・大千・世界）": "zoro-sanzensekai-face-red",
+    "ゾロ（戦闘員）": "gr-zoro-face-green",
+    "ゾロ（百八煩悩鳳）": "zoro-hyakuhachi-face-red",
+    "チュウ": "gr-chew-face-green",
+    "チョッパー（2年後／船医）": "chopper-2years-doctor-face-blue",
+    "チョッパー（エッグヘッド）": "chopper-egghead-white",
+    "チョッパー（ハッピーホリデー）": "chopper-happyholiday-face-blue",
+    "チョッパー（怪物強化）": "chopper-monster-face-blue",
+    "チョッパー（腕力強化）": "chopper-arm-face-blue",
+    "チョッパー（船医）": "gr-chopper-onigashima-face-green",
+    "チョッパー（鬼ヶ島討ち入り）": "gr-chopper-onigashima-face-green",
+    "チンジャオ": "chinjao-happo-navy-face-blue",
+    "ディアマンテ": "gr-diamante-face-green",
+    "トップマン・ウォーキュリー聖": "warcury-black",
+    "トニートニー・チョッパー": "chopper-2years-doctor-face-blue",
+    "トラファルガー・ロー": "gr-law-face-green",
+    "トラファルガー・ロー（勝者島）": "law-wano-face-red",
+    "トレーボル": "gr-trebol-face-green",
+    "ドクQ（シクシク）": "docq-shikushiku-face-blue",
+    "ドフラミンゴ（ドンキホーテ海賊団／船長）": "doflamingo-donquixote-face-blue",
+    "ドフラミンゴ（王下七武海）": "doflamingo-shichibukai-face-red",
+    "ドリー": "dorry-black",
+    "ドルトン": "dalton-black",
+    "ドレーク（SWORD隊長）": "drake-sword-face-blue",
+    "ドン・クリーク": "gr-krieg-face-green",
+    "ナミ": "gr-nami-face-green",
+    "ナミ（2年後／航海士）": "nami-2years-navigator-face-red",
+    "ナミ（エッグヘッド）": "nami-egghead-face-red",
+    "ナミ（ホールケーキアイランド）": "nami-wholecake-face-blue",
+    "ナミ（天候棒）": "gr-nami-clima-face-green",
+    "ナミ（水着）": "nami-swimsuit-face-blue",
+    "ナミ（航海士）": "gr-nami-face-green",
+    "ナミ（鬼ヶ島討ち入り）": "nami-onigashima-face-red",
+    "ニコ・ロビン": "gr-robin-face-green",
+    "ニジ": "niji-germa66-face-blue",
+    "ニューゲート": "gr-newgate-young-face-green",
+    "ネコマムシ": "nekomamushi-night-king-face-red",
+    "ネプチューン": "gr5-neptune-face-green",
+    "ノーランド": "noland-lubnir-face-blue",
+    "ハイルディン": "gr5-hajrudin-face-green",
+    "ハクバ（ロンメルのカマイタチ）": "hakuba-rommel-face-blue",
+    "ハック": "hack-revolutionary-face-blue",
+    "ハンコック（九蛇海賊団／船長）": "hancock-kuja-captain-face-blue",
+    "ハンコック（水着）": "gr-hancock-swimsuit-face-green",
+    "ハンコック（王下七武海）": "hancock-shichibukai-face-red",
+    "バギー（バギー海賊団／船長）": "buggy-buggy-pirates-face-red",
+    "バギー（王下七武海）": "buggy-shichibukai-face-blue",
+    "バルトロメオ": "bartolomeo-barto-club-face-red",
+    "バンダー・デッケン九世": "vander-decken-ix-flying-face-blue",
+    "バージェス": "gr-burgess-face-green",
+    "バージェス（チャンピオン）": "gr-burgess-face-green",
+    "パシフィスタ": "pacifista-black",
+    "パシフィスタマークⅢ": "pacifista-mark3-face-green",
+    "ヒグマ": "higuma-sanzoku-face-red",
+    "ヒナ": "gr-hina-face-green",
+    "ヒョウ五郎": "hyogoro-family-face-blue",
+    "ビスタ": "vista-whitebeard-face-blue",
+    "ビビ＆カルー": "vivi-karue-face-red",
+    "ビビ（孔雀スラッシャー）": "gr-vivi-face-green",
+    "ピーカ": "pica-donquixote-face-blue",
+    "ピーター聖": "ju-peter-black",
+    "フォクシー": "gr5-foxy-face-green",
+    "フラの介": "franosuke-wano-face-blue",
+    "フランキー将軍": "franky-shogun-face-blue",
+    "フランキー（エッグヘッド）": "franky-egghead-black",
+    "フランキー（船大工）": "franky-shipwright-face-red",
+    "フランキー（鬼ヶ島討ち入り）": "franky-onigashima-face-red",
+    "フーズ・フー": "gr-whos-who-face-green",
+    "ブチ": "buchi-kuroneko-face-blue",
+    "ブラックマリア": "gr5-black-maria-face-green",
+    "ブリュレ": "brulee-big-mom-face-red",
+    "ブルック": "gr-brook-musician-face-green",
+    "ブルック（2年後／音楽家）": "gr-brook-2years-face-green",
+    "ブルック（エッグヘッド）": "brook-egghead-face-blue",
+    "ブルック（ホールケーキアイランド）": "gr5-brook-wci-face-green",
+    "ブルック（音楽家）": "gr-brook-musician-face-green",
+    "ブルック（鬼ヶ島討ち入り）": "brook-onigashima-face-red",
+    "ブルーノ（CP9）": "blueno-cp9-face-blue",
+    "ブロギー": "brogy-black",
+    "プリン": "gr-pudding-face-green",
+    "プリンス・グルス": "prince-grus-white",
+    "プリン（ビッグ・マム海賊団／船員）": "pudding-big-mom-face-red",
+    "ヘルメッポ": "helmeppo-white",
+    "ヘルメッポ（七光り）": "gr-helmeppo-face-green",
+    "ベガパンク": "gr5-vegapunk-face-green",
+    "ベビー5": "gr6-baby5-face-green",
+    "ベポ（勝者島）": "bepo-white",
+    "ベラミー": "gr-bellamy-face-green",
+    "ベロ・ベティ": "belo-betty-face-red",
+    "ペドロ": "gr5-pedro-face-green",
+    "ペル": "pell-alabasta-face-blue",
+    "ペロスペロー": "gr-perospero-face-green",
+    "ペローナ（ゴーストプリンセス）": "perona-ghost-princess-face-blue",
+    "ペローナ（スリラーバーク四怪人）": "gr5-perona-face-green",
+    "ページワン": "page-one-tobiroppo-face-red",
+    "ホネ吉": "honekichi-wano-face-blue",
+    "ホーディ・ジョーンズ": "gr5-hody-face-green",
+    "ボア・ハンコック": "hancock-kuja-captain-face-blue",
+    "ボニー（エッグヘッド）": "bonney-egghead-face-blue",
+    "ポートガス・D・エース": "ace-whitebeard-2nd-face-blue",
+    "マゼラン": "magellan-impeldown-face-blue",
+    "マルコ": "marco-whitebeard-1st-face-red",
+    "マルコ（ワノ国）": "gr-marco-face-green",
+    "マルコ（一番隊隊長）": "marco-whitebeard-1st-face-red",
+    "マーカス・マーズ聖": "mars-gorosei-face-blue",
+    "マーシャル・D・ティーチ（四皇）": "teach-shichibukai-face-red",
+    "ミス・ウェンズデー": "miss-wednesday-bw-face-blue",
+    "ミス・オールサンデー": "missallsunday-bw-face-blue",
+    "ミス・ゴールデンウィーク": "miss-goldenweek-bw-face-blue",
+    "ミス・バレンタイン": "gr5-miss-valentine-face-green",
+    "ミホーク": "gr-mihawk-face-green",
+    "ミホーク（王下七武海）": "mihawk-shichibukai-face-red",
+    "モネ": "monet-donquixote-face-red",
+    "モモの助": "momonosuke-shogun-face-red",
+    "モリア（王下七武海）": "gr-moria-face-green",
+    "モリア（頂上戦争）": "moria-marineford-face-blue",
+    "モンキー・D・ガープ": "garp-black",
+    "モンキー・D・ルフィ（ギア5）": "gr-luffy-gear5-face-green",
+    "モーガン": "morgan-navy-taisa-face-blue",
+    "ヤソップ": "gr5-yasopp-face-green",
+    "ヨサク": "yosaku-shokinkasegi-face-red",
+    "ヨンジ": "gr5-yonji-face-green",
+    "ヨーク（PUNK-06 欲）": "york-punk06-face-red",
+    "リリス（PUNK-02）": "gr5-lilith-face-green",
+    "リンリン": "gr-linlin-face-green",
+    "ルッチ（CP0）": "lucci-cp0-face-red",
+    "ルッチ（CP9）": "gr-lucci-cp9-face-green",
+    "ルッチ（因縁の共闘）": "rob-lucci-black",
+    "ルフィ太郎": "luffytaro-wano-face-blue",
+    "ルフィ＆エース": "gr-luffy-ace-face-green",
+    "ルフィ（2年後／船長）": "luffy-2years-captain-face-blue",
+    "ルフィ（3000万ベリーの賞金首）": "luffy-3000man-face-red",
+    "ルフィ（エッグヘッド）": "luffy-egghead-face-red",
+    "ルフィ（ゴムゴムの暴風雨）": "luffy-gomugomu-storm-face-red",
+    "ルフィ（スネイクマン）": "luffy-snakeman-face-red",
+    "ルフィ（デービーバック）": "luffy-davyback-face-red",
+    "ルフィ（バウンドマン）": "gr-luffy-boundman-face-green",
+    "ルフィ（ルフィ・ロー海賊同盟）": "luffy-law-alliance-face-blue",
+    "ルフィ（業火拳銃）": "luffy-gogyo-black",
+    "ルフィ（船長）": "luffy-mugiwara-captain-face-red",
+    "ルフィ（鬼ヶ島討ち入り）": "gr-luffy-onigashima-face-green",
+    "レイジュ": "reiju-germa66-face-blue",
+    "レイリー（ロジャー海賊団／副船長）": "rayleigh-roger-vicecaptain-face-blue",
+    "レイリー（元ロジャー海賊団／副船長）": "rayleigh-black",
+    "レイリー（冥王／海賊王の右腕）": "gr-rayleigh-green-face-green",
+    "レオ": "leo-tontatta-face-red",
+    "ロビン（2年後／考古学者）": "robin-2years-archaeologist-face-red",
+    "ロビン（エッグヘッド）": "robin-onigashima-face-blue",
+    "ロビン（エニエス・ロビー）": "robin-enies-lobby-face-red",
+    "ロビン（ハッピーホリデー）": "robin-happyholiday-face-blue",
+    "ロビン（考古学者）": "robin-2years-archaeologist-face-red",
+    "ロビン（鬼ヶ島討ち入り）": "robin-onigashima-face-blue",
+    "ロブ・ルッチ": "rob-lucci-black",
+    "ロロノア・ゾロ": "zoro-sanzensekai-face-red",
+    "ロー（ハートの海賊団／船長）": "gr-law-face-green",
+    "ロー（死の外科医）": "law-death-surgeon-face-red",
+    "ロー（鬼ヶ島討ち入り）": "law-onigashima-face-red",
+    "ワノ国 ゾロ十郎": "zorojuro-wano-face-blue",
+    "ワノ国 トラファルガー・ロー": "law-wano-face-red",
+    "ワポル": "wapol-black",
+    "ワポル（ドラム王国／元国王）": "gr5-wapol-face-green",
+    "ヴァン・オーガー（ワプワプ）": "van-augur-black",
+    "ヴェルゴ": "gr-vergo-face-green",
+    "伝説の侍 リューマ": "gr-ryuma-face-green",
+    "光月おでん": "oden-white-white",
+    "居眠り狂死郎": "kyoshiro-face-blue",
+    "希望の星 ナイトメア・ルフィ": "luffy-nightmare-face-blue",
+    "戦桃丸": "gr-sentomaru-face-green",
+    "戦桃丸（科学部隊隊長）": "gr-sentomaru-face-green",
+    "河松": "kawamatsu-kozuki-face-red",
+    "白ひげ（エドワード・ニューゲート）": "newgate-white",
+    "緑牛アラマキ（海軍本部／大将）": "gr5-aramaki-face-green",
+    "緑牛アラマキ（禁憎森々）": "aramaki-ryokugyu-face-red",
+    "菊之丞": "kikunojo-wano-face-blue",
+    "藤虎イッショウ（盲目の剣豪）": "issho-white",
+    "藤虎（海軍本部／大将）": "issho-fujitora-face-blue",
+    "赤犬": "sakazuki-akainu-face-red",
+    "錦えもん": "kinemon-kozuki-face-red",
+    "雷ぞう": "raizo-kozuki-face-red",
+    "黄猿": "gr-kizaru-face-green",
+    "黒炭カン十郎": "gr-kanjuro-face-green"
+  };
+  function charSlug(name){ return CHAR_SLUG[name] || null; }
+  var COST_PER_PULL = 5;
+  var currentBanner = "fes";
+
+  // ===== バナー1専用：5ステップ式 =====
+  // 本家どおり STEP1＝ダイヤ10個／STEP2＝50個／STEP3＝無料（0個）／STEP4＝50個／STEP5＝40個で
+  // 11回を引き、STEP4・STEP5は★4キャラ1体確定。STEP5の次はSTEP1に戻ってループする。
+  // 進行状態はこの端末のブラウザに保存し、再読み込みしても続きからになる。
+  var FES_STEPS = [
+    { cost: 10, guarantee: false },
+    { cost: 50, guarantee: false },
+    { cost: 0,  guarantee: false },
+    { cost: 50, guarantee: true },
+    { cost: 40, guarantee: true }
+  ];
+  var STEP_KEY = "bountyUnivGachaStepV1";
+  var fesStep = 1;
+  (function loadStep(){
+    try {
+      var v = parseInt(window.localStorage.getItem(STEP_KEY), 10);
+      if (v >= 1 && v <= FES_STEPS.length) fesStep = v;
+    } catch (e) { /* 保存が使えない環境ではSTEP1から始める */ }
+  })();
+  function saveStep(){
+    try { window.localStorage.setItem(STEP_KEY, String(fesStep)); } catch (e) {}
+  }
+
+  // ===== バナー2専用：4ステップ式 =====
+  // 本家どおり STEP1＝ダイヤ30個／STEP2＝40個／STEP3＝50個（★4キャラ1体確定）／
+  // STEP4＝50個（★4レジェンダリーキャラ1体確定）で11回を引き、STEP4の次はSTEP1に戻ってループする。
+  // 進行状態（ステップ＋周目）はこの端末のブラウザに保存し、再読み込みしても続きからになる。
+  // ※ 統計パネル（STATS_KEY）の保存キーは変更しない。ステップ用はバナー2専用キーを別に使う。
+  var T2_STEPS = [
+    { cost: 30, guaranteeCount: 0, guaranteeType: null,     guaranteeLabel: null },
+    { cost: 40, guaranteeCount: 0, guaranteeType: null,     guaranteeLabel: null },
+    { cost: 50, guaranteeCount: 1, guaranteeType: "any4",   guaranteeLabel: "★4キャラ1体確定" },
+    { cost: 50, guaranteeCount: 1, guaranteeType: "legend", guaranteeLabel: "★4レジェンダリーキャラ1体確定" }
+  ];
+  var T2_STEP_KEY = "bountyUnivGachaStepT2V1";
+  var t2Step = 1;
+  var t2Cycle = 1;
+  (function loadT2Step(){
+    try {
+      var raw = window.localStorage.getItem(T2_STEP_KEY);
+      if (raw){
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object"){
+          var st = parseInt(parsed.step, 10);
+          var cy = parseInt(parsed.cycle, 10);
+          if (st >= 1 && st <= T2_STEPS.length) t2Step = st;
+          if (cy >= 1 && cy <= 9999) t2Cycle = cy;
+        }
+      }
+    } catch (e) { /* 保存が使えない環境ではSTEP1・1周目から始める */ }
+  })();
+  function saveT2Step(){
+    try { window.localStorage.setItem(T2_STEP_KEY, JSON.stringify({ step: t2Step, cycle: t2Cycle })); } catch (e) {}
+  }
+
+  // ===== バナー5専用：2ステップ式 =====
+  // STEP1＝無料で5回（うち最後の1枠が★4キャラ確定）／STEP2＝ダイヤ50個で30回
+  // （うち最後の1枠が★4レジェンダリーキャラ確定）。STEP2を引くと完了（kinenStep = 3）し、
+  // 「カウンターと結果をリセット」でSTEP1からやり直せる。進行はこの端末のブラウザに保存する。
+  // ※ 統計パネル（STATS_KEY）の保存キーは変更しない。ステップ用はバナー5専用キーを別に使う。
+  var KINEN_STEPS = [
+    { cost: 0,  count: 5,  guaranteeCount: 1, guaranteeType: "any4",   guaranteeLabel: "★4キャラ1体確定" },
+    { cost: 50, count: 30, guaranteeCount: 1, guaranteeType: "legend", guaranteeLabel: "★4レジェンダリーキャラ1体確定" }
+  ];
+  var KINEN_STEP_KEY = "bountyUnivGachaStepKinenV1";
+  var kinenStep = 1;
+  (function loadKinenStep(){
+    try {
+      var v = parseInt(window.localStorage.getItem(KINEN_STEP_KEY), 10);
+      if (v >= 1 && v <= KINEN_STEPS.length + 1) kinenStep = v;
+    } catch (e) { /* 保存が使えない環境ではSTEP1から始める */ }
+  })();
+  function saveKinenStep(){
+    try { window.localStorage.setItem(KINEN_STEP_KEY, String(kinenStep)); } catch (e) {}
+  }
+
+  function banner(){ return BANNERS[currentBanner]; }
+  // 現在のバナーのピックアップ対象を除いた★4プール（その他★4枠の抽選はこちらから）
+  function pool4Other(){
+    var b = banner();
+    return POOL4.filter(function(name){ return b.pickups.indexOf(name) === -1; });
+  }
+  function pct(x){ return String(parseFloat((x * 100).toFixed(2))); }
+
+  var state = { total:0, dia:0, star4:0, pickup:0, pickupCounts:{}, history:[] };
+
+  // ===== 個人のガチャ統計（バナー別・この端末のブラウザに保存）=====
+  var STATS_KEY = "bountyUnivGachaStatsV1";
+  function blankStats(){
+    return { total:0, dia:0, star4:0, pickup:0, firstPickupAt:null, lastPickupAt:null,
+             cats:{ super:0, legend:0, normal:0 } };
+  }
+  function sanitizeStats(raw){
+    var s = blankStats();
+    if (!raw || typeof raw !== "object") return s;
+    ["total","dia","star4","pickup"].forEach(function(k){
+      var v = Number(raw[k]);
+      if (isFinite(v) && v >= 0) s[k] = Math.floor(v);
+    });
+    ["firstPickupAt","lastPickupAt"].forEach(function(k){
+      var v = Number(raw[k]);
+      if (raw[k] !== null && raw[k] !== undefined && isFinite(v) && v > 0) s[k] = Math.floor(v);
+    });
+    if (raw.cats && typeof raw.cats === "object"){
+      ["super","legend","normal"].forEach(function(k){
+        var v = Number(raw.cats[k]);
+        if (isFinite(v) && v >= 0) s.cats[k] = Math.floor(v);
+      });
+    }
+    return s;
+  }
+  function loadAllStats(){
+    var all = {};
+    Object.keys(BANNERS).forEach(function(k){ all[k] = blankStats(); });
+    try {
+      var raw = window.localStorage.getItem(STATS_KEY);
+      if (raw){
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object"){
+          Object.keys(BANNERS).forEach(function(k){ all[k] = sanitizeStats(parsed[k]); });
+        }
+      }
+    } catch (e) { /* 保存が使えない環境ではメモリ内だけで記録する */ }
+    return all;
+  }
+  var allStats = loadAllStats();
+  function saveStats(){
+    try { window.localStorage.setItem(STATS_KEY, JSON.stringify(allStats)); } catch (e) {}
+  }
+  function curStats(){ return allStats[currentBanner]; }
+  // 1回分の結果を、引いた順番どおりに統計へ記録する
+  function recordPull(res){
+    var s = curStats();
+    s.total += 1;
+    if (res.rarity === 4){
+      s.star4 += 1;
+      if (res.cat && (res.cat === "super" || res.cat === "legend" || res.cat === "normal")){
+        s.cats[res.cat] += 1;
+      }
+    }
+    if (res.pickup){
+      s.pickup += 1;
+      if (s.firstPickupAt === null) s.firstPickupAt = s.total;
+      s.lastPickupAt = s.total;
+    }
+  }
+
+  var elStatsBanner = document.getElementById("statsBannerLabel");
+  var elStatsTotal = document.getElementById("statsTotal");
+  var elStatsDia = document.getElementById("statsDia");
+  var elStatsStar4 = document.getElementById("statsStar4");
+  var elStatsStar4Rate = document.getElementById("statsStar4Rate");
+  var elStatsPickup = document.getElementById("statsPickup");
+  var elStatsFirst = document.getElementById("statsFirstPickup");
+  var elStatsSince = document.getElementById("statsSinceLast");
+  var elStatsSinceNote = document.getElementById("statsSinceNote");
+  var elStatsCats = document.getElementById("statsCats");
+
+  function renderStats(){
+    var b = banner();
+    var s = curStats();
+    elStatsBanner.textContent = "対象バナー：" + b.label;
+    elStatsTotal.textContent = s.total.toLocaleString("ja-JP");
+    elStatsDia.textContent = s.dia.toLocaleString("ja-JP");
+    elStatsStar4.textContent = s.star4.toLocaleString("ja-JP");
+    var actual = s.total > 0 ? (s.star4 / s.total * 100) : null;
+    elStatsStar4Rate.innerHTML = "出現率 <strong>"
+      + (actual === null ? "―" : actual.toFixed(2) + "%")
+      + "</strong>（理論値 " + pct(b.rate4) + "%）";
+    elStatsPickup.textContent = s.pickup.toLocaleString("ja-JP");
+    elStatsFirst.innerHTML = s.firstPickupAt === null
+      ? "―"
+      : s.firstPickupAt.toLocaleString("ja-JP") + '<span class="unit"> 回目</span>';
+    var since = s.lastPickupAt === null ? s.total : (s.total - s.lastPickupAt);
+    elStatsSince.textContent = since.toLocaleString("ja-JP");
+    elStatsSinceNote.textContent = s.lastPickupAt === null
+      ? (s.total > 0 ? "まだピックアップが出ていません" : "")
+      : "最後は通算 " + s.lastPickupAt.toLocaleString("ja-JP") + " 回目";
+    if (currentBanner === "fes" || currentBanner === "ticket2"){
+      elStatsCats.hidden = false;
+      elStatsCats.innerHTML = "★4の区分内訳 ― 超レジェンダリー：<b>" + s.cats.super.toLocaleString("ja-JP")
+        + " 体</b> ／ レジェンダリー：<b>" + s.cats.legend.toLocaleString("ja-JP")
+        + " 体</b> ／ 普通の★4：<b>" + s.cats.normal.toLocaleString("ja-JP") + " 体</b>";
+    } else {
+      elStatsCats.hidden = true;
+      elStatsCats.innerHTML = "";
+    }
+  }
+
+  var elTotal = document.getElementById("countTotal");
+  var elDia = document.getElementById("countDia");
+  var elStar4 = document.getElementById("countStar4");
+  var elPickup = document.getElementById("countPickup");
+  var elArea = document.getElementById("resultArea");
+  var elSummary = document.getElementById("resultSummary");
+  var elHistoryBox = document.getElementById("historyBox");
+  var elHistoryList = document.getElementById("historyList");
+  var playPanel = document.getElementById("playPanel");
+
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  // バナー1専用：全エントリを個別確率そのままの重みで抽選する
+  var FES_TABLE = null;
+  function fesTable(){
+    if (FES_TABLE) return FES_TABLE;
+    var rows = [];
+    function add(list, cat, rarity, rate){
+      list.forEach(function(e){
+        var isStr = typeof e === "string";
+        rows.push({ name: isStr ? e : e.n, face: isStr ? (CHAR_FACE[e] || null) : (e.f || null), cat: cat, rarity: rarity, w: rate });
+      });
+    }
+    add(FES_POOL.super, "super", 4, FES_RATES.super);
+    add(FES_POOL.legend, "legend", 4, FES_RATES.legend);
+    add(FES_POOL.normal, "normal", 4, FES_RATES.normal);
+    add(FES_POOL.s3, "s3", 3, FES_RATES.s3);
+    add(FES_POOL.s2, "s2", 2, FES_RATES.s2);
+    var total = 0;
+    rows.forEach(function(r){ total += r.w; r.cum = total; });
+    FES_TABLE = { rows: rows, total: total };
+    return FES_TABLE;
+  }
+  function rollFes(){
+    var t = fesTable();
+    var r = Math.random() * t.total;
+    for (var i = 0; i < t.rows.length; i++){
+      if (r < t.rows[i].cum){
+        var row = t.rows[i];
+        return { rarity: row.rarity, name: row.name, cat: row.cat, face: row.face, pickup: row.cat === "super" };
+      }
+    }
+    var last = t.rows[t.rows.length - 1];
+    return { rarity: last.rarity, name: last.name, cat: last.cat, face: last.face, pickup: last.cat === "super" };
+  }
+
+  // STEP4・STEP5の★4確定枠：本家の提供割合表示で確認した確定枠専用テーブルで抽選する。
+  // 確定枠の中身は合計100%で、1体あたりの確率は
+  // 超レジェンダリー各0.2%（2体で計0.4%）／レジェンダリー各0.2041379%（145体で計29.6%）／
+  // 普通の★4各0.6603772%（106体で計70.0%）。通常枠の比率（0.4：2.8：3.8）とは別テーブル。
+  var FES_GUARANTEE_RATES = { super: 0.002, legend: 0.002041379, normal: 0.006603772 };
+  var FES_GUARANTEE_TABLE = null;
+  function fesGuaranteeTable(){
+    if (FES_GUARANTEE_TABLE) return FES_GUARANTEE_TABLE;
+    var rows = [];
+    function addGuarantee(list, cat, rate){
+      list.forEach(function(e){
+        rows.push({ name: e.n, face: e.f || null, cat: cat, w: rate });
+      });
+    }
+    addGuarantee(FES_POOL.super, "super", FES_GUARANTEE_RATES.super);
+    addGuarantee(FES_POOL.legend, "legend", FES_GUARANTEE_RATES.legend);
+    addGuarantee(FES_POOL.normal, "normal", FES_GUARANTEE_RATES.normal);
+    var total = 0;
+    rows.forEach(function(r){ total += r.w; r.cum = total; });
+    FES_GUARANTEE_TABLE = { rows: rows, total: total };
+    return FES_GUARANTEE_TABLE;
+  }
+  function rollFesGuaranteed4(){
+    var t = fesGuaranteeTable();
+    var r = Math.random() * t.total;
+    for (var i = 0; i < t.rows.length; i++){
+      if (r < t.rows[i].cum){
+        var row = t.rows[i];
+        return { rarity: 4, name: row.name, cat: row.cat, face: row.face, pickup: row.cat === "super" };
+      }
+    }
+    var last = t.rows[t.rows.length - 1];
+    return { rarity: 4, name: last.name, cat: last.cat, face: last.face, pickup: last.cat === "super" };
+  }
+
+  // ===== バナー2（超バウンティフェス第2弾）実データ =====
+  // 通常枠（学長が提供割合表示で確認）：★4計7%＝ピックアップ（超レジェンダリー）3体・各0.2%（計0.6%）
+  // ＋レジェンダリー145体・各0.0165517%（計2.4%）＋普通の★4 106体・各0.0377358%（計4.0%）。
+  // レジェンダリー／普通の★4／★3／★2のリストはバナー1と同一で、顔写真もバナー1の紐付けをそのまま使う。
+  var T2_PICKUPS = [
+    { n: "イーザンバロン・V・ナス寿郎聖", f: "assets/inl-8ac1419928dc.jpg" },
+    { n: "ジェイガルシア・サターン聖", f: "assets/inl-c19c2713afdd.jpg" },
+    { n: "マーカス・マーズ聖", f: "assets/inl-8d1a976a9a3c.jpg" }
+  ];
+  var T2_RATES = { pickup: 0.002, legend: 0.000165517, normal: 0.000377358, s3: 0.025, s2: 0.030526315 };
+  var T2_TABLE = null;
+  function t2Table(){
+    if (T2_TABLE) return T2_TABLE;
+    var rows = [];
+    function addT(list, cat, rarity, rate){
+      list.forEach(function(e){
+        var isStr = typeof e === "string";
+        rows.push({ name: isStr ? e : e.n, face: isStr ? (CHAR_FACE[e] || null) : (e.f || null), cat: cat, rarity: rarity, w: rate });
+      });
+    }
+    addT(T2_PICKUPS, "super", 4, T2_RATES.pickup);
+    addT(FES_POOL.legend, "legend", 4, T2_RATES.legend);
+    addT(FES_POOL.normal, "normal", 4, T2_RATES.normal);
+    addT(FES_POOL.s3, "s3", 3, T2_RATES.s3);
+    addT(FES_POOL.s2, "s2", 2, T2_RATES.s2);
+    var total = 0;
+    rows.forEach(function(r){ total += r.w; r.cum = total; });
+    T2_TABLE = { rows: rows, total: total };
+    return T2_TABLE;
+  }
+  function rollFromTable(t){
+    var r = Math.random() * t.total;
+    for (var i = 0; i < t.rows.length; i++){
+      if (r < t.rows[i].cum){
+        var row = t.rows[i];
+        return { rarity: row.rarity, name: row.name, cat: row.cat, face: row.face, pickup: row.cat === "super" };
+      }
+    }
+    var last = t.rows[t.rows.length - 1];
+    return { rarity: last.rarity, name: last.name, cat: last.cat, face: last.face, pickup: last.cat === "super" };
+  }
+  function rollTicket2(){ return rollFromTable(t2Table()); }
+
+  // バナー2 STEP3の★4確定枠（実テーブル・学長確認済み）：合計100%で、
+  // ピックアップ3体・各0.2%（計0.6%）／レジェンダリー145体・各0.2027586%（計29.4%）／
+  // 普通の★4 106体・各0.6603772%（計70.0%）。通常枠の比率とは別テーブル。
+  var T2_G4_RATES = { super: 0.002, legend: 0.002027586, normal: 0.006603772 };
+  var T2_G4_TABLE = null;
+  function t2Guarantee4Table(){
+    if (T2_G4_TABLE) return T2_G4_TABLE;
+    var rows = [];
+    function addG4(list, cat, rate){
+      list.forEach(function(e){ rows.push({ name: e.n, face: e.f || null, cat: cat, rarity: 4, w: rate }); });
+    }
+    addG4(T2_PICKUPS, "super", T2_G4_RATES.super);
+    addG4(FES_POOL.legend, "legend", T2_G4_RATES.legend);
+    addG4(FES_POOL.normal, "normal", T2_G4_RATES.normal);
+    var total = 0;
+    rows.forEach(function(r){ total += r.w; r.cum = total; });
+    T2_G4_TABLE = { rows: rows, total: total };
+    return T2_G4_TABLE;
+  }
+  function rollT2Guaranteed4(){ return rollFromTable(t2Guarantee4Table()); }
+
+  // バナー2 STEP4の★4レジェンダリー確定枠（実テーブル・学長確認済み）：合計100%で、
+  // ピックアップ（超レジェンダリー）3体・各0.2%（計0.6%）／レジェンダリー145体・各0.6855172%（計99.4%）。
+  // 対象はピックアップ3体＋レジェンダリー145体のみ（普通の★4・★3・★2は出ない）。
+  var T2_GL_RATES = { super: 0.002, legend: 0.006855172 };
+  var T2_GL_TABLE = null;
+  function t2GuaranteeLegendTable(){
+    if (T2_GL_TABLE) return T2_GL_TABLE;
+    var rows = [];
+    function addGL(list, cat, rate){
+      list.forEach(function(e){ rows.push({ name: e.n, face: e.f || null, cat: cat, rarity: 4, w: rate }); });
+    }
+    addGL(T2_PICKUPS, "super", T2_GL_RATES.super);
+    addGL(FES_POOL.legend, "legend", T2_GL_RATES.legend);
+    var total = 0;
+    rows.forEach(function(r){ total += r.w; r.cum = total; });
+    T2_GL_TABLE = { rows: rows, total: total };
+    return T2_GL_TABLE;
+  }
+  function rollT2GuaranteedLegend(){ return rollFromTable(t2GuaranteeLegendTable()); }
+
+  // バナー3専用：★4 7%（ピックアップ各1% ＋ その他★4 合計5%を251体で等分）／★3 35%（各2.5%）／★2 58%（各3.0526315%）
+  function rollUta(){
+    var b = BANNERS.uta;
+    var pickupTotal = b.pickupRate * b.pickups.length;
+    var r = Math.random();
+    if (r < pickupTotal){
+      var idx = Math.floor(r / b.pickupRate);
+      if (idx >= b.pickups.length) idx = b.pickups.length - 1;
+      var name = b.pickups[idx];
+      return { rarity:4, name:name, cat:"pickup", face:PICKUP_FACES[name] || null, pickup:true };
+    }
+    if (r < pickupTotal + b.otherRate){
+      var e = pick(UTA_POOL4);
+      return { rarity:4, name:e.n, cat:"normal", face:e.f, pickup:false };
+    }
+    if (r < pickupTotal + b.otherRate + RATE3){
+      var n3 = pick(FES_POOL.s3);
+      return { rarity:3, name:n3, cat:"s3", face:CHAR_FACE[n3] || null, pickup:false };
+    }
+    var n2 = pick(FES_POOL.s2);
+    return { rarity:2, name:n2, cat:"s2", face:CHAR_FACE[n2] || null, pickup:false };
+  }
+
+  // バナー6専用：★4 7%（ピックアップ各1% ＋ その他★4 合計5%を153体で等分）／★3 35%（各2.5%）／★2 58%（各3.0526315%）
+  function rollEmeth(){
+    var b = BANNERS.emeth;
+    var pickupTotal = b.pickupRate * b.pickups.length;
+    var r = Math.random();
+    if (r < pickupTotal){
+      var idx = Math.floor(r / b.pickupRate);
+      if (idx >= b.pickups.length) idx = b.pickups.length - 1;
+      var name = b.pickups[idx];
+      return { rarity:4, name:name, cat:"pickup", face:PICKUP_FACES[name] || null, pickup:true };
+    }
+    if (r < pickupTotal + b.otherRate){
+      var e = pick(EMETH_POOL4);
+      return { rarity:4, name:e.n, cat:e.cat, face:e.f, pickup:false };
+    }
+    if (r < pickupTotal + b.otherRate + RATE3){
+      var n3 = pick(FES_POOL.s3);
+      return { rarity:3, name:n3, cat:"s3", face:CHAR_FACE[n3] || null, pickup:false };
+    }
+    var n2 = pick(FES_POOL.s2);
+    return { rarity:2, name:n2, cat:"s2", face:CHAR_FACE[n2] || null, pickup:false };
+  }
+
+  // バナー4専用：★4計5%＝ピックアップ（クマシー5属性）各0.6%（計3.0%）
+  // ＋レジェンダリー67体・各0.0132450%＋普通の★4 84体・各0.0132450%（非ピックアップ計2.0%）
+  // ／★3 14体・各2.5%（計35%）／★2 19体・各3.1578947%（計60%）
+  var DAILY_TABLE = null;
+  function dailyTable(){
+    if (DAILY_TABLE) return DAILY_TABLE;
+    var rows = [];
+    BANNERS.daily.pickups.forEach(function(name){
+      rows.push({ name: name, face: PICKUP_FACES[name] || null, cat: "pickup", rarity: 4, w: DAILY_RATES.pickup });
+    });
+    function addD(list, cat, rarity, rate){
+      list.forEach(function(e){
+        var isStr = typeof e === "string";
+        rows.push({ name: isStr ? e : e.n, face: isStr ? (CHAR_FACE[e] || null) : (e.f || null), cat: cat, rarity: rarity, w: rate });
+      });
+    }
+    addD(DAILY_LEGEND, "legend", 4, DAILY_RATES.legend);
+    addD(DAILY_NORMAL, "normal", 4, DAILY_RATES.normal);
+    addD(FES_POOL.s3, "s3", 3, DAILY_RATES.s3);
+    addD(FES_POOL.s2, "s2", 2, DAILY_RATES.s2);
+    var total = 0;
+    rows.forEach(function(r){ total += r.w; r.cum = total; });
+    DAILY_TABLE = { rows: rows, total: total };
+    return DAILY_TABLE;
+  }
+  function rollDaily(){
+    var t = dailyTable();
+    var r = Math.random() * t.total;
+    for (var i = 0; i < t.rows.length; i++){
+      if (r < t.rows[i].cum){
+        var row = t.rows[i];
+        return { rarity: row.rarity, name: row.name, cat: row.cat, face: row.face, pickup: row.cat === "pickup" };
+      }
+    }
+    var last = t.rows[t.rows.length - 1];
+    return { rarity: last.rarity, name: last.name, cat: last.cat, face: last.face, pickup: last.cat === "pickup" };
+  }
+
+  // 重み付きテーブル（各行が pickup フラグを持つ汎用版）
+  function buildWeightedTable(rows){
+    var total = 0;
+    rows.forEach(function(r){ total += r.w; r.cum = total; });
+    return { rows: rows, total: total };
+  }
+  function rollWeighted(t){
+    var r = Math.random() * t.total;
+    for (var i = 0; i < t.rows.length; i++){
+      if (r < t.rows[i].cum){
+        var row = t.rows[i];
+        return { rarity: row.rarity, name: row.name, cat: row.cat, face: row.face, pickup: !!row.pickup };
+      }
+    }
+    var last = t.rows[t.rows.length - 1];
+    return { rarity: last.rarity, name: last.name, cat: last.cat, face: last.face, pickup: !!last.pickup };
+  }
+
+  // バナー5専用：★4 7%（ピックアップ各1% ＋ その他★4 合計5%を251体で等分）／★3 35%（各2.5%）／★2 58%（各3.0526315%）
+  function rollKinen(){
+    var b = BANNERS.kinen;
+    var pickupTotal = b.pickupRate * b.pickups.length;
+    var r = Math.random();
+    if (r < pickupTotal){
+      var idx = Math.floor(r / b.pickupRate);
+      if (idx >= b.pickups.length) idx = b.pickups.length - 1;
+      var name = b.pickups[idx];
+      return { rarity:4, name:name, cat:"pickup", face:PICKUP_FACES[name] || null, pickup:true };
+    }
+    if (r < pickupTotal + b.otherRate){
+      var e = pick(KINEN_POOL4);
+      return { rarity:4, name:e.n, cat:e.cat, face:e.f, pickup:false };
+    }
+    if (r < pickupTotal + b.otherRate + RATE3){
+      var n3 = pick(FES_POOL.s3);
+      return { rarity:3, name:n3, cat:"s3", face:CHAR_FACE[n3] || null, pickup:false };
+    }
+    var n2 = pick(FES_POOL.s2);
+    return { rarity:2, name:n2, cat:"s2", face:CHAR_FACE[n2] || null, pickup:false };
+  }
+
+  // バナー5 STEP1の★4確定枠：★4プール内での再規格化（ピックアップ各1%／その他★4 合計5%の比率をそのまま維持し、
+  // ★4だけが出るよう合計を100%に引き直したテーブル）。確定枠は結果グリッドの最後のタイルに置く。
+  var KINEN_G4_TABLE = null;
+  function kinenGuarantee4Table(){
+    if (KINEN_G4_TABLE) return KINEN_G4_TABLE;
+    var rows = [];
+    BANNERS.kinen.pickups.forEach(function(name){
+      rows.push({ name: name, face: PICKUP_FACES[name] || null, cat: "pickup", rarity: 4, pickup: true, w: BANNERS.kinen.pickupRate });
+    });
+    var otherW = BANNERS.kinen.otherRate / KINEN_POOL4.length;
+    KINEN_POOL4.forEach(function(e){
+      rows.push({ name: e.n, face: e.f, cat: e.cat, rarity: 4, pickup: false, w: otherW });
+    });
+    KINEN_G4_TABLE = buildWeightedTable(rows);
+    return KINEN_G4_TABLE;
+  }
+  function rollKinenGuaranteed4(){ return rollWeighted(kinenGuarantee4Table()); }
+
+  // バナー5 STEP2の★4レジェンダリー確定枠：既存バナーのレジェンダリー対象プール145体（FES_POOL.legend）の均等配分。
+  // プール内のピックアップ2体が出た場合はピックアップとして数える。確定枠は結果グリッドの最後のタイルに置く。
+  var KINEN_GL_TABLE = null;
+  function kinenGuaranteeLegendTable(){
+    if (KINEN_GL_TABLE) return KINEN_GL_TABLE;
+    var rows = [];
+    FES_POOL.legend.forEach(function(e){
+      var isPickup = BANNERS.kinen.pickups.indexOf(e.n) !== -1;
+      rows.push({ name: e.n, face: e.f || null, cat: isPickup ? "pickup" : "legend", rarity: 4, pickup: isPickup, w: 1 });
+    });
+    KINEN_GL_TABLE = buildWeightedTable(rows);
+    return KINEN_GL_TABLE;
+  }
+  function rollKinenGuaranteedLegend(){ return rollWeighted(kinenGuaranteeLegendTable()); }
+
+  function rollOne(){
+    if (banner().real) return rollFes();
+    if (banner().ticket2Real) return rollTicket2();
+    if (banner().utaReal) return rollUta();
+    if (banner().emethReal) return rollEmeth();
+    if (banner().dailyReal) return rollDaily();
+    if (banner().kinenReal) return rollKinen();
+    var b = banner();
+    var pickupTotal = b.pickupRate * b.pickups.length;
+    var r = Math.random();
+    if (r < pickupTotal){
+      var idx = Math.floor(r / b.pickupRate);
+      if (idx >= b.pickups.length) idx = b.pickups.length - 1;
+      var pname = b.pickups[idx];
+      return { rarity:4, name:pname, cat:"pickup", face:PICKUP_FACES[pname] || CHAR_FACE[pname] || null, pickup:true };
+    }
+    if (r < pickupTotal + b.otherRate){
+      var oname = pick(pool4Other());
+      return { rarity:4, name:oname, cat:"normal", face:CHAR_FACE[oname] || null };
+    }
+    if (r < pickupTotal + b.otherRate + RATE3){
+      var tname = pick(POOL3);
+      return { rarity:3, name:tname, cat:"s3", face:CHAR_FACE[tname] || null };
+    }
+    var wname = pick(POOL2);
+    return { rarity:2, name:wname, cat:"s2", face:CHAR_FACE[wname] || null };
+  }
+
+  function stars(n){ var s=""; for(var i=0;i<n;i++) s+="★"; return s; }
+
+  var elBreakdown = document.getElementById("pickupBreakdown");
+
+  function renderCounters(){
+    elTotal.textContent = state.total.toLocaleString("ja-JP");
+    elDia.textContent = state.dia.toLocaleString("ja-JP");
+    elStar4.textContent = state.star4.toLocaleString("ja-JP");
+    elPickup.textContent = state.pickup.toLocaleString("ja-JP");
+    renderBreakdown();
+  }
+
+  function renderBreakdown(){
+    var b = banner();
+    var parts = b.pickups.map(function(name){
+      var n = state.pickupCounts[name] || 0;
+      var face = PICKUP_FACES[name]
+        ? '<img class="bd-face" src="' + PICKUP_FACES[name] + '" alt="" loading="lazy">'
+        : "";
+      var bSlug = charSlug(name);
+      var nm = bSlug ? '<a href="/characters/' + bSlug + '/">' + name + "</a>" : name;
+      return face + nm + "：<b>" + n.toLocaleString("ja-JP") + " 体</b>";
+    });
+    elBreakdown.innerHTML = "ピックアップ内訳（" + b.label + "）<br>" + parts.join(" ／ ");
+  }
+
+  function renderHistory(){
+    if (!state.history.length){ elHistoryBox.hidden = true; return; }
+    elHistoryBox.hidden = false;
+    elHistoryList.innerHTML = "";
+    state.history.slice(-5).reverse().forEach(function(h){
+      var li = document.createElement("li");
+      li.appendChild(document.createTextNode("通算 " + h.at + " 回目： ★★★★ "));
+      var hSlug = charSlug(h.name);
+      if (hSlug){
+        var ha = document.createElement("a");
+        ha.href = "/characters/" + hSlug + "/";
+        ha.textContent = h.name;
+        li.appendChild(ha);
+      } else {
+        li.appendChild(document.createTextNode(h.name));
+      }
+      li.appendChild(document.createTextNode(h.pickup ? "（ピックアップ）" : (h.catLabel ? "（" + h.catLabel + "）" : "")));
+      elHistoryList.appendChild(li);
+    });
+  }
+
+  // 結果タイル（全バナー共通）：表示するのはキャラ画像のみ。名前・レアリティ・区分の文字はタイルに出さない
+  // （名前は title / alt に保持する）。顔写真が無いキャラだけ、やむを得ず名前のみで表示する
+  function buildTile(res, idx){
+    var tile = document.createElement("div");
+    tile.className = "gtile cat-" + res.cat;
+    tile.title = res.name;
+    var content;
+    if (res.face){
+      var img = document.createElement("img");
+      img.className = "gface";
+      img.src = res.face;
+      img.alt = res.name;
+      img.loading = "eager";
+      content = img;
+    } else {
+      var nf = document.createElement("div");
+      nf.className = "gnameonly";
+      nf.textContent = res.name;
+      content = nf;
+    }
+    // 個別ページがあるキャラは、タイルからキャラ詳細へ飛べるようにする
+    var slug = charSlug(res.name);
+    if (slug){
+      var link = document.createElement("a");
+      link.className = "gtile-link";
+      link.href = "/characters/" + slug + "/";
+      link.title = res.name + "のキャラ詳細";
+      link.appendChild(content);
+      tile.appendChild(link);
+    } else {
+      tile.appendChild(content);
+    }
+    return tile;
+  }
+
+  // 本家風ステージ表示（11回は上段5体＋下段6体で左端をそろえ、下段が1タイル分だけ右にはみ出す。
+  // バナー4の10回は上段5体＋下段5体で、タイルサイズ・左端のそろえ方は11回と同じ）
+  function renderStage(results, count){
+    var stage = document.createElement("div");
+    stage.className = "stage";
+    var panel = document.createElement("div");
+    panel.className = "stage-panel";
+    if (count === 11 || count === 10){
+      var rows = document.createElement("div");
+      rows.className = "grows";
+      [results.slice(0, 5), results.slice(5)].forEach(function(rowRes, rowIdx){
+        var row = document.createElement("div");
+        row.className = "grow";
+        rowRes.forEach(function(res, j){ row.appendChild(buildTile(res, rowIdx * 5 + j)); });
+        rows.appendChild(row);
+      });
+      panel.appendChild(rows);
+    } else if (count > 6){
+      // バナー5 STEP2の30回など：タイルサイズは他バナーとそろえ、6体ずつの行に分けて並べる
+      var rows6 = document.createElement("div");
+      rows6.className = "grows";
+      for (var s6 = 0; s6 < results.length; s6 += 6){
+        var row6 = document.createElement("div");
+        row6.className = "grow";
+        results.slice(s6, s6 + 6).forEach(function(res, j){ row6.appendChild(buildTile(res, s6 + j)); });
+        rows6.appendChild(row6);
+      }
+      panel.appendChild(rows6);
+    } else {
+      var srow = document.createElement("div");
+      srow.className = "grow center";
+      results.forEach(function(res, idx){ srow.appendChild(buildTile(res, idx)); });
+      panel.appendChild(srow);
+    }
+    stage.appendChild(panel);
+    elArea.innerHTML = "";
+    elArea.appendChild(stage);
+  }
+
+  function draw(count, cost, opts){
+    opts = opts || {};
+    var results = [];
+    var got4 = 0;
+    var gotPickup = 0;
+    // ★4確定枠は結果の右端から詰めて配置する：確定1体なら最後の1枠（11体目＝下段の一番右）、
+    // 確定が複数体ある場合は右端から必要な数だけ並べる（例：3体確定なら下段右端から3体が確定★4）。
+    // 確定枠の抽選自体は opts.guaranteeRoller で選ばれた確定枠専用テーブルを使う。
+    var guaranteeCount = 0;
+    if (typeof opts.guaranteeCount === "number" && isFinite(opts.guaranteeCount)) guaranteeCount = Math.floor(opts.guaranteeCount);
+    else if (typeof opts.guarantee4 === "number" && isFinite(opts.guarantee4)) guaranteeCount = Math.floor(opts.guarantee4);
+    else if (opts.guarantee4) guaranteeCount = 1;
+    if (guaranteeCount < 0) guaranteeCount = 0;
+    if (guaranteeCount > count) guaranteeCount = count;
+    var guaranteeStart = count - guaranteeCount;
+    // 確定枠の抽選テーブルはバナー／ステップごとに切り替える（既定はバナー1の確定枠テーブル）
+    var guaranteeRoller = rollFesGuaranteed4;
+    if (opts.guaranteeRoller === "t2any4") guaranteeRoller = rollT2Guaranteed4;
+    else if (opts.guaranteeRoller === "t2legend") guaranteeRoller = rollT2GuaranteedLegend;
+    else if (opts.guaranteeRoller === "kinen4") guaranteeRoller = rollKinenGuaranteed4;
+    else if (opts.guaranteeRoller === "kinenlegend") guaranteeRoller = rollKinenGuaranteedLegend;
+    for (var i=0;i<count;i++){
+      var res = (guaranteeCount > 0 && i >= guaranteeStart) ? guaranteeRoller() : rollOne();
+      results.push(res);
+      recordPull(res);
+      state.total += 1;
+      if (res.rarity === 4){
+        state.star4 += 1; got4 += 1;
+        state.history.push({ at: state.total, name: res.name, pickup: !!res.pickup, catLabel: res.cat ? CAT_LABELS[res.cat] : null });
+      }
+      if (res.pickup){
+        state.pickup += 1; gotPickup += 1;
+        state.pickupCounts[res.name] = (state.pickupCounts[res.name] || 0) + 1;
+      }
+    }
+    // ダイヤ消費は回数単位（1回＝5個／11回＝50個）
+    state.dia += cost;
+    curStats().dia += cost;
+    saveStats();
+    renderStats();
+    renderCounters();
+    renderHistory();
+
+    if (count === 1){
+      elSummary.innerHTML = gotPickup > 0
+        ? "1回の結果 ― <strong>ピックアップ獲得！</strong>"
+        : "1回の結果";
+    } else {
+      elSummary.innerHTML = (opts.stepLabel ? opts.stepLabel + " の結果" : count + "回の結果")
+        + " ― ★4 は <strong>" + got4 + " 体</strong>"
+        + (gotPickup > 0 ? "（ピックアップ <strong>" + gotPickup + " 体</strong>）" : "");
+    }
+
+    renderStage(results, count);
+
+    if (got4 > 0){
+      playPanel.classList.remove("flash");
+      void playPanel.offsetWidth;
+      playPanel.classList.add("flash");
+    }
+    document.getElementById("btnAgain").hidden = false;
+    // ボタンを押した瞬間に結果が目の前に来るよう、結果パネルへ即スクロールしてフォーカスも移す
+    // （演出による遅延は入れない：結果は renderStage で描画済み）
+    var resultPanel = document.getElementById("resultPanel");
+    if (resultPanel){
+      if (resultPanel.scrollIntoView) resultPanel.scrollIntoView({ behavior:"auto", block:"start" });
+      try { resultPanel.focus({ preventScroll:true }); } catch (e) { resultPanel.focus(); }
+    }
+  }
+
+  function resetAll(){
+    state = { total:0, dia:0, star4:0, pickup:0, pickupCounts:{}, history:[] };
+    // バナー5は完了後もリセットでSTEP1からやり直せるように、ステップ進行も戻す
+    if (currentBanner === "kinen"){
+      kinenStep = 1;
+      saveKinenStep();
+    }
+    renderCounters();
+    renderHistory();
+    elSummary.textContent = "まだ回していません";
+    elArea.innerHTML = currentBanner === "daily"
+      ? '<div class="empty">リセットしました。「10回ガチャ」を押すと、ここに結果が表示されます。</div>'
+      : (currentBanner === "kinen"
+        ? '<div class="empty">リセットしました。STEP1（無料・5回）から引けます。</div>'
+        : '<div class="empty">リセットしました。「1回ガチャ」か「11回ガチャ」を押すと、ここに結果が表示されます。</div>');
+    document.getElementById("btnAgain").hidden = true;
+    if (currentBanner === "kinen") renderStepUI();
+  }
+
+  // バナー1は5ステップ式：11回ボタンを押すたびに現在のステップの消費ダイヤで引き、
+  // ステップが1つ進む（STEP5の次はSTEP1）。進行は保存される。
+  function drawStep(){
+    var st = FES_STEPS[fesStep - 1];
+    var usedStep = fesStep;
+    fesStep = fesStep >= FES_STEPS.length ? 1 : fesStep + 1;
+    saveStep();
+    // st.guarantee は true=1体確定。将来数値（例：3）で複数体確定になっても右端から詰めて配置される
+    var guaranteeCount = typeof st.guarantee === "number" ? st.guarantee : (st.guarantee ? 1 : 0);
+    draw(11, st.cost, { guarantee4: guaranteeCount > 0, guaranteeCount: guaranteeCount, stepLabel: "STEP " + usedStep });
+    renderStepUI();
+  }
+  // バナー2は4ステップ式：11回ボタンを押すたびに現在のステップの消費ダイヤで引き、
+  // ステップが1つ進む（STEP4の次はSTEP1に戻り、周目が1つ増える）。進行は保存される。
+  function drawT2Step(){
+    var st = T2_STEPS[t2Step - 1];
+    var usedStep = t2Step;
+    var usedCycle = t2Cycle;
+    if (t2Step >= T2_STEPS.length){ t2Step = 1; t2Cycle += 1; } else { t2Step += 1; }
+    saveT2Step();
+    draw(11, st.cost, {
+      guaranteeCount: st.guaranteeCount,
+      guaranteeRoller: st.guaranteeType === "any4" ? "t2any4" : (st.guaranteeType === "legend" ? "t2legend" : null),
+      stepLabel: "STEP " + usedStep + "（" + usedCycle + "周目）"
+    });
+    renderStepUI();
+  }
+  // バナー5は2ステップ式：STEP1（無料・5回）→STEP2（ダイヤ50個・30回）で完了し、ループはしない。
+  // 進行は保存され、リセットでSTEP1からやり直せる。
+  function drawKinenStep(){
+    if (kinenStep > KINEN_STEPS.length) return; // 完了済み（ボタンは非表示だが念のため）
+    var st = KINEN_STEPS[kinenStep - 1];
+    var usedStep = kinenStep;
+    kinenStep += 1;
+    saveKinenStep();
+    draw(st.count, st.cost, {
+      guaranteeCount: st.guaranteeCount,
+      guaranteeRoller: st.guaranteeType === "any4" ? "kinen4" : "kinenlegend",
+      stepLabel: "STEP " + usedStep
+    });
+    renderStepUI();
+  }
+  function drawTen(){
+    if (currentBanner === "fes") drawStep();
+    else if (currentBanner === "ticket2") drawT2Step();
+    else if (currentBanner === "kinen") drawKinenStep();
+    else if (currentBanner === "daily") draw(10, 1);
+    else draw(11, 50);
+  }
+  document.getElementById("btnSingle").addEventListener("click", function(){ draw(1, 5); });
+  document.getElementById("btnTen").addEventListener("click", drawTen);
+  // スマホ用固定バー（スマホ幅でのみ表示される）も同じ抽選処理に配線する
+  document.getElementById("btnSingleM").addEventListener("click", function(){ draw(1, 5); });
+  document.getElementById("btnTenM").addEventListener("click", drawTen);
+  document.getElementById("btnReset").addEventListener("click", resetAll);
+  // 統計のリセットは表示中のバナーの記録だけを消す（他のバナー・上のカウンターには触れない）
+  document.getElementById("btnStatsReset").addEventListener("click", function(){
+    allStats[currentBanner] = blankStats();
+    saveStats();
+    renderStats();
+  });
+  // ユーザーが自分で押したときだけ、ガチャ操作場所へ戻る（自動ジャンプはしない）
+  document.getElementById("btnAgain").addEventListener("click", function(){
+    if (window.scrollTo) window.scrollTo({ top:0, behavior:"smooth" });
+  });
+
+  // ===== ステップ式バナーのステップ表示（現在のステップ・ボタン表記・1回ボタンの出し分け）=====
+  var elStepBox = document.getElementById("stepBox");
+  var elStepNowNum = document.getElementById("stepNowNum");
+  var elStepOf = document.getElementById("stepOf");
+  var elStepCycle = document.getElementById("stepCycle");
+  var elStepNextNote = document.getElementById("stepNextNote");
+  var elStepList = document.getElementById("stepList");
+  var elActions = document.getElementById("gachaActions");
+  var elCostNote = document.getElementById("costNote");
+  var elBtnSingle = document.getElementById("btnSingle");
+  var elBtnTen = document.getElementById("btnTen");
+  var elBtnSingleM = document.getElementById("btnSingleM");
+  var elBtnTenM = document.getElementById("btnTenM");
+  var DIA_ICON_HTML = '<img class="dia-icon" src="assets/inl-30c9cd72d46f.png" alt="ダイヤ">';
+
+  function buildStepList(steps, current){
+    elStepList.innerHTML = "";
+    steps.forEach(function(st, i){
+      var li = document.createElement("li");
+      li.setAttribute("data-step", String(i + 1));
+      if (i + 1 === current) li.className = "current";
+      var num = document.createElement("span");
+      num.className = "sl-num";
+      num.textContent = "STEP " + (i + 1);
+      var cost = document.createElement("span");
+      var isFree = st.cost === 0;
+      cost.className = "sl-cost" + (isFree ? " sl-free" : "");
+      cost.innerHTML = isFree ? "無料" : DIA_ICON_HTML + " ×" + st.cost;
+      var cnt = document.createElement("span");
+      cnt.textContent = (st.count || 11) + "回";
+      li.appendChild(num); li.appendChild(cost); li.appendChild(cnt);
+      var gLabel = st.guaranteeLabel || (st.guarantee ? "★4キャラ1体確定" : null);
+      if (gLabel){
+        var g = document.createElement("span");
+        g.className = "sl-guarantee";
+        g.textContent = gLabel;
+        li.appendChild(g);
+      }
+      elStepList.appendChild(li);
+    });
+  }
+
+  function renderStepUI(){
+    var isFes = currentBanner === "fes";
+    var isT2 = currentBanner === "ticket2";
+    var isKinen = currentBanner === "kinen";
+    var isStep = isFes || isT2 || isKinen;
+    var isDaily = currentBanner === "daily";
+    elStepBox.hidden = !isStep;
+    // バナー5の完了状態で隠したまとめボタンは、他バナー表示時に戻す（バナー5側は下の分岐で再設定する）
+    elBtnTen.hidden = false;
+    elBtnTenM.hidden = false;
+    // ステップ式バナー（バナー1・2）は本家どおり11回のみ、バナー4はチケットで10回のみ（1回ボタンは出さない）。他バナーは従来どおり
+    elBtnSingle.hidden = isStep || isDaily;
+    elBtnSingleM.hidden = isStep || isDaily;
+    elActions.classList.toggle("single-col", isStep || isDaily);
+    // 消費カウンターの表記：バナー4だけダイヤではなくチケット枚数で記録・表示する
+    var elCounterCostLabel = document.getElementById("counterCostLabel");
+    var elCounterCostIcon = document.getElementById("counterCostIcon");
+    var elStatsCostLabel = document.getElementById("statsCostLabel");
+    var elStatsCostIcon = document.getElementById("statsCostIcon");
+    if (elCounterCostLabel) elCounterCostLabel.textContent = isDaily ? "消費チケット合計" : "消費ダイヤ合計";
+    if (elCounterCostIcon) elCounterCostIcon.style.display = isDaily ? "none" : "";
+    if (elStatsCostLabel) elStatsCostLabel.textContent = isDaily ? "消費チケット合計" : "消費ダイヤ合計";
+    if (elStatsCostIcon) elStatsCostIcon.style.display = isDaily ? "none" : "";
+    // まとめボタンの表記：バナー4は本家どおり「10回」、他バナーは「11回ガチャ」
+    if (elBtnTen.childNodes[0]) elBtnTen.childNodes[0].textContent = isDaily ? "10回ガチャ" : "11回ガチャ";
+    if (elBtnTenM.childNodes[0]) elBtnTenM.childNodes[0].textContent = isDaily ? "10回ガチャ" : "11回ガチャ";
+    if (isFes){
+      var st = FES_STEPS[fesStep - 1];
+      elStepNowNum.textContent = String(fesStep);
+      elStepOf.textContent = "/ " + FES_STEPS.length;
+      elStepCycle.hidden = true;
+      elStepCycle.textContent = "";
+      elStepNextNote.textContent = st.cost === 0
+        ? "このステップは無料で11回引けます"
+        : "このステップはダイヤ " + st.cost + " 個で11回引けます"
+          + (st.guarantee ? "（★4キャラ1体確定）" : "");
+      buildStepList(FES_STEPS, fesStep);
+      var costHtml = st.cost === 0 ? "無料" : DIA_ICON_HTML + " " + st.cost + "個";
+      elBtnTen.querySelector("small").innerHTML = costHtml;
+      elBtnTenM.querySelector("span").innerHTML = costHtml;
+      elCostNote.textContent = "バナー1は5ステップ式です。STEP1＝ダイヤ10個、STEP2＝50個、STEP3＝無料、STEP4＝50個、STEP5＝40個で11回ガチャを回し、STEP5の次はSTEP1に戻ります。STEP4とSTEP5は★4キャラ1体確定です（ゲーム内アイテムとは無関係の架空の数値です）";
+    } else if (isT2){
+      var t2st = T2_STEPS[t2Step - 1];
+      elStepNowNum.textContent = String(t2Step);
+      elStepOf.textContent = "/ " + T2_STEPS.length;
+      elStepCycle.hidden = false;
+      elStepCycle.textContent = t2Cycle + " 周目";
+      elStepNextNote.textContent = "このステップはダイヤ " + t2st.cost + " 個で11回引けます"
+        + (t2st.guaranteeLabel ? "（" + t2st.guaranteeLabel + "）" : "");
+      buildStepList(T2_STEPS, t2Step);
+      var t2CostHtml = DIA_ICON_HTML + " " + t2st.cost + "個";
+      elBtnTen.querySelector("small").innerHTML = t2CostHtml;
+      elBtnTenM.querySelector("span").innerHTML = t2CostHtml;
+      elCostNote.textContent = "バナー2は4ステップ式です。STEP1＝ダイヤ30個、STEP2＝40個、STEP3＝50個（★4キャラ1体確定）、STEP4＝50個（★4レジェンダリーキャラ1体確定）で11回ガチャを回し、STEP4の次はSTEP1に戻ります（現在 " + t2Cycle + " 周目）。進行はこの端末のブラウザに保存されます（ゲーム内アイテムとは無関係の架空の数値です）";
+    } else if (isKinen){
+      elStepOf.textContent = "/ " + KINEN_STEPS.length;
+      elStepCycle.hidden = true;
+      elStepCycle.textContent = "";
+      buildStepList(KINEN_STEPS, kinenStep <= KINEN_STEPS.length ? kinenStep : 0);
+      if (kinenStep <= KINEN_STEPS.length){
+        var kst = KINEN_STEPS[kinenStep - 1];
+        elStepNowNum.textContent = String(kinenStep);
+        elStepNextNote.textContent = kst.cost === 0
+          ? "このステップは無料で" + kst.count + "回引けます（" + kst.guaranteeLabel + "）"
+          : "このステップはダイヤ " + kst.cost + " 個で" + kst.count + "回引けます（" + kst.guaranteeLabel + "）";
+        if (elBtnTen.childNodes[0]) elBtnTen.childNodes[0].textContent = kst.count + "回ガチャ";
+        if (elBtnTenM.childNodes[0]) elBtnTenM.childNodes[0].textContent = kst.count + "回ガチャ";
+        var kCostHtml = kst.cost === 0 ? "無料" : DIA_ICON_HTML + " " + kst.cost + "個";
+        elBtnTen.querySelector("small").innerHTML = kCostHtml;
+        elBtnTenM.querySelector("span").innerHTML = kCostHtml;
+      } else {
+        elStepNowNum.textContent = "―";
+        elStepNextNote.textContent = "STEP2まで引き終わり、このバナーは完了しました。「カウンターと結果をリセット」を押すと、STEP1からやり直せます。";
+        elBtnTen.hidden = true;
+        elBtnTenM.hidden = true;
+      }
+      elCostNote.textContent = "バナー5は2ステップ式です。STEP1＝無料で5回（★4キャラ1体確定）、STEP2＝ダイヤ50個で30回（★4レジェンダリーキャラ1体確定）で、STEP2を引くと完了します。進行はこの端末のブラウザに保存されます（ゲーム内アイテムとは無関係の架空の数値です）";
+    } else if (isDaily){
+      elStepCycle.hidden = true;
+      elStepCycle.textContent = "";
+      elBtnTen.querySelector("small").innerHTML = "チケット 1枚";
+      elBtnTenM.querySelector("span").innerHTML = "チケット1枚";
+      elCostNote.textContent = "バナー4はチケットガチャです。チケット1枚で10回引けます（ステップ式ではありません）。消費はダイヤではなくチケット枚数で数えます（ゲーム内アイテムとは無関係の架空の数値です）";
+    } else {
+      elStepCycle.hidden = true;
+      elStepCycle.textContent = "";
+      elBtnTen.querySelector("small").innerHTML = DIA_ICON_HTML + " 50個";
+      elBtnTenM.querySelector("span").innerHTML = DIA_ICON_HTML + "50個";
+      elCostNote.textContent = "1回ガチャは仮想ダイヤ5個、11回ガチャは50個を消費します（ゲーム内アイテムとは無関係の架空の数値です）";
+    }
+  }
+
+  // ===== バナー表示（ピックアップ案内・排出率表・プール一覧）=====
+  var elPickupMain = document.getElementById("pickupMain");
+  var elPickupSub = document.getElementById("pickupSub");
+  var elRatesBody = document.getElementById("ratesBody");
+  var elBannerArt = document.getElementById("bannerArt");
+  var elBannerTitle = document.getElementById("bannerTitle");
+  var elBannerPeriod = document.getElementById("bannerPeriod");
+
+  // バナーページ先頭のイラスト：公式イラストがあるバナーはそれを大きく表示し、
+  // 無いバナーはピックアップキャラの顔写真で代替する（フォールバック用に残す）
+  function renderBannerArt(){
+    var b = banner();
+    elBannerArt.innerHTML = "";
+    if (b.art){
+      var img = document.createElement("img");
+      img.src = b.art;
+      img.alt = b.artAlt || b.label;
+      img.width = b.artW || 1618; img.height = b.artH || 610;
+      elBannerArt.appendChild(img);
+    } else {
+      var fb = document.createElement("div");
+      fb.className = "art-fallback";
+      b.pickups.forEach(function(name){
+        if (!PICKUP_FACES[name]) return;
+        var f = document.createElement("img");
+        f.src = PICKUP_FACES[name];
+        f.alt = name + "の顔画像";
+        fb.appendChild(f);
+      });
+      // 顔写真が1枚も無いバナーは、ピックアップ名を文字で代替表示する（空欄にしない）
+      if (!fb.hasChildNodes()){
+        var an = document.createElement("span");
+        an.className = "art-name";
+        an.textContent = b.pickups.join(" ／ ");
+        fb.appendChild(an);
+      }
+      elBannerArt.appendChild(fb);
+    }
+    elBannerTitle.textContent = b.label;
+    elBannerPeriod.textContent = b.period ? "開催期間：" + b.period : "";
+  }
+
+  function poolGroup(wrap, title, names){
+    var head = document.createElement("p");
+    head.className = "pool-head";
+    head.textContent = title;
+    var ul = document.createElement("ul");
+    ul.className = "pool-list";
+    names.forEach(function(name){
+      var li = document.createElement("li");
+      var pSlug = charSlug(name);
+      if (pSlug){
+        var a = document.createElement("a");
+        a.href = "/characters/" + pSlug + "/";
+        a.textContent = name;
+        li.appendChild(a);
+      } else {
+        li.textContent = name;
+      }
+      ul.appendChild(li);
+    });
+    wrap.appendChild(head);
+    wrap.appendChild(ul);
+  }
+  function entryNames(list){
+    return list.map(function(e){ return typeof e === "string" ? e : e.n; });
+  }
+
+  function renderPools(){
+    var b = banner();
+    var wrap = document.getElementById("poolDetails");
+    var summary = document.getElementById("poolSummary");
+    wrap.innerHTML = "";
+    if (b.real){
+      var n4 = FES_POOL.super.length + FES_POOL.legend.length + FES_POOL.normal.length;
+      summary.textContent = "全" + (n4 + FES_POOL.s3.length + FES_POOL.s2.length) + "種（★4：" + n4 + "種 ／ ★3：" + FES_POOL.s3.length + "種 ／ ★2：" + FES_POOL.s2.length + "種）";
+      poolGroup(wrap, "超レジェンダリー（" + FES_POOL.super.length + "種・各0.2%）", entryNames(FES_POOL.super));
+      poolGroup(wrap, "レジェンダリー（" + FES_POOL.legend.length + "種・各0.0193103%）", entryNames(FES_POOL.legend));
+      poolGroup(wrap, "★4（" + FES_POOL.normal.length + "種・各0.0358490%）", entryNames(FES_POOL.normal));
+      poolGroup(wrap, "★3（" + FES_POOL.s3.length + "種・各2.5%）", entryNames(FES_POOL.s3));
+      poolGroup(wrap, "★2（" + FES_POOL.s2.length + "種・各3.0526315%）", entryNames(FES_POOL.s2));
+      return;
+    }
+    if (b.ticket2Real){
+      var t2n4 = T2_PICKUPS.length + FES_POOL.legend.length + FES_POOL.normal.length;
+      summary.textContent = "全" + (t2n4 + FES_POOL.s3.length + FES_POOL.s2.length) + "種（★4：" + t2n4 + "種 ／ ★3：" + FES_POOL.s3.length + "種 ／ ★2：" + FES_POOL.s2.length + "種）";
+      poolGroup(wrap, "ピックアップ（超レジェンダリー・" + T2_PICKUPS.length + "種・各0.2%）", entryNames(T2_PICKUPS));
+      poolGroup(wrap, "レジェンダリー（" + FES_POOL.legend.length + "種・各0.0165517%）", entryNames(FES_POOL.legend));
+      poolGroup(wrap, "★4（" + FES_POOL.normal.length + "種・各0.0377358%）", entryNames(FES_POOL.normal));
+      poolGroup(wrap, "★3（" + FES_POOL.s3.length + "種・各2.5%）", entryNames(FES_POOL.s3));
+      poolGroup(wrap, "★2（" + FES_POOL.s2.length + "種・各3.0526315%）", entryNames(FES_POOL.s2));
+      return;
+    }
+    if (b.utaReal){
+      var un4 = UTA_POOL4.length + b.pickups.length;
+      summary.textContent = "全" + (un4 + FES_POOL.s3.length + FES_POOL.s2.length) + "種（★4：" + un4 + "種 ／ ★3：" + FES_POOL.s3.length + "種 ／ ★2：" + FES_POOL.s2.length + "種）";
+      poolGroup(wrap, "ピックアップ（" + b.pickups.length + "種・各1%）", b.pickups);
+      poolGroup(wrap, "★4（ピックアップ以外・" + UTA_POOL4.length + "種・合計5%）", entryNames(UTA_POOL4));
+      poolGroup(wrap, "★3（" + FES_POOL.s3.length + "種・各2.5%）", FES_POOL.s3);
+      poolGroup(wrap, "★2（" + FES_POOL.s2.length + "種・各3.0526315%）", FES_POOL.s2);
+      return;
+    }
+    if (b.emethReal){
+      var en4 = EMETH_POOL4.length + b.pickups.length;
+      summary.textContent = "全" + (en4 + FES_POOL.s3.length + FES_POOL.s2.length) + "種（★4：" + en4 + "種 ／ ★3：" + FES_POOL.s3.length + "種 ／ ★2：" + FES_POOL.s2.length + "種）";
+      poolGroup(wrap, "ピックアップ（" + b.pickups.length + "種・各1%）", b.pickups);
+      poolGroup(wrap, "レジェンダリー（" + EMETH_LEGEND.length + "種）", entryNames(EMETH_LEGEND));
+      poolGroup(wrap, "★4（" + FES_POOL.normal.length + "種）", entryNames(FES_POOL.normal));
+      poolGroup(wrap, "★3（" + FES_POOL.s3.length + "種・各2.5%）", FES_POOL.s3);
+      poolGroup(wrap, "★2（" + FES_POOL.s2.length + "種・各3.0526315%）", FES_POOL.s2);
+      return;
+    }
+    if (b.kinenReal){
+      var kn4 = KINEN_POOL4.length + b.pickups.length;
+      summary.textContent = "全" + (kn4 + FES_POOL.s3.length + FES_POOL.s2.length) + "種（★4：" + kn4 + "種 ／ ★3：" + FES_POOL.s3.length + "種 ／ ★2：" + FES_POOL.s2.length + "種）";
+      poolGroup(wrap, "ピックアップ（" + b.pickups.length + "種・各1%）", b.pickups);
+      poolGroup(wrap, "★4（ピックアップ以外・" + KINEN_POOL4.length + "種・合計5%）", entryNames(KINEN_POOL4));
+      poolGroup(wrap, "★3（" + FES_POOL.s3.length + "種・各2.5%）", FES_POOL.s3);
+      poolGroup(wrap, "★2（" + FES_POOL.s2.length + "種・各3.0526315%）", FES_POOL.s2);
+      return;
+    }
+    if (b.dailyReal){
+      var dn4 = b.pickups.length + DAILY_LEGEND.length + DAILY_NORMAL.length;
+      summary.textContent = "全" + (dn4 + FES_POOL.s3.length + FES_POOL.s2.length) + "種（★4：" + dn4 + "種 ／ ★3：" + FES_POOL.s3.length + "種 ／ ★2：" + FES_POOL.s2.length + "種）";
+      poolGroup(wrap, "ピックアップ（" + b.pickups.length + "種・各0.6%）", b.pickups);
+      poolGroup(wrap, "レジェンダリー（" + DAILY_LEGEND.length + "種・各0.0132450%）", entryNames(DAILY_LEGEND));
+      poolGroup(wrap, "★4（" + DAILY_NORMAL.length + "種・各0.0132450%）", entryNames(DAILY_NORMAL));
+      poolGroup(wrap, "★3（" + FES_POOL.s3.length + "種・各2.5%）", entryNames(FES_POOL.s3));
+      poolGroup(wrap, "★2（" + FES_POOL.s2.length + "種・各3.1578947%）", entryNames(FES_POOL.s2));
+      return;
+    }
+    // 表示用プール：通常プール＋現在のバナーのピックアップ（プール未収録分も含める）
+    var display4 = POOL4.slice();
+    b.pickups.forEach(function(name){
+      if (display4.indexOf(name) === -1) display4.push(name);
+    });
+    summary.textContent = "★4：" + display4.length + "種 ／ ★3：" + POOL3.length + "種";
+    poolGroup(wrap, "★4 プール", display4.map(function(name){
+      return b.pickups.indexOf(name) !== -1
+        ? name + "（ピックアップ対象・" + pct(b.pickupRate) + "%）"
+        : name;
+    }));
+    poolGroup(wrap, "★3 プール", POOL3);
+    poolGroup(wrap, "★2 プール（汎用）", POOL2);
+  }
+
+  function rateRow(chipClass, chipText, rateText, desc){
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td");
+    var chip = document.createElement("span");
+    chip.className = "chip " + chipClass;
+    chip.textContent = chipText;
+    td1.appendChild(chip);
+    var td2 = document.createElement("td");
+    td2.className = "rate";
+    td2.textContent = rateText;
+    var td3 = document.createElement("td");
+    td3.textContent = desc;
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+    return tr;
+  }
+
+  function renderRates(){
+    var b = banner();
+    var pickupTotal = b.pickupRate * b.pickups.length;
+    elRatesBody.innerHTML = "";
+    if (b.real){
+      elRatesBody.appendChild(rateRow("cSuper", "超レジェンダリー", "各 0.2%",
+        "超バウンティフェス限定の注目枠（ピックアップ）： " + b.pickups.join(" ／ ") + "（合計0.4%・全" + FES_POOL.super.length + "種）"));
+      elRatesBody.appendChild(rateRow("cLegend", "レジェンダリー", "各 0.0193103%",
+        "「レジェンダリー」表記つきの低確率枠（合計2.8%・全" + FES_POOL.legend.length + "種）"));
+      elRatesBody.appendChild(rateRow("c4", "★★★★", "各 0.0358490%",
+        "表記のない通常の★4（全" + FES_POOL.normal.length + "種）"));
+      elRatesBody.appendChild(rateRow("c3", "★★★", "各 2.5%",
+        "実在キャラ（合計35%・全" + FES_POOL.s3.length + "種）"));
+      elRatesBody.appendChild(rateRow("c2", "★★", "各 3.0526315%",
+        "実在キャラ（合計58%・全" + FES_POOL.s2.length + "種）"));
+      return;
+    }
+    if (b.ticket2Real){
+      elRatesBody.appendChild(rateRow("cSuper", "超レジェンダリー", "各 0.2%",
+        "ピックアップ（超レジェンダリーキャラ排出確率アップ）： " + b.pickups.join(" ／ ") + "（合計0.6%・全" + T2_PICKUPS.length + "種）"));
+      elRatesBody.appendChild(rateRow("cLegend", "レジェンダリー", "各 0.0165517%",
+        "「レジェンダリー」表記つきの低確率枠（合計2.4%・全" + FES_POOL.legend.length + "種／バナー1と同一リスト）"));
+      elRatesBody.appendChild(rateRow("c4", "★★★★", "各 0.0377358%",
+        "表記のない通常の★4（合計4%・全" + FES_POOL.normal.length + "種／バナー1と同一リスト）"));
+      elRatesBody.appendChild(rateRow("c3", "★★★", "各 2.5%",
+        "実在キャラ（合計35%・全" + FES_POOL.s3.length + "種）"));
+      elRatesBody.appendChild(rateRow("c2", "★★", "各 3.0526315%",
+        "実在キャラ（合計58%・全" + FES_POOL.s2.length + "種）"));
+      return;
+    }
+    if (b.utaReal){
+      elRatesBody.appendChild(rateRow("c4", "★★★★", pct(b.rate4) + "%",
+        "★4全体の排出率。内訳はピックアップ合計 " + pct(pickupTotal) + "% ＋ その他★4 " + pct(b.otherRate) + "%"));
+      elRatesBody.appendChild(rateRow("c4", "ピックアップ", "各 " + pct(b.pickupRate) + "%",
+        "ピックアップ対象（1体あたりの排出率）： " + b.pickups.join(" ／ ")));
+      elRatesBody.appendChild(rateRow("c4", "★★★★（ピックアップ以外）", "各 0.0380952%",
+        "ピックアップ以外の★4（合計" + pct(b.otherRate) + "%・判明している" + UTA_POOL4.length + "体から等確率で排出）"));
+      elRatesBody.appendChild(rateRow("c3", "★★★", "各 2.5%",
+        "実在キャラ（合計35%・全" + FES_POOL.s3.length + "種）"));
+      elRatesBody.appendChild(rateRow("c2", "★★", "各 3.0526315%",
+        "実在キャラ（合計58%・全" + FES_POOL.s2.length + "種）"));
+      return;
+    }
+    if (b.emethReal){
+      elRatesBody.appendChild(rateRow("c4", "★★★★", pct(b.rate4) + "%",
+        "★4全体の排出率。内訳はピックアップ合計 " + pct(pickupTotal) + "% ＋ その他★4 " + pct(b.otherRate) + "%"));
+      elRatesBody.appendChild(rateRow("c4", "ピックアップ", "各 " + pct(b.pickupRate) + "%",
+        "ピックアップ対象（1体あたりの排出率）： " + b.pickups.join(" ／ ")));
+      elRatesBody.appendChild(rateRow("c4", "★★★★（ピックアップ以外）", "各 " + (b.otherRate / EMETH_POOL4.length * 100).toFixed(7) + "%",
+        "ピックアップ以外の★4（合計" + pct(b.otherRate) + "%・" + EMETH_POOL4.length + "体から等確率で排出）"));
+      elRatesBody.appendChild(rateRow("c3", "★★★", "各 2.5%",
+        "実在キャラ（合計35%・全" + FES_POOL.s3.length + "種）"));
+      elRatesBody.appendChild(rateRow("c2", "★★", "各 3.0526315%",
+        "実在キャラ（合計58%・全" + FES_POOL.s2.length + "種）"));
+      return;
+    }
+    if (b.kinenReal){
+      elRatesBody.appendChild(rateRow("c4", "★★★★", pct(b.rate4) + "%",
+        "★4全体の排出率。内訳はピックアップ合計 " + pct(pickupTotal) + "% ＋ その他★4 " + pct(b.otherRate) + "%"));
+      elRatesBody.appendChild(rateRow("c4", "ピックアップ", "各 " + pct(b.pickupRate) + "%",
+        "ピックアップ対象（1体あたりの排出率）： " + b.pickups.join(" ／ ")));
+      elRatesBody.appendChild(rateRow("c4", "★★★★（ピックアップ以外）", "各 0.0199203%",
+        "ピックアップ以外の★4（合計" + pct(b.otherRate) + "%・" + KINEN_POOL4.length + "体から等確率で排出）"));
+      elRatesBody.appendChild(rateRow("c3", "★★★", "各 2.5%",
+        "実在キャラ（合計35%・全" + FES_POOL.s3.length + "種）"));
+      elRatesBody.appendChild(rateRow("c2", "★★", "各 3.0526315%",
+        "実在キャラ（合計58%・全" + FES_POOL.s2.length + "種）"));
+      return;
+    }
+    if (b.dailyReal){
+      elRatesBody.appendChild(rateRow("c4", "ピックアップ", "各 0.6%",
+        "注目キャラ： " + b.pickups.join(" ／ ") + "（合計3.0%・全" + b.pickups.length + "種）"));
+      elRatesBody.appendChild(rateRow("cLegend", "レジェンダリー", "各 0.0132450%",
+        "「レジェンダリー」表記つきの低確率枠（合計0.887415%・全" + DAILY_LEGEND.length + "種）"));
+      elRatesBody.appendChild(rateRow("c4", "★★★★", "各 0.0132450%",
+        "表記のない通常の★4（合計1.11258%・全" + DAILY_NORMAL.length + "種）"));
+      elRatesBody.appendChild(rateRow("c3", "★★★", "各 2.5%",
+        "実在キャラ（合計35%・全" + FES_POOL.s3.length + "種）"));
+      elRatesBody.appendChild(rateRow("c2", "★★", "各 3.1578947%",
+        "実在キャラ（合計60%・全" + FES_POOL.s2.length + "種）"));
+      return;
+    }
+    elRatesBody.appendChild(rateRow("c4", "★★★★", pct(b.rate4) + "%",
+      "★4全体の排出率。内訳はピックアップ合計 " + pct(pickupTotal) + "% ＋ その他★4 " + pct(b.otherRate) + "%"));
+    elRatesBody.appendChild(rateRow("c4", "ピックアップ", "各 " + pct(b.pickupRate) + "%",
+      "ピックアップ対象（1体あたりの排出率）： " + b.pickups.join(" ／ ")));
+    elRatesBody.appendChild(rateRow("c4", "★★★★（ピックアップ以外）", pct(b.otherRate) + "%",
+      "レジェンダリー／超レジェンダリー級の実在キャラ（ピックアップ対象を除くプールからランダム）"));
+    elRatesBody.appendChild(rateRow("c3", "★★★", "35%", "実在キャラ（下記プールからランダム）"));
+    elRatesBody.appendChild(rateRow("c2", "★★", pct(b.rate2) + "%", "汎用キャラ（海兵・海賊など）"));
+  }
+
+  function renderBannerUI(){
+    var b = banner();
+    var pickupTotal = b.pickupRate * b.pickups.length;
+    elPickupMain.innerHTML = "ピックアップ：" + b.pickups.map(function(name){
+      var pkSlug = charSlug(name);
+      var nm = pkSlug ? '<a href="/characters/' + pkSlug + '/">' + name + "</a>" : name;
+      return nm + ' <span class="pickup-rate">' + pct(b.pickupRate) + "%</span>";
+    }).join(" ／ ");
+    if (b.real){
+      elPickupSub.textContent = b.label + " ― ゲーム内の提供割合表示で確認した個別確率で抽選します（超レジェンダリー各0.2% ＋ レジェンダリー各0.0193103% ＋ ★4各0.0358490% ＋ ★3各2.5% ＋ ★2各3.0526315%）。";
+    } else if (b.ticket2Real){
+      elPickupSub.textContent = b.label + " ― ゲーム内の提供割合表示で確認した個別確率で抽選します（ピックアップ各0.2% ＋ レジェンダリー各0.0165517% ＋ 普通の★4各0.0377358% ＋ ★3各2.5% ＋ ★2各3.0526315%）。4ステップ式です（STEP3：★4キャラ1体確定／STEP4：★4レジェンダリーキャラ1体確定）。";
+    } else if (b.utaReal){
+      elPickupSub.textContent = b.label + " ― ゲーム内の提供割合表示で確認した確率で抽選します（★4 7%：ピックアップ各1% ＋ その他★4 合計5% ／ ★3 各2.5% ／ ★2 各3.0526315%）。開催期間：" + b.period + "。";
+    } else if (b.emethReal){
+      elPickupSub.textContent = b.label + " ― 神ゲー攻略で確認した確率で抽選します（★4 7%：ピックアップ各1% ＋ その他★4 合計5% ／ ★3 各2.5% ／ ★2 各3.0526315%）。開催期間：" + b.period + "。";
+    } else if (b.kinenReal){
+      elPickupSub.textContent = b.label + " ― ピックアップ各1%（ユーザー指定）を軸に、既存バナーの型で調整した確率で抽選します（★4 7%：ピックアップ各1% ＋ その他★4 合計5% ／ ★3 各2.5% ／ ★2 各3.0526315%）。2ステップ式です（STEP1：無料5回・★4キャラ1体確定／STEP2：ダイヤ50個・30回・★4レジェンダリーキャラ1体確定）。開催期間：" + b.period + "。";
+    } else if (b.dailyReal){
+      elPickupSub.textContent = b.label + " ― ゲーム内の提供割合表示で確認した個別確率で抽選します（★4 5%：ピックアップ各0.6% ＋ レジェンダリー各0.0132450% ＋ 普通の★4各0.0132450% ／ ★3 各2.5% ／ ★2 各3.1578947%）。チケット1枚で10回引くチケットガチャです（ステップ式ではありません）。";
+    } else {
+      elPickupSub.textContent = b.label + " ― ★4全体" + pct(b.rate4) + "%のうち、ピックアップ各" + pct(b.pickupRate)
+        + "%（合計" + pct(pickupTotal) + "%）＋その他★4 " + pct(b.otherRate) + "%です。"
+        + (b.period ? "開催期間：" + b.period + "。" : "");
+    }
+    document.getElementById("ratesNote").textContent = b.dailyReal
+      ? "※ バナー4（デイリースコアチケット第1弾）の排出率は、ゲーム内の提供割合表示で確認した個別確率をそのまま使用しています（ピックアップ各0.6%／レジェンダリー各0.0132450%／普通の★4各0.0132450%／★3各2.5%／★2各3.1578947%）。レジェンダリー・普通の★4のプールはバナー1のリストの一部（レジェンダリー67種／普通の★4 84種）で、顔画像もバナー1の紐付けをそのまま使っています。クマシーの顔画像はキャラ一覧のクマシーの写真を5属性それぞれに紐付けています。"
+      : (b.real
+      ? "※ バナー1（超バウンティフェス）の排出率は、2026/10/29にゲーム内の提供割合表示で確認した全区分の個別確率をそのまま使用しています（超レジェンダリー各0.2%／レジェンダリー各0.0193103%／★4各0.0358490%／★3各2.5%／★2各3.0526315%）。★4の顔画像はキャラ一覧の収録写真を名前で照合したもので、照合できなかったキャラは名前のみで表示します。"
+      : (b.utaReal
+        ? "※ バナー3（バウンティフェス／ウタ）の排出率は、ゲーム内の提供割合表示で確認した数値です（★4 7%：ピックアップ各1%／その他★4 各0.0380952%／★3 各2.5%／★2 各3.0526315%。その他★4の個別表示には丸めが含まれます）。その他★4は判明している251体から排出されます（本家の排出プールとは一部異なります）。★4の顔画像はバナー1と同じく、キャラ一覧の収録写真を名前で照合したものです。"
+        : (b.ticket2Real
+          ? "※ バナー2（超バウンティフェス第2弾）の排出率は、ゲーム内の提供割合表示で確認した個別確率をそのまま使用しています（ピックアップ各0.2%／レジェンダリー各0.0165517%／普通の★4各0.0377358%／★3各2.5%／★2各3.0526315%）。レジェンダリー・普通の★4・★3・★2のプールはバナー1と同一で、顔画像もバナー1の紐付けをそのまま使っています。"
+          : "※ 排出率（★4・★3・★2の割合とピックアップ各割合）は、2026/10/28にゲーム内の提供割合表示で確認した数値です。バナーにより割合が異なります（例：デイリースコアチケット第1弾ガシャのみ★4 5%・★2 60%）。その他★4の残り確率をプールで按分する方式は当サイト設定です。")));
+    document.getElementById("guaranteeNote").textContent = b.dailyReal
+      ? "※ 確率の判定は1回ごとに独立して行います。天井・確定枠はありません。チケット1枚で10回引きます。"
+      : (b.real
+      ? "※ 確率の判定は1回ごとに独立して行います。天井はありませんが、STEP4とSTEP5では11回のうち1枠が★4キャラ確定になります。確定枠は専用テーブル（合計100%）で抽選します：超レジェンダリー各0.2%（2体で計0.4%）／レジェンダリー各0.2041379%（145体で計29.6%）／普通の★4各0.6603772%（106体で計70.0%）。"
+      : (b.ticket2Real
+        ? "※ 確率の判定は1回ごとに独立して行います。天井はありませんが、STEP3では11回のうち1枠が★4キャラ確定、STEP4では1枠が★4レジェンダリーキャラ確定になり、どちらも結果の右端に配置されます。STEP3の確定枠は実テーブル（合計100%）で抽選します：ピックアップ（超レジェンダリー）各0.2%（3体で計0.6%）／レジェンダリー各0.2027586%（145体で計29.4%）／普通の★4各0.6603772%（106体で計70.0%）。STEP4の確定枠も実テーブル（合計100%）で抽選します：ピックアップ（超レジェンダリー）各0.2%（3体で計0.6%）／レジェンダリー各0.6855172%（145体で計99.4%）。"
+        : "※ 確率の判定は1回ごとに独立して行います。天井・確定枠はありません。"));
+    if (b.kinenReal){
+      document.getElementById("ratesNote").textContent = "※ バナー5（2ステップ シーズン187開幕記念ガシャ）の排出率は、ピックアップ（くま＆ボニー／アラマキ）各1%を指定し、その他は既存バナーの型に合わせて当サイトで調整した数値です（★4 7%：ピックアップ各1%／その他★4 各0.0199203%（251体に均等配分）／★3 各2.5%／★2 各3.0526315%）。ゲーム内の提供割合表示の数値とは異なる場合があります。その他★4・レジェンダリーのプールと顔画像はバナー1の紐付けをそのまま使っています。";
+      document.getElementById("guaranteeNote").textContent = "※ 通常枠の確率判定は1回ごとに独立して行い、天井はありません。STEP1は5回のうち最後の1枠が★4キャラ確定で、確定枠は★4プール内での再規格化（ピックアップ各1%／その他★4 合計5%の比率を維持）で抽選します。STEP2は30回のうち最後の1枠が★4レジェンダリーキャラ確定で、確定枠はレジェンダリー対象プール145体から均等に抽選します。";
+    }
+    if (b.emethReal){
+      document.getElementById("ratesNote").textContent = "※ バナー6（バウンティフェス／エメト＆パシフィスタマークⅢ）の排出率は、神ゲー攻略で確認した数値です（★4 7%：ピックアップ各1%／その他★4 合計5%／★3 各2.5%／★2 各3.0526315%）。その他★4のプールは、同サイトの排出キャラ一覧に載っていたフェス限定47種と、バナー1の通常★4 106種で構成しています（本家の提供割合表示とは一部異なる場合があります）。ピックアップ2体の顔画像は未用意のため、結果では名前のみで表示します。";
+      document.getElementById("guaranteeNote").textContent = "※ 確率の判定は1回ごとに独立して行います。天井・確定枠はありません。";
+    }
+    renderBannerArt();
+    renderRates();
+    renderPools();
+    renderStats();
+    renderStepUI();
+  }
+
+  // バナーを切り替えたら結果・カウンターをリセットする（バナー間で混ざらないように）
+  function switchBanner(key){
+    if (key === currentBanner || !BANNERS[key]) return;
+    currentBanner = key;
+    resetAll();
+    renderBannerUI();
+  }
+
+  // ===== ハッシュルーティング（各バナーが固有のURL断片を持つ独立ページ）=====
+  // #/fes ／ #/ticket2 ／ #/uta ／ #/daily ／ #/kinen ／ #/emeth が各バナーページ、それ以外はバナー選択画面。
+  // リンクは通常のアンカーなので、ブラウザの戻る・進むでも行き来できる。
+  var elHomeView = document.getElementById("homeView");
+  var elBannerView = document.getElementById("bannerView");
+  var elMobileBar = document.getElementById("mobileBar");
+  function parseHashBanner(){
+    var m = /^#\/([a-z0-9]+)$/.exec(window.location.hash || "");
+    return (m && BANNERS[m[1]]) ? m[1] : null;
+  }
+  function applyRoute(){
+    var key = parseHashBanner();
+    if (key){
+      elHomeView.hidden = true;
+      elBannerView.hidden = false;
+      elMobileBar.hidden = false;
+      if (key !== currentBanner) switchBanner(key);
+      if (window.scrollTo) window.scrollTo(0, 0);
+    } else {
+      elHomeView.hidden = false;
+      elBannerView.hidden = true;
+      elMobileBar.hidden = true;
+    }
+  }
+  window.addEventListener("hashchange", applyRoute);
+
+  renderBannerUI();
+  renderCounters();
+  applyRoute();
+})();
+</script>
+</body>
+</html>
