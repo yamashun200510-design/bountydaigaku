@@ -23,7 +23,7 @@
   h3{font-size:16px;margin:16px 0 6px;padding-top:12px;border-top:1px dashed var(--line)}
   h3:first-of-type{border-top:0;padding-top:0}
   label.l{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
-  input[type=text],input[type=number],select,textarea{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input[type=text],input[type=number],input[type=search],select,textarea{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
   select{font-size:16px}
   textarea{min-height:70px;font-size:16px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -55,6 +55,21 @@
   .chips input{display:none}
   .chips label:has(input:checked){background:#e8f0fe;border-color:var(--blue);font-weight:700}
   .chips button{border-radius:999px;padding:8px 14px;font-size:15px}
+  .picked{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .picked span{background:#e8f0fe;border:1px solid #c6d7f5;border-radius:999px;padding:6px 6px 6px 12px;font-size:15px;display:inline-flex;align-items:center;gap:4px}
+  .picked span button{border:0;background:transparent;padding:2px 8px;font-size:16px;color:var(--sub)}
+  .pickbtn{width:100%;text-align:left;font-size:17px;padding:12px;background:#fff}
+  .pickbtn .ph{color:#98a2b3}
+  #picker{position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column}
+  #picker .ph-head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  #picker .ph-head input{flex:1}
+  #picker .ph-title{padding:8px 14px 0;font-size:14px;color:var(--sub)}
+  #pickList{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:4px 0 90px}
+  #pickList .pi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eef1f6;font-size:17px;cursor:pointer}
+  #pickList .pi.on{background:#e8f0fe;font-weight:700}
+  #pickList .pi small{color:var(--sub);font-size:13px;white-space:nowrap}
+  #picker .ph-foot{position:absolute;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;gap:8px}
+  #picker .ph-foot button{flex:1}
 </style>
 </head>
 <body>
@@ -180,6 +195,12 @@
   <button type="button" id="copyText">要約をコピー</button>
 </div>
 <div id="toast"></div>
+<div id="picker" class="hidden" role="dialog" aria-modal="true">
+  <div class="ph-head"><input type="search" id="pickSearch" placeholder="名前で検索" autocomplete="off"><button type="button" id="pickClose">閉じる</button></div>
+  <div class="ph-title" id="pickTitle"></div>
+  <div id="pickList"></div>
+  <div class="ph-foot" id="pickFoot"><button type="button" class="primary" id="pickDone">決定</button></div>
+</div>
 
 <script>
 (function(){
@@ -189,6 +210,8 @@
   // レジェンダリーの最古はエース（二番隊隊長）で確定（学長がゲーム内で確認・2026-11-29）。後ろにいた4体はエースの直前へ暫定で移動
   var POOL_LEGEND = ["グルス（SWORD）", "コビー（SWORD）", "センゴク（頂上戦争）", "ドクQ（シクシク）", "ヴァン・オーガー（ワプワプ）", "エース＆サボ＆ルフィ", "ピーカ", "ルフィ（業火拳銃）", "ドルトン", "ワポル", "カク（因縁の共闘）", "ルッチ（因縁の共闘）", "ハイルディン", "キュロス", "ベポ（勝者島）", "くま＆ボニー", "ベガパンク", "フランキー（エッグヘッド）", "ジンベエ（エッグヘッド）", "チョッパー（エッグヘッド）", "ロビン（エッグヘッド）", "ブルック（エッグヘッド）", "ナミ（エッグヘッド）", "ウソップ（エッグヘッド）", "緑牛アラマキ（禁憎森々）", "藤虎イッショウ（盲目の剣豪）", "ニジ", "ヨンジ", "コビー（大佐）", "S-シャーク", "サイ", "シリュウ（スケスケ）", "バージェス", "イチジ", "サンジ（デービーバック）", "ルフィ（デービーバック）", "フォクシー", "レオ", "サンジ（エッグヘッド）", "S-ベア", "リリス（PUNK-02）", "ドリー", "ルフィ（エッグヘッド）", "戦桃丸", "パシフィスタ", "カルガラ", "ブルーノ（CP9）", "ジャブラ（CP9）", "ゾロ（エッグヘッド）", "S-ホーク", "ブロギー", "ステューシー（ベガパンクのスパイ）", "カク（覚醒フォルム）", "ノーランド", "レイリー（元ロジャー海賊団／副船長）", "光月おでん", "緑牛アラマキ（海軍本部／大将）", "モモの助", "チョッパー（鬼ヶ島討ち入り）", "フランキー（鬼ヶ島討ち入り）", "カラス", "ベロ・ベティ", "アルベル", "クイーン（絡繰人間）", "サンジ（鬼ヶ島討ち入り）", "チンジャオ", "ブリュレ", "クラッカー", "フーズ・フー", "ウソップ（鬼ヶ島討ち入り）", "ロビン（鬼ヶ島討ち入り）", "ブルック（鬼ヶ島討ち入り）", "ハクバ（ロンメルのカマイタチ）", "キラー（鬼ヶ島討ち入り）", "ホーディ・ジョーンズ", "ネプチューン", "ナミ（鬼ヶ島討ち入り）", "ジンベエ（鬼ヶ島討ち入り）", "キング（大看板）", "ディアマンテ", "トレーボル", "マルコ（ワノ国）", "ペロスペロー", "うるティ", "ページワン", "ジョズ", "シリュウ（元インペルダウン看守長）", "おそばマスク", "ジャッジ", "ビビ＆カルー", "ロー（鬼ヶ島討ち入り）", "キッド（鬼ヶ島討ち入り）", "ルフィ（鬼ヶ島討ち入り）", "ブルック（ホールケーキアイランド）", "ドフラミンゴ（ドンキホーテ海賊団／船長）", "シュガー", "ペル", "ジャック（大看板）", "クイーン（大看板）", "レイリー（ロジャー海賊団／副船長）", "ナミ（ホールケーキアイランド）", "チョッパー（怪物強化）", "ロビン（エニエス・ロビー）", "フランキー将軍", "ゴッドウソップ", "ニューゲート", "ガープ", "ゾロ（一大・三千・大千・世界）", "サンジ（ロイヤルウェディング）", "錦えもん", "ルフィ（ルフィ・ロー海賊同盟）", "クロコダイル（頂上戦争）", "モリア（頂上戦争）", "センゴク（海軍本部／元帥）", "イワンコフ", "マゼラン", "藤虎（海軍本部／大将）", "ルッチ（CP0）", "キッド（新世界）", "X・ドレーク", "レイリー（冥王／海賊王の右腕）", "ミホーク", "ハンコック（九蛇海賊団／船長）", "カタクリ（超人）", "エネル", "サボ（ルフィの兄）", "カイドウ（百獣海賊団／総督）", "くま（王下七武海）", "ジンベエ（王下七武海）", "カタクリ（スイート3将星）", "リンリン", "ルフィ（バウンドマン）", "ドフラミンゴ（王下七武海）", "ナミ（水着）", "ハンコック（水着）", "黄猿", "サボ（革命軍／参謀総長）", "クザン", "赤犬", "白ひげ（エドワード・ニューゲート）", "ロー（ハートの海賊団／船長）", "キッド（キッド海賊団／船長）", "モリア（王下七武海）", "ハンコック（王下七武海）", "エース（二番隊隊長）"];
   var POOL_STANDARD = ["ひばり（SWORD）", "ミス・バレンタイン", "Mr.5", "コアラ", "ヘルメッポ", "ボニー（エッグヘッド）", "ヨーク（PUNK-06 欲）", "カリブー", "バンダー・デッケン九世", "イデオ", "エリザベローII世", "ブラックマリア", "イナズマ", "ハック", "ササキ", "アトラス（PUNK-05 暴）", "ガン・フォール", "キャロット", "お玉＆狛ちよ", "ペドロ", "オーブン", "プリン", "ドレーク（SWORD隊長）", "ヒョウ五郎", "雷ぞう", "しのぶ", "ベラミー", "フラの介", "ウソ八", "ビスタ", "バージェス（チャンピオン）", "戦桃丸（科学部隊隊長）", "コビー（曹長）", "ホネ吉", "おロビ", "モネ", "ヴェルゴ", "セニョール・ピンク", "ベビー5", "イゾウ", "黒炭カン十郎", "ジンベエ（ホールケーキアイランド）", "プリン（ビッグ・マム海賊団／船員）", "ミス・ゴールデンウィーク", "Mr.3", "ネコマムシ", "イヌアラシ", "コアラ（革命軍／幹部）", "キャロット（ミンク族）", "アシュラ童子", "居眠り狂死郎", "河松", "菊之丞", "エース（火拳）", "クザン（元海軍本部大将）", "アプー", "ウルージ", "ルフィ（スネイクマン）", "スモーカー（海軍GL第5支部／中将）", "コラソン", "ロー（死の外科医）", "ルフィ太郎", "おナミ", "スモーカー（シャンブルズ）", "ペローナ（ゴーストプリンセス）", "シーザー・クラウン", "バギー（王下七武海）", "ヒナ", "カク（CP9）", "ルッチ（CP9）", "キャベンディッシュ", "バルトロメオ", "マルコ（一番隊隊長）", "エース（海賊王の息子）", "ロビン（ハッピーホリデー）", "チョッパー（ハッピーホリデー）", "レイジュ", "サンジ（ホールケーキアイランド）", "ペローナ（スリラーバーク四怪人）", "希望の星 ナイトメア・ルフィ", "ワノ国 ゾロ十郎", "ワノ国 トラファルガー・ロー", "2年後／船大工 フランキー", "ブルック（2年後／音楽家）", "ロビン（2年後／考古学者）", "チョッパー（2年後／船医）", "ウソップ（2年後／狙撃手）", "サンジ（2年後／コック）", "ナミ（2年後／航海士）", "ゾロ（2年後／戦闘員）", "ルフィ（2年後／船長）", "カヤ", "ミホーク（王下七武海）", "スモーカー（海軍本部／大佐）", "ワポル（ドラム王国／元国王）", "ルフィ（ゴムゴムの暴風雨）", "ビビ（孔雀スラッシャー）", "ヤソップ", "アーロン", "チョッパー（腕力強化）", "ゾロ（百八煩悩鳳）", "ミス・オールサンデー", "Mr.2・ボン・クレー", "クロコダイル（王下七武海）", "エネル（神）", "ルフィ（3000万ベリーの賞金首）"];
+  // 全キャラ（work/characters-list.md・373体）。[名前, 属性, スタイル]。同名は属性を付けて区別
+  var ALL_CHARS = [["シェパード・十・ピーター聖", "黒", "DF"], ["四皇ニカルフィ", "白", "GT"], ["緑ニカルフィ（ギア5）", "緑", "DF"], ["サターン聖", "黒", "DF"], ["神避シャンクス", "白", "GT"], ["サボ", "赤", "AT"], ["勝者島ロー", "赤", "GT"], ["四皇黒ひげ", "黒", "AT"], ["クザン（黒ひげ海賊団）", "緑", "DF"], ["おでん", "緑", "GT"], ["四皇シャンクス", "青", "AT"], ["ロジャー（海賊王）", "黒", "GT"], ["覚醒ルッチ", "青", "SC"], ["くま＆ボニー", "赤", "AT"], ["キング", "赤", "GT"], ["マーカス・マーズ聖", "青", "GT"], ["イーザンバロン・V・ナス寿郎聖", "赤", "DF"], ["ひばり", "白", "GT"], ["ロブ・ルッチ", "黒", "DF"], ["トップマン・ウォーキュリー聖", "黒", "DF"], ["ドルトン", "黒", "AT"], ["ワポル", "黒", "DF"], ["ヴァン・オーガー", "黒", "AT"], ["ブロギー", "黒", "DF"], ["Mr.5", "黒", "DF"], ["ラパーン", "黒", "AT"], ["アトラス", "黒", "AT"], ["ガン・フォール", "黒", "DF"], ["ウタ（ハッピーハロウィン）", "黒", "GT"], ["ジンベエ（エッグヘッド）", "黒", "GT"], ["コアラ", "黒", "DF"], ["シルバーズ・レイリー", "黒", "DF"], ["フランキー（エッグヘッド）", "黒", "AT"], ["モンキー・D・ガープ", "黒", "AT"], ["モンキー・D・ルフィ（業火拳銃）", "黒", "GT"], ["コビー", "黒", "AT"], ["パシフィスタ", "黒", "AT"], ["ドリー", "黒", "AT"], ["エドワード・ニューゲート", "白", "DF"], ["プリンス・グルス", "白", "GT"], ["ベポ", "白", "DF"], ["サイ", "白", "AT"], ["チャルロス聖", "白", "DF"], ["デマロ・ブラック", "白", "DF"], ["キャロット", "白", "AT"], ["光月おでん", "白", "AT"], ["イッショウ", "白", "GT"], ["エース＆サボ＆ルフィ", "白", "AT"], ["カク（覚醒フォルム）", "白", "DF"], ["ヘルメッポ", "白", "GT"], ["ニコ・ロビン（エッグヘッド）", "白", "DF"], ["トニートニー・チョッパー（エッグヘッド）", "白", "AT"], ["ウソップ（エッグヘッド）", "白", "DF"], ["ゾロ（エッグヘッド）", "白", "GT"], ["頂上戦争モンキー・D・ルフィ", "緑", "GT"], ["ルフィ（バウンドマン）", "緑", "AT"], ["ルフィ（鬼ヶ島討ち入り）", "緑", "DF"], ["ゾロ（戦闘員）", "緑", "DF"], ["ゾロ（2年後）", "緑", "GT"], ["ゾロ（獅子歌歌）", "緑", "AT"], ["サンジ（鬼ヶ島討ち入り）", "緑", "AT"], ["サンジ（2年後）", "緑", "AT"], ["おそばマスク", "緑", "GT"], ["ナミ（航海士）", "緑", "GT"], ["ナミ（天候棒）", "緑", "AT"], ["チョッパー（鬼ヶ島討ち入り）", "緑", "AT"], ["ヘルメッポ（七光り）", "緑", "GT"], ["ニコ・ロビン", "緑", "AT"], ["おロビ", "緑", "GT"], ["カバジ", "緑", "GT"], ["アルビダ（スベスベの実）", "緑", "GT"], ["アルビダ（船長）", "緑", "DF"], ["チュウ", "緑", "AT"], ["キャプテン・クロ", "緑", "AT"], ["ドン・クリーク", "緑", "DF"], ["スモーカー", "緑", "DF"], ["ミホーク", "緑", "DF"], ["シャンクス（FILM RED）", "緑", "AT"], ["クロコダイル（インペルダウン）", "緑", "DF"], ["クロコダイル（頂上戦争）", "緑", "GT"], ["Mr.3", "緑", "DF"], ["Mr.2・ボン・クレー", "緑", "AT"], ["ビビ（孔雀スラッシャー）", "緑", "GT"], ["ベラミー", "緑", "GT"], ["ニューゲート（若き日）", "緑", "AT"], ["エネル", "緑", "AT"], ["ルッチ（CP9）", "緑", "AT"], ["モンキー・D・ガープ（緑）", "緑", "DF"], ["クザン（元大将）", "緑", "AT"], ["リューマ", "緑", "AT"], ["ゲッコー・モリア", "緑", "DF"], ["ブルック（音楽家）", "緑", "GT"], ["ボニー（通常）", "緑", "GT"], ["トラファルガー・ロー", "緑", "GT"], ["ブルック（2年後）", "緑", "GT"], ["ボニー（自由な未来）", "緑", "AT"], ["アプー", "緑", "GT"], ["レイリー（緑）", "緑", "AT"], ["エース（海賊王の息子）", "緑", "GT"], ["戦桃丸", "緑", "DF"], ["黄猿", "緑", "GT"], ["カイドウ（鬼ヶ島怪物決戦）", "緑", "GT"], ["シャーロット・リンリン", "緑", "DF"], ["ハンコック（水着）", "緑", "AT"], ["マルコ（ワノ国）", "緑", "GT"], ["サボ（炎帝）", "緑", "GT"], ["ササキ", "緑", "GT"], ["フーズ・フー", "緑", "AT"], ["カイドウ（百獣海賊団／総督）", "緑", "AT"], ["キャベンディッシュ", "緑", "AT"], ["ヒナ", "緑", "DF"], ["イヌアラシ", "緑", "AT"], ["ジャック", "緑", "AT"], ["クンフージュゴン", "緑", "SC"], ["ディアマンテ", "緑", "AT"], ["トレーボル", "緑", "DF"], ["シリュウ", "緑", "AT"], ["ジーザス・バージェス", "緑", "AT"], ["黒炭カン十郎", "緑", "GT"], ["シャーロット・プリン", "緑", "DF"], ["ヴェルゴ", "緑", "AT"], ["ゴール・D・ロジャー", "緑", "AT"], ["レベッカ", "緑", "DF"], ["キャロット（ミンク族）", "緑", "GT"], ["シャーロット・ペロスペロー", "緑", "AT"], ["カラス", "緑", "GT"], ["ブラックマリア", "緑", "DF"], ["S-ベア", "緑", "AT"], ["悪【リリス】", "緑", "DF"], ["ステューシー", "緑", "DF"], ["S-シャーク", "緑", "GT"], ["ヴィンスモーク・ヨンジ", "緑", "DF"], ["フォクシー", "緑", "DF"], ["アラマキ", "緑", "GT"], ["ミス・バレンタイン", "緑", "GT"], ["ベガパンク", "緑", "GT"], ["シャーロット・カタクリ", "緑", "DF"], ["エンポリオ・イワンコフ", "緑", "GT"], ["ホーディ・ジョーンズ", "緑", "GT"], ["ユースタス・キッド", "緑", "DF"], ["ペローナ", "緑", "GT"], ["ネプチューン", "緑", "DF"], ["ジャブラ", "緑", "AT"], ["そげキング", "緑", "GT"], ["おナミ", "緑", "GT"], ["ブルック（ホールケーキアイランド）", "緑", "GT"], ["ワポル（緑）", "緑", "DF"], ["ヤソップ", "緑", "GT"], ["アシュラ童子", "緑", "DF"], ["ペドロ", "緑", "AT"], ["トニートニー・チョッパー（FILM RED）", "緑", "DF"], ["クマシー（緑）", "緑", "AT"], ["クマシー（黒）", "黒", "AT"], ["クマシー（白）", "白", "AT"], ["クマシー（赤）", "赤", "AT"], ["クマシー（青）", "青", "AT"], ["キュロス", "緑", "GT"], ["ゼファー", "緑", "DF"], ["サボ（STAMPEDE）", "緑", "AT"], ["ハイルディン", "緑", "AT"], ["カク（因縁の共闘）", "緑", "AT"], ["ベビー5", "緑", "DF"], ["ナイトメア・ルフィ（希望の星）", "青", "DF"], ["モンキー・D・ルフィ（STAMPEDE）", "青", "AT"], ["モンキー・D・ルフィ（海賊王を夢見る男）", "青", "SC"], ["モンキー・D・ルフィ", "青", "AT"], ["モンキー・D・ルフィ（ルフィ・ロー海賊同盟）", "青", "AT"], ["ルフィ太郎（ワノ国）", "青", "AT"], ["ゾロ＆サンジ（両翼）", "青", "AT"], ["ゾロ十郎（ワノ国）", "青", "AT"], ["サンジ（仔牛肉ショット）", "青", "DF"], ["ウソップ（5tハンマー）", "青", "AT"], ["ウソップ（麦わらの一味／狙撃手）", "青", "GT"], ["サンジ（エッグヘッド）", "青", "DF"], ["サンジ", "青", "AT"], ["ナミ（水着）", "青", "GT"], ["トニートニー・チョッパー（怪物強化）", "青", "AT"], ["トニートニー・チョッパー（腕力強化）", "青", "AT"], ["トニートニー・チョッパー", "青", "GT"], ["トニートニー・チョッパー（ハッピーホリデー）", "青", "AT"], ["ミス・オールサンデー", "青", "GT"], ["ニコ・ロビン（ハッピーホリデー）", "青", "GT"], ["ブチ", "青", "DF"], ["コビー（海軍本部／曹長）", "青", "GT"], ["クロオビ", "青", "DF"], ["バギー（王下七武海）", "青", "AT"], ["モーガン（海軍大佐）", "青", "DF"], ["ジョニー（賞金稼ぎ）", "青", "GT"], ["たしぎ", "青", "GT"], ["スモーカー（海軍GL第5支部／中将）", "青", "AT"], ["ペル（アラバスタ王国護衛隊副官）", "青", "AT"], ["サー・クロコダイル（王下七武海）", "青", "DF"], ["ミス・ゴールデンウィーク", "青", "GT"], ["ベラミー（ベラミー海賊団／船長）", "青", "DF"], ["ミス・ウェンズデー", "青", "GT"], ["Mr.2・ボン・クレー（インペルダウン／囚人）", "青", "GT"], ["クザン", "青", "DF"], ["フラの介（ワノ国）", "青", "AT"], ["シルバーズ・レイリー（ロジャー海賊団／副船長）", "青", "GT"], ["キッド＆ロー（鬼ヶ島怪物決戦）", "青", "GT"], ["ゲッコー・モリア（頂上戦争）", "青", "AT"], ["ポートガス・D・エース（火拳）", "青", "DF"], ["ポートガス・D・エース", "青", "AT"], ["ボア・ハンコック", "青", "AT"], ["センゴク", "青", "DF"], ["ジンベエ（王下七武海）", "青", "AT"], ["ジンベエ（鬼ヶ島討ち入り）", "青", "DF"], ["センゴク（頂上戦争）", "青", "AT"], ["サボ（革命軍／参謀総長）", "青", "DF"], ["カイドウ（最強生物）", "青", "DF"], ["ヴィンスモーク・レイジュ（ジェルマ66）", "青", "GT"], ["ドンキホーテ・ドフラミンゴ", "青", "AT"], ["バジル・ホーキンス（ワノ国）", "青", "DF"], ["ハクバ（ロンメルのカマイタチ）", "青", "GT"], ["キラー", "青", "GT"], ["X・ドレーク（機密特殊部隊「SWORD」隊長）", "青", "AT"], ["イゾウ", "青", "AT"], ["ガイモン（森の番人）", "青", "DF"], ["菊之丞（ワノ国一の美青年剣士）", "青", "AT"], ["ヤマト（大口真神）", "青", "AT"], ["ヴィンスモーク・ジャッジ", "青", "DF"], ["ビスタ", "青", "GT"], ["アディオ・スエルテ（ODYSSEY）", "青", "AT"], ["うるティ", "青", "AT"], ["ジョズ", "青", "DF"], ["ヒョウ五郎", "青", "DF"], ["シャーロット・クラッカー", "青", "AT"], ["バンダー・デッケン九世", "青", "AT"], ["モンブラン・ノーランド", "青", "DF"], ["カルガラ（シャンドラの大戦士）", "青", "AT"], ["ハック", "青", "AT"], ["S-スネーク（セラフィム）", "青", "DF"], ["ブルーノ（CP9）", "青", "GT"], ["ヴィンスモーク・ニジ（ジェルマ66）", "青", "GT"], ["エネル（雷神）", "青", "DF"], ["しのぶ（ベテランくのー）", "青", "GT"], ["バーソロミュー・くま（王下七武海）", "青", "DF"], ["ジュエリー・ボニー（エッグヘッド）", "青", "DF"], ["イッショウ（藤虎）", "青", "DF"], ["キラー（鬼ヶ島討ち入り）", "青", "AT"], ["マゼラン", "青", "DF"], ["居眠り狂死郎", "青", "GT"], ["カヤ（シロップ村の少女）", "青", "DF"], ["サンジ（ロイヤルウエディング）", "青", "GT"], ["ウソップ（2年後／狙撃手）", "青", "GT"], ["コラソン", "青", "DF"], ["ナミ（ホールケーキアイランド）", "青", "DF"], ["ナミ（囚われの花嫁）", "青", "AT"], ["ニコ・ロビン（鬼ヶ島討ち入り）", "青", "AT"], ["ホネ吉（ワノ国）", "青", "DF"], ["ペローナ（ゴーストプリンセス）", "青", "DF"], ["アーロン", "青", "AT"], ["チンジャオ", "青", "DF"], ["ユースタス・キッド（キッド海賊団／船長）", "青", "AT"], ["イナズマ", "青", "DF"], ["ウソップ（鬼ヶ島討ち入り）", "青", "GT"], ["ギルド・テゾーロ（FILM GOLD）", "青", "AT"], ["お玉＆狛ちよ（ワノ国）", "青", "GT"], ["ナミ（FILM RED）", "青", "GT"], ["ブルック（エッグヘッド）", "青", "SC"], ["ドクQ（シクシクの実）", "青", "GT"], ["ベン・ベックマン（FILM RED）", "青", "DF"], ["ボア・ハンコック（STAMPEDE）", "青", "GT"], ["フランキー将軍（鉄の海賊）", "青", "DF"], ["ピーカ", "青", "DF"], ["スモーカー（STAMPEDE）", "青", "DF"], ["ウタ（新時代の歌い手）", "青", "DF"], ["シャーロット・リンリン（食いわずらい）", "青", "GT"], ["ダグラス・バレット（STAMPEDE）", "青", "AT"], ["モンキー・D・ルフィ（ギア4／スネークマン）", "赤", "GT"], ["モンキー・D・ルフィ（エッグヘッド）", "赤", "GT"], ["モンキー・D・ルフィ（ゴムゴムの暴風雨）", "赤", "DF"], ["モンキー・D・ルフィ（デービーバックファイト）", "赤", "AT"], ["モンキー・D・ルフィ（FILM RED）", "赤", "AT"], ["モンキー・D・ルフィ（麦わらの一味／船長）", "赤", "AT"], ["モンキー・D・ルフィ（3000万ベリーの賞金首）", "赤", "AT"], ["ロロノア・ゾロ（一大・三千・大千・世界）", "赤", "AT"], ["\"ゴッド\"ウソップ（救世主）", "赤", "GT"], ["サンジ（デービーバックファイト）", "赤", "GT"], ["サンジ（ホールケーキアイランド）", "赤", "AT"], ["ナミ（鬼ヶ島討ち入り）", "赤", "AT"], ["ニコ・ロビン（2年後／考古学者）", "赤", "AT"], ["トニートニー・チョッパー（麦わらの一味／船医）", "赤", "GT"], ["チョパえもん（ワノ国）", "赤", "GT"], ["コビー（雑用）", "赤", "DF"], ["ヒグマ（山賊／棟梁）", "赤", "AT"], ["ヨサク（賞金稼ぎ）", "赤", "GT"], ["ギン（クリーク海賊艦隊／戦闘総隊長）", "赤", "AT"], ["ジャンゴ（クロネコ海賊団／船長）", "赤", "DF"], ["はっちゃん（アーロン一味／幹部）", "赤", "AT"], ["ゼフ（バラティエ／料理長）", "赤", "DF"], ["バギー（バギー海賊団／船長）", "赤", "GT"], ["シャンクス（赤髪海賊団／大頭）", "赤", "DF"], ["ビビ＆カルー（王女と大切な相棒）", "赤", "GT"], ["たしぎ（海軍GL第5支部／大佐）", "赤", "GT"], ["ジュラキュール・ミホーク（王下七武海）", "赤", "AT"], ["ネフェルタリ・ビビ（アラバスタ王国／王女）", "赤", "GT"], ["ワイパー（シャンドラの戦士）", "赤", "GT"], ["ロブ・ルッチ（CP0）", "赤", "AT"], ["カク（CP9）", "赤", "GT"], ["モンキー・D・ガープ（海軍の英雄）", "赤", "DF"], ["フランキー（麦わらの一味／船大工）", "赤", "DF"], ["ブルック（鬼ヶ島討ち入り）", "赤", "DF"], ["フランキー（ハッピーホリデー）", "赤", "AT"], ["トラファルガー・ロー（死の外科医）", "赤", "GT"], ["トラファルガー・ロー（ワノ国）", "赤", "DF"], ["【ボルサリーノ】（天叢雲剣 黄猿）", "赤", "AT"], ["ユースタス・キッド（鬼ヶ島討ち入り）", "赤", "DF"], ["トラファルガー・ロー（鬼ヶ島討ち入り）", "赤", "AT"], ["マーシャル・D・ティーチ（王下七武海）", "赤", "DF"], ["ジンベエ（ホールケーキアイランド）", "赤", "DF"], ["【サカズキ】（海軍本部／大将 赤犬）", "赤", "AT"], ["シャーロット・カタクリ（ビッグ・マム海賊団／スイート3将星）", "赤", "AT"], ["マルコ（白ひげ海賊団／一番隊隊長）", "赤", "GT"], ["【サカズキ】（海軍本部／元帥 赤犬）", "赤", "AT"], ["ドンキホーテ・ドフラミンゴ（王下七武海）", "赤", "GT"], ["カポネ・ベッジ（ファイアタンク海賊団／頭目）", "赤", "DF"], ["バルトロメオ（バルトクラブ／船長）", "赤", "DF"], ["X・ドレーク（ワノ国）", "赤", "AT"], ["コアラ（革命軍／幹部）", "赤", "AT"], ["錦えもん（光月家／家臣）", "赤", "DF"], ["シーザー・クラウン（元世界政府／科学班員）", "赤", "DF"], ["河松（光月家／家臣）", "赤", "DF"], ["ネコマムシ（夜の王）", "赤", "GT"], ["セニョール・ピンク（ドンキホーテ海賊団／幹部）", "赤", "GT"], ["クイーン（百獣海賊団／大看板）", "赤", "DF"], ["クイーン（絡繰人間）", "赤", "GT"], ["モネ（ドンキホーテ海賊団／幹部）", "赤", "DF"], ["シャーロット・プリン（ビッグ・マム海賊団／船員）", "赤", "AT"], ["ヤマト（カイドウの息子）", "赤", "GT"], ["ページワン（百獣海賊団／飛び六胞）", "赤", "DF"], ["シリュウ（黒ひげ海賊団／元インペルダウン看守長）", "赤", "AT"], ["ジーザス・バージェス（リキリキの実）", "赤", "DF"], ["ウタ（FILM RED）", "赤", "AT"], ["アルベル（ルナーリア族）", "赤", "AT"], ["シャーロット・ブリュレ（ビッグ・マム海賊団／船員）", "赤", "DF"], ["シャーロット・オーブン（ビッグ・マム海賊団／船員）", "赤", "DF"], ["エリザベローII世（プロデンス王国／国王）", "赤", "AT"], ["【アラマキ】（禁憎森々・緑牛）", "赤", "DF"], ["ベロ・ベティ（革命軍／\"東軍\"軍隊長）", "赤", "DF"], ["イデオ（XXX級ボクサー）", "赤", "GT"], ["S-ホーク（セラフィム）", "赤", "AT"], ["ヴィンスモーク・イチジ（ジェルマ66）", "赤", "AT"], ["レオ（トンタッタ海賊団／船長）", "赤", "DF"], ["ロロノア・ゾロ（百八煩悩鳳）", "赤", "GT"], ["スモーカー（シャンブルズ）", "赤", "AT"], ["ウソ八（ワノ国）", "赤", "DF"], ["エドワード・ニューゲート（白ひげ海賊団／船長\"白ひげ\"）", "赤", "DF"], ["ボア・ハンコック（王下七武海）", "赤", "GT"], ["ニコ・ロビン（エニエス・ロビー）", "赤", "DF"], ["雷ぞう（光月家／家臣）", "赤", "AT"], ["フランキー（2年後／船大工）", "赤", "DF"], ["ナミ（2年後／航海士）", "赤", "GT"], ["ポートガス・D・エース（海軍潜入）", "赤", "AT"], ["花魁おリン（鬼ヶ島怪物決戦）", "赤", "SC"], ["ウルージ（破戒僧海賊団／船長 \"怪僧\"）", "赤", "DF"], ["シュガー（ドンキホーテ海賊団／特別幹部）", "赤", "DF"], ["ロロノア・ゾロ（鬼ヶ島討ち入り）", "赤", "AT"], ["欲【ヨーク】（PUNK-06）", "赤", "DF"], ["カリブー（カリブー海賊団／船長）", "赤", "DF"], ["光月モモの助（ワノ国の将軍）", "赤", "DF"], ["ナミ（エッグヘッド）", "赤", "GT"], ["戦桃丸（世界一ガードの固い男）", "赤", "DF"], ["フランキー（鬼ヶ島討ち入り）", "赤", "GT"], ["ヤソップ（FILM RED）", "赤", "DF"], ["ウソップ（FILM RED）", "赤", "AT"], ["シキ（FILM STRONG WORLD）", "赤", "GT"], ["エース＆ヤマト（火拳 鬼姫）", "赤", "AT"], ["コビー（海軍本部／SWORD）", "赤", "DF"], ["ドール", "黒", "DF"], ["エメト", "赤", "DF"], ["ステューシー（エッグヘッド）", "緑", "GT"], ["パシフィスタマークⅢ", "緑", "AT"]];
   var S3 = { count:14, rate:"2.5" };
   var S2 = { "5": { count:19, rate:"3.1578947" }, "7": { count:19, rate:"3.0526315" } };
   var TOL = 0.001;
@@ -213,6 +236,7 @@
   function fmt(x, d){ if (!isFinite(x)) return "—"; return String(parseFloat(x.toFixed(d === undefined ? 7 : d))); }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function names(s){ return String(s||"").split(/[、,，\n]/).map(function(x){ return x.trim(); }).filter(Boolean); }
+  function pkNames(g){ return names(g.names).concat(names(g.extra)); }
   function isAttr(){ return state.kind === "special" && state.specialKind === "attribute"; }
 
   // ===== プールの範囲 → 体数 =====
@@ -236,11 +260,14 @@
     // 3. pickups
     h += '<h3>3. ピックアップ</h3><div data-pk="'+key+'">';
     t.pickups.forEach(function(g,i){
-      var cnt = isFinite(num(g.count)) ? num(g.count) : names(g.names).length;
+      var cnt = isFinite(num(g.count)) ? num(g.count) : pkNames(g).length;
       h += '<div class="item"><div class="item-head"><strong>ピックアップ '+(i+1)+'</strong><button type="button" class="del" data-delpk="'+key+'" data-i="'+i+'">削除</button></div>'+
         '<div class="seg">' + TIERS.map(function(tr){ return '<label><input type="radio" name="tier-'+key+'-'+i+'" data-pkf="tier" data-k="'+key+'" data-i="'+i+'" value="'+tr+'"'+(g.tier===tr?' checked':'')+'><span>'+tr+'</span></label>'; }).join("") + '</div>'+
-        '<label class="l">キャラ名（「、」区切り）</label><input type="text" data-pkf="names" data-k="'+key+'" data-i="'+i+'" value="'+esc(g.names)+'" placeholder="例：エメト、パシフィスタマークⅢ">'+
-        '<div class="row2"><div><label class="l">体数（名前から自動）</label><input type="number" inputmode="numeric" data-pkf="count" data-k="'+key+'" data-i="'+i+'" value="'+esc(g.count)+'" placeholder="'+(names(g.names).length||"")+'"></div>'+
+        '<label class="l">キャラ</label>'+
+        '<div class="picked">' + names(g.names).map(function(n,ni){ return '<span>'+esc(n)+'<button type="button" aria-label="外す" data-unpick="'+key+'" data-i="'+i+'" data-n="'+ni+'">×</button></span>'; }).join("") + '</div>'+
+        '<button type="button" class="pickbtn" data-pickpk="'+key+'" data-i="'+i+'">'+(names(g.names).length ? '＋ キャラを追加・変更' : '<span class="ph">一覧からキャラを選ぶ</span>')+'</button>'+
+        '<label class="l">一覧にない新キャラ（あれば・「、」区切り）</label><input type="text" data-pkf="extra" data-k="'+key+'" data-i="'+i+'" value="'+esc(g.extra)+'" placeholder="例：実装されたばかりのキャラ">'+
+        '<div class="row2"><div><label class="l">体数（名前から自動）</label><input type="number" inputmode="numeric" data-pkf="count" data-k="'+key+'" data-i="'+i+'" value="'+esc(g.count)+'" placeholder="'+(pkNames(g).length||"")+'"></div>'+
         '<div><label class="l">1体あたり %</label><input type="text" inputmode="decimal" data-pkf="rate" data-k="'+key+'" data-i="'+i+'" value="'+esc(g.rate)+'" placeholder="例：0.2"></div></div>'+
         '<div class="sub" data-pksub="'+key+'-'+i+'">小計：'+fmt(num(g.rate)*cnt,5)+'%</div></div>';
     });
@@ -262,9 +289,8 @@
       if (isAttr()){
         h += '<label class="l">体数（属性で絞った数）</label><input type="number" inputmode="numeric" data-pf="count" data-k="'+key+'" data-p="'+p[0]+'" value="'+esc(d.count)+'">';
       } else {
-        var opts = function(sel){ return '<option value="">選んでください</option>' + poolList(p[0]).map(function(n,i){ return '<option'+(n===sel?' selected':'')+'>'+esc(n)+'</option>'; }).join(""); };
-        h += '<label class="l">から（新しい側）</label><select data-pf="from" data-k="'+key+'" data-p="'+p[0]+'">'+opts(d.from)+'</select>'+
-             '<label class="l">まで（古い側）</label><select data-pf="to" data-k="'+key+'" data-p="'+p[0]+'">'+opts(d.to)+'</select>'+
+        var pb = function(f, label){ return '<label class="l">'+label+'</label><button type="button" class="pickbtn" data-pickrange="'+f+'" data-k="'+key+'" data-p="'+p[0]+'">'+(d[f] ? esc(d[f]) : '<span class="ph">一覧から選ぶ</span>')+'</button>'; };
+        h += pb("from","から（新しい側）") + pb("to","まで（古い側）") +
              '<label class="l">除外するキャラ（範囲の中で出ないキャラ・任意）</label><input type="text" data-pf="exclude" data-k="'+key+'" data-p="'+p[0]+'" value="'+esc(d.exclude)+'" placeholder="例：ひばり（SWORD）">'+
              '<label class="l">体数（自動：'+(ri.auto == null ? "—" : ri.auto)+'体。違うときだけ手で入力）</label><input type="number" inputmode="numeric" data-pf="count" data-k="'+key+'" data-p="'+p[0]+'" value="'+esc(d.count)+'">';
       }
@@ -284,7 +310,7 @@
   }
   function calc(key){
     var t = state[key], isG = key === "guarantee", s4 = 0, inc = false;
-    t.pickups.forEach(function(g){ var c = isFinite(num(g.count)) ? num(g.count) : names(g.names).length; var v = num(g.rate)*c; if (isFinite(v)) s4 += v; else inc = true; });
+    t.pickups.forEach(function(g){ var c = isFinite(num(g.count)) ? num(g.count) : pkNames(g).length; var v = num(g.rate)*c; if (isFinite(v)) s4 += v; else inc = true; });
     ["legend","standard"].forEach(function(p){
       if (t[p+"On"] !== "yes") return;
       var v = num(t[p].rate) * rangeInfo(p, t[p]).count; if (isFinite(v)) s4 += v; else inc = true;
@@ -350,9 +376,9 @@
     var t = e.target, d = t.dataset;
     if (d.pkf && d.pkf !== "tier"){
       var g = state[d.k].pickups[+d.i]; g[d.pkf] = t.value; save();
-      var c = isFinite(num(g.count)) ? num(g.count) : names(g.names).length;
+      var c = isFinite(num(g.count)) ? num(g.count) : pkNames(g).length;
       var sub = document.querySelector('[data-pksub="'+d.k+'-'+d.i+'"]'); if (sub) sub.textContent = "小計：" + fmt(num(g.rate)*c,5) + "%";
-      if (d.pkf === "names"){ var ci = document.querySelector('input[data-pkf=count][data-k="'+d.k+'"][data-i="'+d.i+'"]'); if (ci) ci.placeholder = names(g.names).length || ""; }
+      if (d.pkf === "extra"){ var ci = document.querySelector('input[data-pkf=count][data-k="'+d.k+'"][data-i="'+d.i+'"]'); if (ci) ci.placeholder = pkNames(g).length || ""; }
       renderTotal(d.k); return;
     }
     if (d.pf && t.tagName !== "SELECT"){
@@ -382,7 +408,7 @@
     var b = e.target.closest("button"); if (!b) return; var d = b.dataset;
     if (d.tp){ state.ticketPulls = d.tp; $("ticketPulls").value = d.tp; save(); return; }
     if (d.sp !== undefined){ state.steps[+d.i].pulls = d.sp; save(); renderSteps(); return; }
-    if (d.addpk){ state[d.addpk].pickups.push({ tier:"注目キャラ", names:"", count:"", rate:"" }); save(); renderTable(d.addpk); return; }
+    if (d.addpk){ state[d.addpk].pickups.push({ tier:"注目キャラ", names:"", extra:"", count:"", rate:"" }); save(); renderTable(d.addpk); return; }
     if (d.delpk){ state[d.delpk].pickups.splice(+d.i,1); save(); renderTable(d.delpk); return; }
     if (d.delstep !== undefined){ state.steps.splice(+d.delstep,1); save(); renderSteps(); return; }
     if (b.id === "addStep"){ state.steps.push({ diamonds:"", pulls:"11", gKind:"none", gCount:"" }); save(); renderSteps(); return; }
@@ -401,8 +427,8 @@
       return { enabled:true, from: isAttr() ? null : t[p].from, to: isAttr() ? null : t[p].to, exclude: names(t[p].exclude),
                count: ri.count, ratePerUnit: num(t[p].rate), subtotal: Number((num(t[p].rate)*ri.count).toFixed(7)) };
     }
-    var o = { pickups: t.pickups.map(function(g){ var cnt = isFinite(num(g.count)) ? num(g.count) : names(g.names).length;
-                return { tier: g.tier, names: names(g.names), count: cnt, ratePerUnit: num(g.rate), subtotal: Number((num(g.rate)*cnt).toFixed(7)) }; }),
+    var o = { pickups: t.pickups.map(function(g){ var cnt = isFinite(num(g.count)) ? num(g.count) : pkNames(g).length;
+                return { tier: g.tier, names: pkNames(g), count: cnt, ratePerUnit: num(g.rate), subtotal: Number((num(g.rate)*cnt).toFixed(7)) }; }),
               legend: pool("legend"), standard: pool("standard"),
               check: { star4: Number(c.star4.toFixed(7)), total: Number(c.total.toFixed(7)), ok: c.ok } };
     if (key === "normal" && S2[state.star4Target]){
@@ -467,6 +493,53 @@
     document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast("ファイルを保存しました");
   }
+  // ===== 検索つき一覧（ピックアップ＝複数選択、範囲＝1つ選択）=====
+  var pk = null; // { mode:"multi"|"single", items:[[name,attr,style]], sel:[], onDone:fn }
+  function kana(s){ return String(s).replace(/[\u3041-\u3096]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) + 0x60); }).toLowerCase(); }
+  function openPicker(title, mode, items, sel, onDone){
+    pk = { mode:mode, items:items, sel:sel.slice(), onDone:onDone };
+    $("pickTitle").textContent = title; $("pickSearch").value = "";
+    $("pickFoot").classList.toggle("hidden", mode !== "multi");
+    $("picker").classList.remove("hidden"); document.body.style.overflow = "hidden";
+    renderPick(); setTimeout(function(){ $("pickSearch").focus(); }, 50);
+  }
+  function closePicker(){ $("picker").classList.add("hidden"); document.body.style.overflow = ""; pk = null; }
+  function renderPick(){
+    var q = kana($("pickSearch").value.trim());
+    var list = pk.items.filter(function(it){ return !q || kana(it[0]).indexOf(q) >= 0; });
+    var head = pk.mode === "multi" ? '<div class="ph-title">選択中：' + pk.sel.length + '体</div>' : "";
+    $("pickList").innerHTML = head + (list.length ? list.map(function(it){
+      var on = pk.sel.indexOf(it[0]) >= 0;
+      return '<div class="pi'+(on?' on':'')+'" data-pick="'+esc(it[0])+'"><span>'+(on?'✓ ':'')+esc(it[0])+'</span>'+(it[1]?'<small>'+esc(it[1])+(it[2]?'・'+esc(it[2]):'')+'</small>':'')+'</div>';
+    }).join("") : '<div class="pi">見つかりません</div>');
+  }
+  $("pickSearch").addEventListener("input", renderPick);
+  $("pickClose").addEventListener("click", function(){ if (pk && pk.mode === "multi") pk.onDone(pk.sel); closePicker(); });
+  $("pickDone").addEventListener("click", function(){ pk.onDone(pk.sel); closePicker(); });
+  $("pickList").addEventListener("click", function(e){
+    var it = e.target.closest("[data-pick]"); if (!it || !pk) return;
+    var n = it.getAttribute("data-pick");
+    if (pk.mode === "single"){ pk.onDone([n]); closePicker(); return; }
+    var i = pk.sel.indexOf(n); if (i >= 0) pk.sel.splice(i,1); else pk.sel.push(n);
+    renderPick();
+  });
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return; var d = b.dataset;
+    if (d.pickpk){
+      var g = state[d.pickpk].pickups[+d.i];
+      openPicker("ピックアップ " + (+d.i+1) + " のキャラ（いくつでも選べます）", "multi", ALL_CHARS, names(g.names), function(sel){ g.names = sel.join("、"); save(); renderTable(d.pickpk); });
+      return;
+    }
+    if (d.unpick){
+      var g2 = state[d.unpick].pickups[+d.i], arr = names(g2.names); arr.splice(+d.n,1); g2.names = arr.join("、"); save(); renderTable(d.unpick); return;
+    }
+    if (d.pickrange){
+      var items = poolList(d.p).map(function(n){ return [n,"",""]; });
+      var cur = state[d.k][d.p][d.pickrange];
+      openPicker((d.p === "legend" ? "レジェンダリー" : "恒常") + "：" + (d.pickrange === "from" ? "から（新しい側）" : "まで（古い側）"), "single", items, cur ? [cur] : [],
+        function(sel){ state[d.k][d.p][d.pickrange] = sel[0]; save(); renderTable(d.k); });
+    }
+  });
   window.__ratesInput = { buildJson: buildJson };
   renderAll();
 })();
