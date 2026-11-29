@@ -83,9 +83,9 @@ def face_box(im,fp,x,y,S,c1,c2,r=40):
     im.paste(fi,(x,y),mk)
 ICOLOR={'赤':'red','青':'blue','緑':'green','白':'white','黒':'black'}
 ISTYLE={'AT':'attacker','GT':'getter','DF':'defender'}
-def chara(name,attr,style,score,comment,no,face,out,icon_style=None):
+def chara(name,attr,style,score,comment,face,out,icon_style=None):
     c=ATTR[attr]; T=tier(score); t1,t2=TIERC[T]
-    im=background(c,t2); topbar(im,f'今日の1キャラ  No.{no:03d}',t1,t2)
+    im=background(c,t2); topbar(im,'今日の1キャラ',t1,t2)
     face_box(im,face,84,150,500,c,t2)
     ist=icon_style or (style if style in ISTYLE else None)
     if ist:
