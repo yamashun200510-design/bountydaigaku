@@ -80,6 +80,21 @@
 <main>
 
 <section>
+  <h2>下書き</h2>
+  <p class="note">クロが集めた下書き（ステップ・確定枠など）を読み込めます。読み込んだあとに確率などを直してください。</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" id="loadDrafts" class="primary">下書きを読み込む</button>
+    <button type="button" id="pasteDraft">JSONを貼り付けて読み込む</button>
+  </div>
+  <div id="draftList" class="hidden" style="margin-top:10px"></div>
+  <div id="draftPaste" class="hidden" style="margin-top:10px">
+    <textarea id="draftPasteText" placeholder="下書きやJSONの中身を貼り付け"></textarea>
+    <button type="button" id="draftPasteGo" style="margin-top:8px">この内容を読み込む</button>
+  </div>
+  <div id="draftNotes" class="auto hidden"></div>
+</section>
+
+<section>
   <h2>バナー</h2>
   <label class="l" for="bannerName">バナー名（ゲーム内の表示そのまま）</label>
   <input type="text" id="bannerName" placeholder="例：チケットガシャ【エメト＆パシフィスタマークⅢ】">
@@ -228,7 +243,7 @@
   }
   function blank(){
     return { bannerName:"", endsAt:"", type:"", ticketPulls:"10", pullBtns:[], pullOther:"", star4Target:"", kind:"", specialKind:"", attrs:[], specialNote:"",
-      normal: blankTable(), gOn:"", gOutOf:"", gSlots:"", guarantee: blankTable(), steps:[], stepLoop:true, img:"", memo:"" };
+      draftNotes:"", normal: blankTable(), gOn:"", gOutOf:"", gSlots:"", guarantee: blankTable(), steps:[], stepLoop:true, img:"", memo:"" };
   }
   function load(){ try { var r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
   var state = load() || blank();
@@ -383,6 +398,7 @@
     document.querySelectorAll('input[name=pullBtn]').forEach(function(c){ c.checked = (state.pullBtns||[]).indexOf(c.value) >= 0; });
     $("stepLoop").checked = state.stepLoop !== false;
     renderTable("normal"); renderTable("guarantee"); renderSteps(); applyVisibility();
+    var dn = $("draftNotes"); dn.classList.toggle("hidden", !state.draftNotes); dn.innerHTML = state.draftNotes ? "下書きのメモ：<br>" + esc(state.draftNotes).replace(/\n/g,"<br>") : "";
   }
 
   document.addEventListener("input", function(e){
@@ -466,7 +482,7 @@
       guarantee: state.gOn === "yes" ? Object.assign({ enabled:true, slots:num(state.gSlots), outOf:num(state.gOutOf) }, tableOut("guarantee")) : { enabled:false },
       steps: state.type === "step" ? state.steps.map(function(s,i){ return { step:i+1, diamonds:num(s.diamonds), pulls:num(s.pulls), guarantee:{ kind:s.gKind, count: s.gKind === "none" ? 0 : num(s.gCount) } }; }) : [],
       stepLoop: state.type === "step" ? state.stepLoop !== false : null,
-      hasBannerImage: state.img === "yes", memo: state.memo || "" };
+      hasBannerImage: state.img === "yes", memo: state.memo || "", draftNotes: state.draftNotes || "" };
   }
   function tableText(o, L){
     o.pickups.forEach(function(g){ L.push("・" + (g.tier||"ピックアップ") + " " + (g.names.join("／") || "（名前なし）") + " " + g.count + "体 × 各" + fmt(g.ratePerUnit) + "% = " + fmt(g.subtotal,5) + "%"); });
@@ -555,7 +571,69 @@
         function(sel){ state[d.k][d.p][d.pickrange] = sel[0]; save(); renderTable(d.k); });
     }
   });
-  window.__ratesInput = { buildJson: buildJson };
+  // ===== 下書きの読み込み（bounty-rates/v2 互換の JSON をフォームへ反映）=====
+  var ALL_NAMES = {}; ALL_CHARS.forEach(function(c){ ALL_NAMES[c[0]] = true; });
+  function str(v){ return (v === null || v === undefined || (typeof v === "number" && !isFinite(v))) ? "" : String(v); }
+  function tableIn(o){
+    var t = blankTable(); if (!o) return t;
+    (o.pickups || []).forEach(function(g){
+      var nm = (g.names || []).filter(function(n){ return ALL_NAMES[n]; }), ex = (g.names || []).filter(function(n){ return !ALL_NAMES[n]; });
+      var cnt = (g.count !== undefined && g.count !== null && g.count !== (g.names||[]).length) ? str(g.count) : "";
+      t.pickups.push({ tier: g.tier || "注目キャラ", names: nm.join("、"), extra: ex.join("、"), count: cnt, rate: str(g.ratePerUnit) });
+    });
+    ["legend","standard"].forEach(function(p){
+      var x = o[p]; if (!x) return;
+      t[p+"On"] = x.enabled ? "yes" : (x.enabled === false ? "no" : "");
+      if (!x.enabled) return;
+      var manual = x.excludeManual || (x.exclude || []).filter(function(n){ return (x.excludeAuto || []).indexOf(n) < 0; });
+      t[p] = { from: x.from || "", to: x.to || "", exclude: manual.join("、"), count: (x.from && x.to) ? "" : str(x.count), rate: str(x.ratePerUnit) };
+    });
+    return t;
+  }
+  function importJson(j){
+    if (!j || typeof j !== "object") throw new Error("JSONではありません");
+    var st = blank();
+    st.bannerName = j.bannerName || ""; st.endsAt = j.endsAt || ""; st.type = j.type || "";
+    if (j.ticketPulls) st.ticketPulls = str(j.ticketPulls);
+    (j.pullButtons || []).forEach(function(n){ if ([1,5,10,11,20].indexOf(n) >= 0) st.pullBtns.push(String(n)); else st.pullOther = (st.pullOther ? st.pullOther + "、" : "") + n; });
+    st.star4Target = j.star4Target ? String(j.star4Target) : "";
+    if (j.special){ st.kind = j.special.enabled ? "special" : (j.special.enabled === false ? "basic" : ""); st.specialKind = j.special.kind || ""; st.attrs = j.special.attributes || []; st.specialNote = j.special.note || ""; }
+    st.normal = tableIn(j.normal);
+    if (j.guarantee){ st.gOn = j.guarantee.enabled ? "yes" : (j.guarantee.enabled === false ? "no" : ""); st.gOutOf = str(j.guarantee.outOf); st.gSlots = str(j.guarantee.slots); if (j.guarantee.enabled) st.guarantee = tableIn(j.guarantee); }
+    st.steps = (j.steps || []).map(function(x){ var g = x.guarantee || {}; return { diamonds: str(x.diamonds), pulls: str(x.pulls), gKind: g.kind || "none", gCount: g.kind && g.kind !== "none" ? str(g.count) : "" }; });
+    if (j.stepLoop !== undefined && j.stepLoop !== null) st.stepLoop = !!j.stepLoop;
+    st.img = j.hasBannerImage === true ? "yes" : (j.hasBannerImage === false ? "no" : "");
+    st.memo = j.memo || "";
+    var d = j.draft || {}, notes = [];
+    if (d.source && d.source.length) notes.push("出どころ：" + d.source.join(" ／ "));
+    (d.todo || []).forEach(function(x){ notes.push("要確認：" + x); });
+    st.draftNotes = notes.join("\n");
+    state = st; save(); renderAll();
+  }
+  function applyDraft(j){
+    var filled = state.bannerName || state.normal.pickups.length || state.steps.length;
+    if (filled && !confirm("今の入力を消して、下書きの内容に置き換えますか？")) return;
+    try { importJson(j); toast("下書きを読み込みました"); window.scrollTo(0,0); } catch(e){ toast("読み込めませんでした：" + e.message); }
+  }
+  $("loadDrafts").addEventListener("click", function(){
+    var box = $("draftList"); box.classList.remove("hidden"); box.innerHTML = '<div class="note">読み込み中…</div>';
+    fetch("drafts/index.json", { cache:"no-store" }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(idx){
+      var list = (idx.drafts || []);
+      if (!list.length){ box.innerHTML = '<div class="note">今は下書きがありません。</div>'; return; }
+      box.innerHTML = list.map(function(d,i){ return '<button type="button" class="pickbtn" data-draft="'+i+'" style="margin-top:6px"><strong>'+esc(d.bannerName||d.file)+'</strong><br><small class="note">'+esc((d.endsAt ? d.endsAt + "まで　" : "") + (d.updatedAt ? "更新 " + d.updatedAt : ""))+'</small></button>'; }).join("");
+      box.onclick = function(e){
+        var b = e.target.closest("[data-draft]"); if (!b) return;
+        var d = list[+b.getAttribute("data-draft")];
+        fetch("drafts/" + d.file, { cache:"no-store" }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){ box.classList.add("hidden"); applyDraft(j); })
+          .catch(function(err){ toast("下書きを開けませんでした（" + err.message + "）"); });
+      };
+    }).catch(function(){ box.innerHTML = '<div class="note">下書き一覧を開けませんでした。ネットにつながっているか確認するか、「JSONを貼り付けて読み込む」を使ってください。</div>'; });
+  });
+  $("pasteDraft").addEventListener("click", function(){ $("draftPaste").classList.toggle("hidden"); });
+  $("draftPasteGo").addEventListener("click", function(){
+    try { applyDraft(JSON.parse($("draftPasteText").value)); $("draftPaste").classList.add("hidden"); } catch(e){ toast("JSONとして読めませんでした"); }
+  });
+  window.__ratesInput = { buildJson: buildJson, importJson: importJson };
   renderAll();
 })();
 </script>

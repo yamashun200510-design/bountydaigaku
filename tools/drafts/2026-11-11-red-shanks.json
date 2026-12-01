@@ -1,0 +1,110 @@
+{
+ "schema": "bounty-rates/v2",
+ "bannerName": "5ステップ【全世界2.8億DL記念】超バウンティフェス",
+ "endsAt": "2026/12/02 13:59",
+ "type": "step",
+ "star4Target": 7,
+ "special": {
+  "enabled": true,
+  "kind": "movie",
+  "attributes": [],
+  "note": "FILM RED のキャラがピックアップ"
+ },
+ "normal": {
+  "pickups": [
+   {
+    "tier": "超レジェンダリー",
+    "names": [
+     "シャンクス（FILM RED）"
+    ],
+    "ratePerUnit": 0.2
+   },
+   {
+    "tier": "注目キャラ",
+    "names": [
+     "ウソップ（FILM RED）",
+     "ヤソップ（FILM RED）",
+     "ベン・ベックマン（FILM RED）",
+     "トニートニー・チョッパー（FILM RED）",
+     "ナミ（FILM RED）"
+    ],
+    "ratePerUnit": 0.48
+   }
+  ],
+  "legend": {
+   "enabled": true,
+   "from": "グルス（SWORD）",
+   "to": "エース（二番隊隊長）",
+   "ratePerUnit": 0.0096551
+  },
+  "standard": {
+   "enabled": true,
+   "from": "ひばり（SWORD）",
+   "to": "ルフィ（3000万ベリーの賞金首）",
+   "ratePerUnit": 0.0283018
+  }
+ },
+ "guarantee": {
+  "enabled": false
+ },
+ "steps": [
+  {
+   "step": 1,
+   "diamonds": 10,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 2,
+   "diamonds": 30,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 3,
+   "diamonds": 50,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "star4",
+    "count": 1
+   }
+  },
+  {
+   "step": 4,
+   "diamonds": 50,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "legend",
+    "count": 1
+   }
+  },
+  {
+   "step": 5,
+   "diamonds": 50,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "featured",
+    "count": 2
+   }
+  }
+ ],
+ "stepLoop": true,
+ "hasBannerImage": false,
+ "memo": "",
+ "draft": {
+  "collectedAt": "2026-12-01",
+  "source": [
+   "むせの実装済みデータ（ゲーム内の提供割合表示・依頼7の実例1）",
+   "神ゲー攻略「REDシャンクス復刻超フェスは引くべき？」（5ステップ・STEP5で FILM RED キャラ確定・ダイヤ1,900個で確定）"
+  ],
+  "todo": [
+   "サンプル用の下書き。ステップ・確定・確率はゲーム内のデータで、ツールの動作確認用"
+  ]
+ }
+}
