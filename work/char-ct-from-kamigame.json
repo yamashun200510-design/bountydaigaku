@@ -1,0 +1,4598 @@
+{
+ "gr-luffy-gear5-face-green": {
+  "name": "緑ニカルフィ（ギア5）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの雷",
+    "ct": 25
+   },
+   {
+    "skill": "ゴムゴムの巨人",
+    "ct": 30
+   }
+  ]
+ },
+ "saturn-black": {
+  "name": "サターン聖",
+  "skills": [
+   {
+    "skill": "騒ぐな虫共…！！",
+    "ct": 27
+   },
+   {
+    "skill": "バカな虫ケラ共が",
+    "ct": 28
+   }
+  ]
+ },
+ "shanks-kamusari-white": {
+  "name": "神避シャンクス",
+  "skills": [
+   {
+    "skill": "神避",
+    "ct": 28
+   },
+   {
+    "skill": "グリフォンの瞬撃",
+    "ct": 37
+   }
+  ]
+ },
+ "sabo-luffy-brother-face-red": {
+  "name": "サボ",
+  "skills": [
+   {
+    "skill": "エース!貰うぞお前の技…!!!",
+    "ct": 51
+   },
+   {
+    "skill": "「火炎」\"竜王\"",
+    "ct": 25
+   }
+  ]
+ },
+ "law-winner-island-face-red": {
+  "name": "勝者島ロー",
+  "skills": [
+   {
+    "skill": "シャンブルズ",
+    "ct": 26
+   },
+   {
+    "skill": "\"K·ROOM\" \"衝撃波動\"",
+    "ct": 32
+   }
+  ]
+ },
+ "teach-black-black": {
+  "name": "四皇黒ひげ",
+  "skills": [
+   {
+    "skill": "闇の引力",
+    "ct": 22
+   },
+   {
+    "skill": "グラグラのカ",
+    "ct": 37
+   }
+  ]
+ },
+ "gr-kuzan-blackbeard-face-green": {
+  "name": "クザン（黒ひげ海賊団）",
+  "skills": [
+   {
+    "skill": "アイスBALL",
+    "ct": 29
+   },
+   {
+    "skill": "氷河時代",
+    "ct": 34
+   }
+  ]
+ },
+ "gr-oden-face-green": {
+  "name": "おでん",
+  "skills": [
+   {
+    "skill": "おでん二刀流”銃・擬鬼\"",
+    "ct": 23
+   },
+   {
+    "skill": "おでん二刀流”桃源十拳\"",
+    "ct": 35
+   }
+  ]
+ },
+ "shanks-yonko-face-blue": {
+  "name": "四皇シャンクス",
+  "skills": [
+   {
+    "skill": "この戦争を終わらせに来た！！！",
+    "ct": 33
+   },
+   {
+    "skill": "グリフォンの一振り",
+    "ct": 36
+   }
+  ]
+ },
+ "roger-black-black": {
+  "name": "ロジャー（海賊王）",
+  "skills": [
+   {
+    "skill": "生きててこその\"殺し合い\"！！！",
+    "ct": 29
+   },
+   {
+    "skill": "神避",
+    "ct": 32
+   }
+  ]
+ },
+ "kuma-bonney-father-daughter-face-red": {
+  "name": "くま＆ボニー",
+  "skills": [
+   {
+    "skill": "熊の衝撃",
+    "ct": 27
+   },
+   {
+    "skill": "\"愛\"ゆえの一撃",
+    "ct": 36
+   },
+   {
+    "skill": "臨死体験",
+    "ct": 22
+   },
+   {
+    "skill": "\"ゆがんだ未来\" \"巨人みたいな未来\"",
+    "ct": 36
+   }
+  ]
+ },
+ "mars-gorosei-face-blue": {
+  "name": "マーカス・マーズ聖",
+  "skills": [
+   {
+    "skill": "環境武神の突撃",
+    "ct": 42
+   },
+   {
+    "skill": "調子にのるな！！！",
+    "ct": 37
+   }
+  ]
+ },
+ "hibari-white": {
+  "name": "ひばり",
+  "skills": [
+   {
+    "skill": "高速移動",
+    "ct": 27
+   },
+   {
+    "skill": "GPフラワー",
+    "ct": 28
+   }
+  ]
+ },
+ "rob-lucci-black": {
+  "name": "ロブ・ルッチ",
+  "skills": [
+   {
+    "skill": "六王銃＆ゴムゴムの猿王銃",
+    "ct": 29
+   },
+   {
+    "skill": "「手銃」\"斑\"",
+    "ct": 30
+   }
+  ]
+ },
+ "warcury-black": {
+  "name": "トップマン・ウォーキュリー聖",
+  "skills": [
+   {
+    "skill": "切り刻んでやる",
+    "ct": 27
+   },
+   {
+    "skill": "法務武神の猛進",
+    "ct": 29
+   }
+  ]
+ },
+ "dalton-black": {
+  "name": "ドルトン",
+  "skills": [
+   {
+    "skill": "フィドル\"\"突撃\"\"",
+    "ct": 29
+   },
+   {
+    "skill": "そこまでだ",
+    "ct": 28
+   }
+  ]
+ },
+ "wapol-black": {
+  "name": "ワポル",
+  "skills": [
+   {
+    "skill": "ベロ大砲",
+    "ct": 37
+   },
+   {
+    "skill": "助けてくれ～～～！",
+    "ct": 20
+   }
+  ]
+ },
+ "van-augur-black": {
+  "name": "ヴァン・オーガー",
+  "skills": [
+   {
+    "skill": "狙撃手",
+    "ct": 27
+   },
+   {
+    "skill": "\"移動\"",
+    "ct": 34
+   }
+  ]
+ },
+ "brogy-black": {
+  "name": "ブロギー",
+  "skills": [
+   {
+    "skill": "赤鬼の一撃",
+    "ct": 37
+   },
+   {
+    "skill": "やるのか貴様っ！！！",
+    "ct": 26
+   }
+  ]
+ },
+ "mr5-black": {
+  "name": "Mr.5",
+  "skills": [
+   {
+    "skill": "鼻空想二連砲",
+    "ct": 13
+   },
+   {
+    "skill": "これがおれの究極能力だ⋯！！！",
+    "ct": 25
+   }
+  ]
+ },
+ "lapahn-black": {
+  "name": "ラパーン",
+  "skills": [
+   {
+    "skill": "ガルッ！！！",
+    "ct": 22
+   },
+   {
+    "skill": "ガルルルル！！！",
+    "ct": 37
+   }
+  ]
+ },
+ "atlas-black": {
+  "name": "アトラス",
+  "skills": [
+   {
+    "skill": "暴れるのが仕事だから！！",
+    "ct": 34
+   },
+   {
+    "skill": "ウルトラマイティパンチ",
+    "ct": 24
+   }
+  ]
+ },
+ "gan-fall-black": {
+  "name": "ガン・フォール",
+  "skills": [
+   {
+    "skill": "そこまでだァ！！！！",
+    "ct": 13
+   },
+   {
+    "skill": "衝撃貝",
+    "ct": 31
+   }
+  ]
+ },
+ "uta-halloween-black": {
+  "name": "ウタ（ハッピーハロウィン）",
+  "skills": [
+   {
+    "skill": "悪戯してあげる",
+    "ct": 35
+   },
+   {
+    "skill": "トリック・オア・トリート",
+    "ct": 33
+   }
+  ]
+ },
+ "jinbe-egghead-black": {
+  "name": "ジンベエ（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "五千枚瓦手刀",
+    "ct": 29
+   },
+   {
+    "skill": "水心",
+    "ct": 34
+   }
+  ]
+ },
+ "koala-black": {
+  "name": "コアラ",
+  "skills": [
+   {
+    "skill": "革命軍の突撃",
+    "ct": 37
+   },
+   {
+    "skill": "魚人空手の奥義",
+    "ct": 30
+   }
+  ]
+ },
+ "rayleigh-black": {
+  "name": "シルバーズ・レイリー",
+  "skills": [
+   {
+    "skill": "冥王の一閃",
+    "ct": 26
+   },
+   {
+    "skill": "越えない事を...勧める…",
+    "ct": 36
+   }
+  ]
+ },
+ "franky-egghead-black": {
+  "name": "フランキー（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "ストロング右",
+    "ct": 22
+   },
+   {
+    "skill": "ラディカルビーム",
+    "ct": 27
+   }
+  ]
+ },
+ "garp-black": {
+  "name": "モンキー・D・ガープ",
+  "skills": [
+   {
+    "skill": "海底落下",
+    "ct": 27
+   },
+   {
+    "skill": "拳骨唐竹割",
+    "ct": 22
+   }
+  ]
+ },
+ "luffy-gogyo-black": {
+  "name": "モンキー・D・ルフィ（業火拳銃）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの怪鳥銃乱打",
+    "ct": 29
+   },
+   {
+    "skill": "ゴムゴムの業火拳銃",
+    "ct": 26
+   }
+  ]
+ },
+ "koby-black": {
+  "name": "コビー",
+  "skills": [
+   {
+    "skill": "実直拳骨",
+    "ct": 36
+   },
+   {
+    "skill": "何とかするしか！！！",
+    "ct": 22
+   }
+  ]
+ },
+ "pacifista-black": {
+  "name": "パシフィスタ",
+  "skills": [
+   {
+    "skill": "黄猿の”レーザー”",
+    "ct": 23
+   },
+   {
+    "skill": "「平和主義者」",
+    "ct": 51
+   }
+  ]
+ },
+ "dorry-black": {
+  "name": "ドリー",
+  "skills": [
+   {
+    "skill": "青鬼の一撃",
+    "ct": 37
+   },
+   {
+    "skill": "たたき潰してくれるっ！！！",
+    "ct": 22
+   }
+  ]
+ },
+ "prince-grus-white": {
+  "name": "プリンス・グルス",
+  "skills": [
+   {
+    "skill": "入道粘土",
+    "ct": 26
+   },
+   {
+    "skill": "粘土の巣",
+    "ct": 30
+   }
+  ]
+ },
+ "bepo-white": {
+  "name": "ベポ",
+  "skills": [
+   {
+    "skill": "\"月の獅子\"の突撃",
+    "ct": 38
+   },
+   {
+    "skill": "\"月の獅子\"の一撃",
+    "ct": 36
+   }
+  ]
+ },
+ "sai-white": {
+  "name": "サイ",
+  "skills": [
+   {
+    "skill": "「八衝拳」 奥義\"群鴉\" \"詮刃\"",
+    "ct": 22
+   },
+   {
+    "skill": "立ち入るな！！！",
+    "ct": 29
+   }
+  ]
+ },
+ "charlos-white": {
+  "name": "チャルロス聖",
+  "skills": [
+   {
+    "skill": "5億で買うえ〜〜！！！",
+    "ct": 19
+   },
+   {
+    "skill": "大将黄猿の猛攻",
+    "ct": 34
+   }
+  ]
+ },
+ "demaro-white": {
+  "name": "デマロ・ブラック",
+  "skills": [
+   {
+    "skill": "船長命令",
+    "ct": 15
+   },
+   {
+    "skill": "ズラかるぞ！！",
+    "ct": 20
+   }
+  ]
+ },
+ "oden-white-white": {
+  "name": "光月おでん",
+  "skills": [
+   {
+    "skill": "おでん二刀流”桃源白滝\"",
+    "ct": 37
+   },
+   {
+    "skill": "桃源十拳",
+    "ct": 34
+   }
+  ]
+ },
+ "issho-white": {
+  "name": "イッショウ",
+  "skills": [
+   {
+    "skill": "地獄へ落ちて貰いやす…！！！",
+    "ct": 29
+   },
+   {
+    "skill": "試させて貰いやしょう…！！！",
+    "ct": 33
+   }
+  ]
+ },
+ "asl-white": {
+  "name": "エース＆サボ＆ルフィ",
+  "skills": [
+   {
+    "skill": "ルフィに手を出すなァ～～～！！！！",
+    "ct": 27
+   },
+   {
+    "skill": "三兄弟の突撃",
+    "ct": 25
+   }
+  ]
+ },
+ "kaku-white": {
+  "name": "カク（覚醒フォルム）",
+  "skills": [
+   {
+    "skill": "「嵐脚」\"周断\"",
+    "ct": 31
+   },
+   {
+    "skill": "\"鼻銃\"\"麒麟マン蛇回転",
+    "ct": 27
+   }
+  ]
+ },
+ "helmeppo-white": {
+  "name": "ヘルメッポ",
+  "skills": [
+   {
+    "skill": "当たれェ！！！",
+    "ct": 35
+   },
+   {
+    "skill": "頼むよお前ら！！",
+    "ct": 28
+   }
+  ]
+ },
+ "gr-robin-face-white": {
+  "name": "ニコ・ロビン（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "“巨人咲き”海竜花“スパンク”",
+    "ct": 37
+   },
+   {
+    "skill": "スパイダーネット",
+    "ct": 22
+   }
+  ]
+ },
+ "chopper-egghead-white": {
+  "name": "トニートニー・チョッパー（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "毛皮強化",
+    "ct": 24
+   },
+   {
+    "skill": "柔力強化",
+    "ct": 29
+   }
+  ]
+ },
+ "usopp-egghead-white": {
+  "name": "ウソップ（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "ドクロ爆発草",
+    "ct": 34
+   },
+   {
+    "skill": "竹ジャベ林",
+    "ct": 27
+   }
+  ]
+ },
+ "zoro-egghead-white": {
+  "name": "ゾロ（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "死・獅子歌歌",
+    "ct": 33
+   },
+   {
+    "skill": "厄港鳥",
+    "ct": 22
+   }
+  ]
+ },
+ "gr-luffy-ace-face-green": {
+  "name": "頂上戦争モンキー・D・ルフィ",
+  "skills": [
+   {
+    "skill": "\"ゴムゴムの巨人の回転弾\"&\"火拳\"",
+    "ct": 42
+   },
+   {
+    "skill": "ゴムゴムのJETロケット",
+    "ct": 26
+   }
+  ]
+ },
+ "gr-luffy-boundman-face-green": {
+  "name": "ルフィ（バウンドマン）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの獅子・バズーカ",
+    "ct": 29
+   },
+   {
+    "skill": "ゴムゴムの大猿王銃",
+    "ct": 52
+   }
+  ]
+ },
+ "gr-luffy-onigashima-face-green": {
+  "name": "ルフィ（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "\"流桜\"",
+    "ct": 31
+   },
+   {
+    "skill": "ゴムゴムの銃乱打",
+    "ct": 44
+   }
+  ]
+ },
+ "gr-zoro-face-green": {
+  "name": "ゾロ（戦闘員）",
+  "skills": [
+   {
+    "skill": "鬼斬り",
+    "ct": 54
+   },
+   {
+    "skill": "龍巻き",
+    "ct": 33
+   }
+  ]
+ },
+ "gr-zoro-2years-face-green": {
+  "name": "ゾロ（2年後）",
+  "skills": [
+   {
+    "skill": "黒縄・大龍巻",
+    "ct": 24
+   },
+   {
+    "skill": "大辰撼",
+    "ct": 46
+   }
+  ]
+ },
+ "gr-zoro-shishisonson-face-green": {
+  "name": "ゾロ（獅子歌歌）",
+  "skills": [
+   {
+    "skill": "獅子歌歌",
+    "ct": 28
+   },
+   {
+    "skill": "三・千・世・界",
+    "ct": 47
+   }
+  ]
+ },
+ "gr-sanji-onigashima-face-green": {
+  "name": "サンジ（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "\"焼鉄鍋\"\"スペクトル\"",
+    "ct": 29
+   },
+   {
+    "skill": "\"魔神風脚'\"牛肉バースト\"",
+    "ct": 37
+   }
+  ]
+ },
+ "gr-sanji-2years-face-green": {
+  "name": "サンジ（2年後）",
+  "skills": [
+   {
+    "skill": "粗砕",
+    "ct": 18
+   },
+   {
+    "skill": "\"悪魔風脚\"\"熟焼\"\"グリル＝ショット\"",
+    "ct": 29
+   }
+  ]
+ },
+ "gr-osoba-mask-face-green": {
+  "name": "おそばマスク",
+  "skills": [
+   {
+    "skill": "ステルス",
+    "ct": 35
+   },
+   {
+    "skill": "流星おそばキック",
+    "ct": 21
+   }
+  ]
+ },
+ "gr-nami-face-green": {
+  "name": "ナミ（航海士）",
+  "skills": [
+   {
+    "skill": "ベルメールさんのみかん",
+    "ct": 59
+   },
+   {
+    "skill": "強打",
+    "ct": 23
+   }
+  ]
+ },
+ "gr-nami-clima-face-green": {
+  "name": "ナミ（天候棒）",
+  "skills": [
+   {
+    "skill": "サイクロン＝テンポ",
+    "ct": 28
+   },
+   {
+    "skill": "サンダーボルト＝テンポ",
+    "ct": 61
+   }
+  ]
+ },
+ "gr-chopper-onigashima-face-green": {
+  "name": "チョッパー（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "チョパファージ霧砲",
+    "ct": 37
+   },
+   {
+    "skill": "ホワターッ！",
+    "ct": 37
+   }
+  ]
+ },
+ "gr-helmeppo-face-green": {
+  "name": "ヘルメッポ（七光り）",
+  "skills": [
+   {
+    "skill": "ちょっとでも動いたら撃つぞ！",
+    "ct": 30
+   },
+   {
+    "skill": "よし撃つ！！！",
+    "ct": 45
+   }
+  ]
+ },
+ "gr-robin-face-green": {
+  "name": "ニコ・ロビン",
+  "skills": [
+   {
+    "skill": "百花繚乱",
+    "ct": 53
+   },
+   {
+    "skill": "六輪咲き",
+    "ct": 34
+   }
+  ]
+ },
+ "gr-orobi-face-green": {
+  "name": "おロビ",
+  "skills": [
+   {
+    "skill": "千紫万紅\"巨大樹\"",
+    "ct": 28
+   },
+   {
+    "skill": "百花繚乱「大飛燕草」",
+    "ct": 35
+   }
+  ]
+ },
+ "gr-cabaji-face-green": {
+  "name": "カバジ",
+  "skills": [
+   {
+    "skill": "カミカゼ百コマ劇場",
+    "ct": 23
+   },
+   {
+    "skill": "一輪刺し",
+    "ct": 37
+   }
+  ]
+ },
+ "gr-alvida-smooth-face-green": {
+  "name": "アルビダ（スベスベの実）",
+  "skills": [
+   {
+    "skill": "スベスベシュプール",
+    "ct": 27
+   },
+   {
+    "skill": "カタいこと言わなくていいじゃない",
+    "ct": 49
+   }
+  ]
+ },
+ "gr-alvida-face-green": {
+  "name": "アルビダ（船長）",
+  "skills": [
+   {
+    "skill": "一番美しいものは何だい？",
+    "ct": 26
+   },
+   {
+    "skill": "ホコリ一つ残すんじゃないよ!",
+    "ct": 54
+   }
+  ]
+ },
+ "gr-chew-face-green": {
+  "name": "チュウ",
+  "skills": [
+   {
+    "skill": "水大砲",
+    "ct": 43
+   },
+   {
+    "skill": "百発水鉄砲",
+    "ct": 28
+   }
+  ]
+ },
+ "gr-kuro-face-green": {
+  "name": "キャプテン・クロ",
+  "skills": [
+   {
+    "skill": "杓死",
+    "ct": 54
+   },
+   {
+    "skill": "猫の手",
+    "ct": 35
+   }
+  ]
+ },
+ "gr-krieg-face-green": {
+  "name": "ドン・クリーク",
+  "skills": [
+   {
+    "skill": "大戦槍",
+    "ct": 30
+   },
+   {
+    "skill": "M・H・5",
+    "ct": 51
+   }
+  ]
+ },
+ "gr-smoker-face-green": {
+  "name": "スモーカー",
+  "skills": [
+   {
+    "skill": "ホワイト・ブロー",
+    "ct": 24
+   },
+   {
+    "skill": "ホワイト・アウト",
+    "ct": 44
+   }
+  ]
+ },
+ "gr-mihawk-face-green": {
+  "name": "ミホーク",
+  "skills": [
+   {
+    "skill": "意外に冷静じゃないか...",
+    "ct": 41
+   },
+   {
+    "skill": "大剣豪の斬撃",
+    "ct": 20
+   }
+  ]
+ },
+ "gr-crocodile-impel-face-green": {
+  "name": "クロコダイル（インペルダウン）",
+  "skills": [
+   {
+    "skill": "砂嵐",
+    "ct": 58
+   },
+   {
+    "skill": "砂漠の金剛宝刀",
+    "ct": 34
+   }
+  ]
+ },
+ "gr-crocodile-marineford-face-green": {
+  "name": "クロコダイル（頂上戦争）",
+  "skills": [
+   {
+    "skill": "三日月形砂丘",
+    "ct": 44
+   },
+   {
+    "skill": "砂嵐",
+    "ct": 30
+   }
+  ]
+ },
+ "gr-mr3-face-green": {
+  "name": "Mr.3",
+  "skills": [
+   {
+    "skill": "\"ドルドル彫刻\"『剣』",
+    "ct": 35
+   },
+   {
+    "skill": "キャンドル壁",
+    "ct": 38
+   }
+  ]
+ },
+ "gr-mr2-face-green": {
+  "name": "Mr.2・ボン・クレー",
+  "skills": [
+   {
+    "skill": "あの冬の空の回想録",
+    "ct": 25
+   },
+   {
+    "skill": "アン!!!ドゥ!!!クラァ!!!",
+    "ct": 40
+   }
+  ]
+ },
+ "gr-vivi-face-green": {
+  "name": "ビビ（孔雀スラッシャー）",
+  "skills": [
+   {
+    "skill": "孔雀一連スラッシャー逆流",
+    "ct": 32
+   },
+   {
+    "skill": "孔雀スラッシャー",
+    "ct": 21
+   }
+  ]
+ },
+ "gr-bellamy-face-green": {
+  "name": "ベラミー",
+  "skills": [
+   {
+    "skill": "スプリング跳人",
+    "ct": 35
+   },
+   {
+    "skill": "スプリング死拳",
+    "ct": 35
+   }
+  ]
+ },
+ "gr-newgate-young-face-green": {
+  "name": "ニューゲート（若き日）",
+  "skills": [
+   {
+    "skill": "身ぐるみ置いてけ！！",
+    "ct": 29
+   },
+   {
+    "skill": "\"家族\"を奪おうってのか！！？",
+    "ct": 43
+   }
+  ]
+ },
+ "gr-enel-face-green": {
+  "name": "エネル",
+  "skills": [
+   {
+    "skill": "雷迎",
+    "ct": 66
+   },
+   {
+    "skill": "神の裁き",
+    "ct": 40
+   }
+  ]
+ },
+ "gr-lucci-cp9-face-green": {
+  "name": "ルッチ（CP9）",
+  "skills": [
+   {
+    "skill": "「指銃」\"黄蓮\"",
+    "ct": 25
+   },
+   {
+    "skill": "「六式」奥義「六王銃」",
+    "ct": 44
+   }
+  ]
+ },
+ "gr-garp-face-green": {
+  "name": "モンキー・D・ガープ（緑）",
+  "skills": [
+   {
+    "skill": "愛ある拳",
+    "ct": 27
+   },
+   {
+    "skill": "拳骨流星群",
+    "ct": 41
+   }
+  ]
+ },
+ "gr-kuzan-exadmiral-face-green": {
+  "name": "クザン（元大将）",
+  "skills": [
+   {
+    "skill": "氷河時代",
+    "ct": 33
+   },
+   {
+    "skill": "暴雉嘴",
+    "ct": 23
+   }
+  ]
+ },
+ "gr-ryuma-face-green": {
+  "name": "リューマ",
+  "skills": [
+   {
+    "skill": "鼻唄三丁 矢筈斬り",
+    "ct": 47
+   },
+   {
+    "skill": "酒樽舞曲・ルミーズ",
+    "ct": 28
+   }
+  ]
+ },
+ "gr-moria-face-green": {
+  "name": "ゲッコー・モリア",
+  "skills": [
+   {
+    "skill": "影法師",
+    "ct": 44
+   },
+   {
+    "skill": "欠片蝙蝠",
+    "ct": 24
+   }
+  ]
+ },
+ "gr-brook-musician-face-green": {
+  "name": "ブルック（音楽家）",
+  "skills": [
+   {
+    "skill": "鼻唄三丁 矢筈斬り",
+    "ct": 34
+   },
+   {
+    "skill": "眠り歌・フラン",
+    "ct": 40
+   }
+  ]
+ },
+ "gr-bonney-face-green": {
+  "name": "ボニー（通常）",
+  "skills": [
+   {
+    "skill": "お〜か〜わ〜り〜!!!",
+    "ct": 40
+   },
+   {
+    "skill": "年齢を自在に操作する能力",
+    "ct": 67
+   }
+  ]
+ },
+ "gr-law-face-green": {
+  "name": "トラファルガー・ロー",
+  "skills": [
+   {
+    "skill": "切断",
+    "ct": 39
+   },
+   {
+    "skill": "シャンブルズ",
+    "ct": 25
+   }
+  ]
+ },
+ "gr-brook-2years-face-green": {
+  "name": "ブルック（2年後）",
+  "skills": [
+   {
+    "skill": "\"掠り唄\"\"吹雪斬り\"",
+    "ct": 35
+   },
+   {
+    "skill": "パーティーミュージック",
+    "ct": 45
+   }
+  ]
+ },
+ "gr-apoo-face-green": {
+  "name": "アプー",
+  "skills": [
+   {
+    "skill": "\"斬\"",
+    "ct": 28
+   },
+   {
+    "skill": "\"爆\"",
+    "ct": 39
+   }
+  ]
+ },
+ "gr-rayleigh-green-face-green": {
+  "name": "レイリー（緑）",
+  "skills": [
+   {
+    "skill": "冥王の居合",
+    "ct": 37
+   },
+   {
+    "skill": "冥王の穿刺",
+    "ct": 25
+   }
+  ]
+ },
+ "gr-ace-face-green": {
+  "name": "エース（海賊王の息子）",
+  "skills": [
+   {
+    "skill": "鏡火炎",
+    "ct": 29
+   },
+   {
+    "skill": "\"大炎戒\"\"炎帝\"",
+    "ct": 32
+   }
+  ]
+ },
+ "gr-sentomaru-face-green": {
+  "name": "戦桃丸",
+  "skills": [
+   {
+    "skill": "足空独行",
+    "ct": 20
+   },
+   {
+    "skill": "ほいさ!!!",
+    "ct": 34
+   }
+  ]
+ },
+ "gr-kizaru-face-green": {
+  "name": "黄猿",
+  "skills": [
+   {
+    "skill": "八尺瓊匂玉",
+    "ct": 28
+   },
+   {
+    "skill": "八咫鏡",
+    "ct": 49
+   }
+  ]
+ },
+ "gr-kaido-face-green": {
+  "name": "カイドウ（鬼ヶ島怪物決戦）",
+  "skills": [
+   {
+    "skill": "ベアー！",
+    "ct": 27
+   },
+   {
+    "skill": "ペローナ様に手を出すな！！",
+    "ct": 20
+   }
+  ]
+ },
+ "gr-linlin-face-green": {
+  "name": "シャーロット・リンリン",
+  "skills": [
+   {
+    "skill": "「雷雲」\"ゼウス\"",
+    "ct": 37
+   },
+   {
+    "skill": "「太陽」\" プロメテウス\"",
+    "ct": 51
+   }
+  ]
+ },
+ "gr-hancock-swimsuit-face-green": {
+  "name": "ハンコック（水着）",
+  "skills": [
+   {
+    "skill": "恋はいつでもハリケーン",
+    "ct": 33
+   },
+   {
+    "skill": "銃キス",
+    "ct": 18
+   }
+  ]
+ },
+ "gr-marco-face-green": {
+  "name": "マルコ（ワノ国）",
+  "skills": [
+   {
+    "skill": "鳳凰印",
+    "ct": 21
+   },
+   {
+    "skill": "不死鳥",
+    "ct": 35
+   }
+  ]
+ },
+ "gr-sabo-entei-face-green": {
+  "name": "サボ（炎帝）",
+  "skills": [
+   {
+    "skill": "\"火拳\" 「王手飛車」",
+    "ct": 28
+   },
+   {
+    "skill": "炎帝の一撃",
+    "ct": 31
+   }
+  ]
+ },
+ "gr-sasaki-face-green": {
+  "name": "ササキ",
+  "skills": [
+   {
+    "skill": "ヘリケラトプス",
+    "ct": 32
+   },
+   {
+    "skill": "弾丸ケラトプス",
+    "ct": 30
+   }
+  ]
+ },
+ "gr-whos-who-face-green": {
+  "name": "フーズ・フー",
+  "skills": [
+   {
+    "skill": "牙銃",
+    "ct": 22
+   },
+   {
+    "skill": "牙閃",
+    "ct": 37
+   }
+  ]
+ },
+ "gr-kaido-sotoku-face-green": {
+  "name": "カイドウ（百獣海賊団／総督）",
+  "skills": [
+   {
+    "skill": "雷鳴八卦",
+    "ct": 37
+   },
+   {
+    "skill": "怒り上戸",
+    "ct": 67
+   }
+  ]
+ },
+ "gr-cavendish-face-green": {
+  "name": "キャベンディッシュ",
+  "skills": [
+   {
+    "skill": "\"美剣\"\"斬・星屑王子\"",
+    "ct": 29
+   },
+   {
+    "skill": "ハクバ",
+    "ct": 45
+   }
+  ]
+ },
+ "gr-hina-face-green": {
+  "name": "ヒナ",
+  "skills": [
+   {
+    "skill": "黒ヤリ",
+    "ct": 34
+   },
+   {
+    "skill": "袷羽檻",
+    "ct": 27
+   }
+  ]
+ },
+ "gr-inuarashi-face-green": {
+  "name": "イヌアラシ",
+  "skills": [
+   {
+    "skill": "\"昼の王\"の一撃",
+    "ct": 29
+   },
+   {
+    "skill": "破壊と暴力をやめろ!!!",
+    "ct": 34
+   }
+  ]
+ },
+ "gr-jack-face-green": {
+  "name": "ジャック",
+  "skills": [
+   {
+    "skill": "調子にのるなよ",
+    "ct": 27
+   },
+   {
+    "skill": "旱害",
+    "ct": 39
+   }
+  ]
+ },
+ "gr-kungfu-dugong-face-green": {
+  "name": "クンフージュゴン",
+  "skills": [
+   {
+    "skill": "クオォーー!!",
+    "ct": 26
+   },
+   {
+    "skill": "クオォ!",
+    "ct": 28
+   }
+  ]
+ },
+ "gr-diamante-face-green": {
+  "name": "ディアマンテ",
+  "skills": [
+   {
+    "skill": "蛇の剣/半月グレイブ",
+    "ct": 35
+   },
+   {
+    "skill": "鋼鉄のマント/闘牛グレイブ",
+    "ct": 25
+   }
+  ]
+ },
+ "gr-trebol-face-green": {
+  "name": "トレーボル",
+  "skills": [
+   {
+    "skill": "ベタベタチェーン",
+    "ct": 27
+   },
+   {
+    "skill": "ベタベットン・ランチャー",
+    "ct": 32
+   }
+  ]
+ },
+ "gr-shiryu-face-green": {
+  "name": "シリュウ",
+  "skills": [
+   {
+    "skill": "不可視の一撃",
+    "ct": 20
+   },
+   {
+    "skill": "ナメすぎだ ………！！",
+    "ct": 29
+   }
+  ]
+ },
+ "gr-burgess-face-green": {
+  "name": "ジーザス・バージェス",
+  "skills": [
+   {
+    "skill": "ラリアット",
+    "ct": 22
+   },
+   {
+    "skill": "ちゃんと体を鍛えてるのか?",
+    "ct": 34
+   }
+  ]
+ },
+ "gr-kanjuro-face-green": {
+  "name": "黒炭カン十郎",
+  "skills": [
+   {
+    "skill": "さらばだお前達!!!",
+    "ct": 21
+   },
+   {
+    "skill": "墨雲 浮世夕立ち絵図",
+    "ct": 32
+   }
+  ]
+ },
+ "gr-pudding-face-green": {
+  "name": "シャーロット・プリン",
+  "skills": [
+   {
+    "skill": "最高に滑らかな生チョコレート",
+    "ct": 27
+   },
+   {
+    "skill": "さ！食べて",
+    "ct": 32
+   }
+  ]
+ },
+ "gr-vergo-face-green": {
+  "name": "ヴェルゴ",
+  "skills": [
+   {
+    "skill": "どの道消えるのだしな",
+    "ct": 36
+   },
+   {
+    "skill": "鬼・竹",
+    "ct": 26
+   }
+  ]
+ },
+ "gr-roger-face-green": {
+  "name": "ゴール・D・ロジャー",
+  "skills": [
+   {
+    "skill": "神避",
+    "ct": 29
+   },
+   {
+    "skill": "君達にケガさせるわけにいかん",
+    "ct": 38
+   }
+  ]
+ },
+ "gr-rebecca-face-green": {
+  "name": "レベッカ",
+  "skills": [
+   {
+    "skill": "背水の剣舞",
+    "ct": 25
+   },
+   {
+    "skill": "もう守られるだけじゃイヤなんだ!!!",
+    "ct": 25
+   }
+  ]
+ },
+ "gr-carrot-green-face-green": {
+  "name": "キャロット（ミンク族）",
+  "skills": [
+   {
+    "skill": "エレ爪",
+    "ct": 22
+   },
+   {
+    "skill": "エレクトリカル・ルナ",
+    "ct": 34
+   }
+  ]
+ },
+ "gr-perospero-face-green": {
+  "name": "シャーロット・ペロスペロー",
+  "skills": [
+   {
+    "skill": "キャンディメイデン",
+    "ct": 29
+   },
+   {
+    "skill": "アメナメクジ",
+    "ct": 28
+   }
+  ]
+ },
+ "gr5-karasu-face-green": {
+  "name": "カラス",
+  "skills": [
+   {
+    "skill": "お前らの好きにはさせない",
+    "ct": 35
+   },
+   {
+    "skill": "止めても無駄だぞ",
+    "ct": 18
+   }
+  ]
+ },
+ "gr5-s-bear-face-green": {
+  "name": "S-ベア",
+  "skills": [
+   {
+    "skill": "弾き飛ばし",
+    "ct": 40
+   },
+   {
+    "skill": "熊の衝撃",
+    "ct": 37
+   }
+  ]
+ },
+ "gr5-lilith-face-green": {
+  "name": "悪【リリス】",
+  "skills": [
+   {
+    "skill": "バブルガン",
+    "ct": 29
+   },
+   {
+    "skill": "わしが退治してやる！",
+    "ct": 25
+   }
+  ]
+ },
+ "gr5-stussy-face-green": {
+  "name": "ステューシー",
+  "skills": [
+   {
+    "skill": "許してね…♡",
+    "ct": 21
+   },
+   {
+    "skill": "「紙絵」\"残身\"",
+    "ct": 18
+   }
+  ]
+ },
+ "gr5-s-shark-face-green": {
+  "name": "S-シャーク",
+  "skills": [
+   {
+    "skill": "波打つ地面",
+    "ct": 28
+   },
+   {
+    "skill": "地中泳",
+    "ct": 34
+   }
+  ]
+ },
+ "gr5-yonji-face-green": {
+  "name": "ヴィンスモーク・ヨンジ",
+  "skills": [
+   {
+    "skill": "許さねェ！！",
+    "ct": 20
+   },
+   {
+    "skill": "巻力断頭",
+    "ct": 35
+   }
+  ]
+ },
+ "gr5-foxy-face-green": {
+  "name": "フォクシー",
+  "skills": [
+   {
+    "skill": "ノロノロビーム",
+    "ct": 22
+   },
+   {
+    "skill": "九尾ラッシュ",
+    "ct": 34
+   }
+  ]
+ },
+ "gr5-aramaki-face-green": {
+  "name": "アラマキ",
+  "skills": [
+   {
+    "skill": "\"大自然\"にゃ敵わねェ！！！",
+    "ct": 34
+   },
+   {
+    "skill": "串刺しにしてやる",
+    "ct": 22
+   }
+  ]
+ },
+ "gr5-miss-valentine-face-green": {
+  "name": "ミス・バレンタイン",
+  "skills": [
+   {
+    "skill": "一万キロギロチン",
+    "ct": 29
+   },
+   {
+    "skill": "一万キロプレス",
+    "ct": 49
+   }
+  ]
+ },
+ "gr5-katakuri-face-green": {
+  "name": "シャーロット・カタクリ",
+  "skills": [
+   {
+    "skill": "\"斬・切\"\"餅\"",
+    "ct": 34
+   },
+   {
+    "skill": "ナグリ餅",
+    "ct": 20
+   }
+  ]
+ },
+ "gr5-ivankov-face-green": {
+  "name": "エンポリオ・イワンコフ",
+  "skills": [
+   {
+    "skill": "レーザー治療拳",
+    "ct": 25
+   },
+   {
+    "skill": "地獄のWINK",
+    "ct": 35
+   }
+  ]
+ },
+ "gr5-hody-face-green": {
+  "name": "ホーディ・ジョーンズ",
+  "skills": [
+   {
+    "skill": "凶薬E・S",
+    "ct": 24
+   },
+   {
+    "skill": "群鮫",
+    "ct": 25
+   }
+  ]
+ },
+ "gr5-kid-face-green": {
+  "name": "ユースタス・キッド",
+  "skills": [
+   {
+    "skill": "\"吸引\"\"反発\"",
+    "ct": 20
+   },
+   {
+    "skill": "今ここでブチ殺してやる!!!",
+    "ct": 50
+   }
+  ]
+ },
+ "gr5-perona-face-green": {
+  "name": "ペローナ",
+  "skills": [
+   {
+    "skill": "ネガティブホロウズ",
+    "ct": 27
+   },
+   {
+    "skill": "特ホロ",
+    "ct": 35
+   }
+  ]
+ },
+ "gr5-neptune-face-green": {
+  "name": "ネプチューン",
+  "skills": [
+   {
+    "skill": "ウルトラマリン",
+    "ct": 31
+   },
+   {
+    "skill": "一旦捕まってくれい",
+    "ct": 27
+   }
+  ]
+ },
+ "gr5-jabra-face-green": {
+  "name": "ジャブラ",
+  "skills": [
+   {
+    "skill": "十指銃",
+    "ct": 29
+   },
+   {
+    "skill": "「嵐脚」\"群狼連星\"",
+    "ct": 31
+   }
+  ]
+ },
+ "gr5-sogeking-face-green": {
+  "name": "そげキング",
+  "skills": [
+   {
+    "skill": "メタリック・スター",
+    "ct": 15
+   },
+   {
+    "skill": "必殺\"火の鳥星\"",
+    "ct": 35
+   }
+  ]
+ },
+ "gr5-onami-face-green": {
+  "name": "おナミ",
+  "skills": [
+   {
+    "skill": "\"忍法\"\"雷\"\"霆\"",
+    "ct": 45
+   },
+   {
+    "skill": "幻想妖精",
+    "ct": 24
+   }
+  ]
+ },
+ "gr5-brook-wci-face-green": {
+  "name": "ブルック（ホールケーキアイランド）",
+  "skills": [
+   {
+    "skill": "飛燕曲バンドゥロル",
+    "ct": 28
+   },
+   {
+    "skill": "魂王",
+    "ct": 20
+   }
+  ]
+ },
+ "gr5-wapol-face-green": {
+  "name": "ワポル（緑）",
+  "skills": [
+   {
+    "skill": "ベロ大砲",
+    "ct": 27
+   },
+   {
+    "skill": "バクバク食",
+    "ct": 41
+   }
+  ]
+ },
+ "gr5-yasopp-face-green": {
+  "name": "ヤソップ",
+  "skills": [
+   {
+    "skill": "正確無比な射撃の腕前",
+    "ct": 28
+   },
+   {
+    "skill": "アリの眉間にもブチ込めるぜ",
+    "ct": 46
+   }
+  ]
+ },
+ "gr5-ashura-doji-face-green": {
+  "name": "アシュラ童子",
+  "skills": [
+   {
+    "skill": "侍ナメんなよ…!!!",
+    "ct": 30
+   },
+   {
+    "skill": "うるせぇ!",
+    "ct": 32
+   }
+  ]
+ },
+ "gr5-pedro-face-green": {
+  "name": "ペドロ",
+  "skills": [
+   {
+    "skill": "回転斬り",
+    "ct": 22
+   },
+   {
+    "skill": "爆弾",
+    "ct": 29
+   }
+  ]
+ },
+ "gr5-chopper-filmred-face-green": {
+  "name": "トニートニー・チョッパー（FILM RED）",
+  "skills": [
+   {
+    "skill": "おれは医者だ!!",
+    "ct": 38
+   },
+   {
+    "skill": "診断",
+    "ct": 25
+   }
+  ]
+ },
+ "gr5-kumacy-face-green": {
+  "name": "クマシー",
+  "skills": [
+   {
+    "skill": "ベアー！",
+    "ct": 27
+   },
+   {
+    "skill": "ペローナ様に手を出すな！！",
+    "ct": 20
+   }
+  ]
+ },
+ "gr5-kumacy-face-black": {
+  "name": "クマシー",
+  "skills": [
+   {
+    "skill": "ベアー！",
+    "ct": 27
+   },
+   {
+    "skill": "ペローナ様に手を出すな！！",
+    "ct": 20
+   }
+  ]
+ },
+ "gr5-kumacy-face-white": {
+  "name": "クマシー",
+  "skills": [
+   {
+    "skill": "ベアー！",
+    "ct": 27
+   },
+   {
+    "skill": "ペローナ様に手を出すな！！",
+    "ct": 20
+   }
+  ]
+ },
+ "gr5-kumacy-face-red": {
+  "name": "クマシー",
+  "skills": [
+   {
+    "skill": "ベアー！",
+    "ct": 27
+   },
+   {
+    "skill": "ペローナ様に手を出すな！！",
+    "ct": 20
+   }
+  ]
+ },
+ "gr5-kumacy-face-blue": {
+  "name": "クマシー",
+  "skills": [
+   {
+    "skill": "ベアー！",
+    "ct": 27
+   },
+   {
+    "skill": "ペローナ様に手を出すな！！",
+    "ct": 20
+   }
+  ]
+ },
+ "gr5-kyros-face-green": {
+  "name": "キュロス",
+  "skills": [
+   {
+    "skill": "雷の破壊剣",
+    "ct": 50
+   },
+   {
+    "skill": "決着をつける！！！",
+    "ct": 26
+   }
+  ]
+ },
+ "gr5-zephyr-face-green": {
+  "name": "ゼファー",
+  "skills": [
+   {
+    "skill": "スマッシュバスター",
+    "ct": 32
+   },
+   {
+    "skill": "覚悟はあるのか",
+    "ct": 26
+   }
+  ]
+ },
+ "gr5-sabo-stampede-face-green": {
+  "name": "サボ（STAMPEDE）",
+  "skills": [
+   {
+    "skill": "\"火拳\"\"炎上網\"",
+    "ct": 29
+   },
+   {
+    "skill": "「火炎」\"竜王\"",
+    "ct": 40
+   }
+  ]
+ },
+ "gr5-hajrudin-face-green": {
+  "name": "ハイルディン",
+  "skills": [
+   {
+    "skill": "英雄の槍",
+    "ct": 22
+   },
+   {
+    "skill": "おれに挑むか！！",
+    "ct": 29
+   },
+   {
+    "skill": "巨人族の一撃",
+    "ct": 29
+   }
+  ]
+ },
+ "gr5-kaku-innen-face-green": {
+  "name": "カク（因縁の共闘）",
+  "skills": [
+   {
+    "skill": "「嵐脚」\"乱\"＆死・獅子歌歌",
+    "ct": 20
+   },
+   {
+    "skill": "「嵐脚」\"白雷\"＆煉獄鬼斬り",
+    "ct": 80
+   }
+  ]
+ },
+ "gr6-baby5-face-green": {
+  "name": "ベビー5",
+  "skills": [
+   {
+    "skill": "ミサイル女",
+    "ct": 30
+   },
+   {
+    "skill": "やる気ならやったげるわよっ!!!",
+    "ct": 34
+   }
+  ]
+ },
+ "luffy-nightmare-face-blue": {
+  "name": "ナイトメア・ルフィ（希望の星）",
+  "skills": [
+   {
+    "skill": "海軍の手慣れの剣士の影",
+    "ct": 48
+   },
+   {
+    "skill": "ゴムゴムの暴風雨",
+    "ct": 20
+   }
+  ]
+ },
+ "luffy-stampede-face-blue": {
+  "name": "モンキー・D・ルフィ（STAMPEDE）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの象銃",
+    "ct": 65
+   },
+   {
+    "skill": "ゴムゴムの巨人の銃",
+    "ct": 43
+   }
+  ]
+ },
+ "luffy-kaizokuou-yumemiru-face-blue": {
+  "name": "モンキー・D・ルフィ（海賊王を夢見る男）",
+  "skills": [
+   {
+    "skill": "ギア4スネイクマン\"王蛇\"",
+    "ct": 29
+   },
+   {
+    "skill": "ギア4バウンドマン\"大猿王銃\"",
+    "ct": 37
+   },
+   {
+    "skill": "ギア4スネイクマン解除",
+    "ct": 18
+   },
+   {
+    "skill": "ゴムゴムのJET大蛇砲",
+    "ct": 32
+   },
+   {
+    "skill": "ギア4バウンドマン解除",
+    "ct": 18
+   },
+   {
+    "skill": "ゴムゴムの猿王群鴉砲",
+    "ct": 39
+   }
+  ]
+ },
+ "luffy-2years-captain-face-blue": {
+  "name": "モンキー・D・ルフィ",
+  "skills": [
+   {
+    "skill": "ゴムゴムの象銃乱打",
+    "ct": 66
+   },
+   {
+    "skill": "ゴムゴムの火拳銃",
+    "ct": 33
+   }
+  ]
+ },
+ "luffy-law-alliance-face-blue": {
+  "name": "モンキー・D・ルフィ（ルフィ・ロー海賊同盟）",
+  "skills": [
+   {
+    "skill": "ラジオナイフ",
+    "ct": 22
+   },
+   {
+    "skill": "\"シャンブルズ\" & \"火拳銃 \"",
+    "ct": 44
+   }
+  ]
+ },
+ "luffytaro-wano-face-blue": {
+  "name": "ルフィ太郎（ワノ国）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの巨人のつっぱり",
+    "ct": 20
+   },
+   {
+    "skill": "ゴムゴムの象銃",
+    "ct": 48
+   }
+  ]
+ },
+ "zoro-sanji-ryoyoku-face-blue": {
+  "name": "ゾロ＆サンジ（両翼）",
+  "skills": [
+   {
+    "skill": "三刀流黒縄大龍巻",
+    "ct": 32
+   },
+   {
+    "skill": "閻王三刀龍一百三情飛龍侍極",
+    "ct": 38
+   },
+   {
+    "skill": "なってやろうじゃねェか 地獄の王に！！！",
+    "ct": 35
+   },
+   {
+    "skill": "三刀流煉獄鬼斬り＆悪魔風ムートンショット",
+    "ct": 30
+   },
+   {
+    "skill": "悪魔風脚熟焼グリル=ショット",
+    "ct": 32
+   },
+   {
+    "skill": "地獄の思い出",
+    "ct": 38
+   },
+   {
+    "skill": "どんなに体がかわろうがおれはおれだ",
+    "ct": 35
+   },
+   {
+    "skill": "三刀流焼鬼斬り＆悪魔風ムートショット",
+    "ct": 30
+   }
+  ]
+ },
+ "zorojuro-wano-face-blue": {
+  "name": "ゾロ十郎（ワノ国）",
+  "skills": [
+   {
+    "skill": "\"極\"\"虎狩り\"",
+    "ct": 44
+   },
+   {
+    "skill": "\"弐斬り\"\"登楼\"\"砂紋\"",
+    "ct": 18
+   }
+  ]
+ },
+ "sanji-veal-face-blue": {
+  "name": "サンジ（仔牛肉ショット）",
+  "skills": [
+   {
+    "skill": "上部もも肉シュート",
+    "ct": 23
+   },
+   {
+    "skill": "仔牛肉ショット",
+    "ct": 47
+   }
+  ]
+ },
+ "usopp-5t-hammer-face-blue": {
+  "name": "ウソップ（5tハンマー）",
+  "skills": [
+   {
+    "skill": "ウソップ粉砕",
+    "ct": 28
+   },
+   {
+    "skill": "連続ウソップ粉砕",
+    "ct": 47
+   }
+  ]
+ },
+ "usopp-sniper-face-blue": {
+  "name": "ウソップ（麦わらの一味／狙撃手）",
+  "skills": [
+   {
+    "skill": "鉛星",
+    "ct": 37
+   },
+   {
+    "skill": "火炎星",
+    "ct": 55
+   }
+  ]
+ },
+ "sanji-egghead-face-blue": {
+  "name": "サンジ（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "お前にわかるか？”愛の力”！！！",
+    "ct": 34
+   },
+   {
+    "skill": "温度レアァストライク",
+    "ct": 25
+   }
+  ]
+ },
+ "sanji-cook-face-blue": {
+  "name": "サンジ",
+  "skills": [
+   {
+    "skill": "首肉シュート",
+    "ct": 27
+   },
+   {
+    "skill": "羊肉ショット",
+    "ct": 53
+   }
+  ]
+ },
+ "nami-swimsuit-face-blue": {
+  "name": "ナミ（水着）",
+  "skills": [
+   {
+    "skill": "ウォーターガン",
+    "ct": 39
+   },
+   {
+    "skill": "ツッコミハイキック",
+    "ct": 25
+   }
+  ]
+ },
+ "chopper-monster-face-blue": {
+  "name": "トニートニー・チョッパー（怪物強化）",
+  "skills": [
+   {
+    "skill": "刻蹄 椰子",
+    "ct": 44
+   },
+   {
+    "skill": "咆哮",
+    "ct": 33
+   }
+  ]
+ },
+ "chopper-arm-face-blue": {
+  "name": "トニートニー・チョッパー（腕力強化）",
+  "skills": [
+   {
+    "skill": "刻蹄『桜』",
+    "ct": 14
+   },
+   {
+    "skill": "刻蹄『十字架』",
+    "ct": 33
+   }
+  ]
+ },
+ "chopper-happyholiday-face-blue": {
+  "name": "トニートニー・チョッパー（ハッピーホリデー）",
+  "skills": [
+   {
+    "skill": "実験",
+    "ct": 29
+   },
+   {
+    "skill": "雪だるまアタック",
+    "ct": 44
+   }
+  ]
+ },
+ "missallsunday-bw-face-blue": {
+  "name": "ミス・オールサンデー",
+  "skills": [
+   {
+    "skill": "十六輪咲き",
+    "ct": 28
+   },
+   {
+    "skill": "三十輪咲き",
+    "ct": 46
+   }
+  ]
+ },
+ "robin-happyholiday-face-blue": {
+  "name": "ニコ・ロビン（ハッピーホリデー）",
+  "skills": [
+   {
+    "skill": "\"千紫万紅\"\"巨大樹\"\"スパンク\"",
+    "ct": 28
+   },
+   {
+    "skill": "体咲き",
+    "ct": 37
+   }
+  ]
+ },
+ "buchi-kuroneko-face-blue": {
+  "name": "ブチ",
+  "skills": [
+   {
+    "skill": "キャット・ザ・フンジャッタ",
+    "ct": 51
+   },
+   {
+    "skill": "シャアアア!!!",
+    "ct": 30
+   }
+  ]
+ },
+ "koby-marine-face-blue": {
+  "name": "コビー（海軍本部／曹長）",
+  "skills": [
+   {
+    "skill": "戦わなきゃ変われない!!!",
+    "ct": 20
+   },
+   {
+    "skill": "勇気ある数秒",
+    "ct": 31
+   }
+  ]
+ },
+ "kuroobi-arlong-kanbu-face-blue": {
+  "name": "クロオビ",
+  "skills": [
+   {
+    "skill": "百枚瓦正拳",
+    "ct": 37
+   },
+   {
+    "skill": "腕刀斬り",
+    "ct": 20
+   }
+  ]
+ },
+ "buggy-shichibukai-face-blue": {
+  "name": "バギー（王下七武海）",
+  "skills": [
+   {
+    "skill": "バラバラ二連砲",
+    "ct": 23
+   },
+   {
+    "skill": "空中突進",
+    "ct": 31
+   }
+  ]
+ },
+ "morgan-navy-taisa-face-blue": {
+  "name": "モーガン（海軍大佐）",
+  "skills": [
+   {
+    "skill": "てめェも反逆者だ!!!",
+    "ct": 54
+   },
+   {
+    "skill": "死刑だ!!!",
+    "ct": 40
+   }
+  ]
+ },
+ "johnny-bountyhunter-face-blue": {
+  "name": "ジョニー（賞金稼ぎ）",
+  "skills": [
+   {
+    "skill": "菜斬り刀",
+    "ct": 34
+   },
+   {
+    "skill": "思い知れヒヨッコがァ!!!",
+    "ct": 52
+   }
+  ]
+ },
+ "tashigi-navy-socho-face-blue": {
+  "name": "たしぎ",
+  "skills": [
+   {
+    "skill": "時雨",
+    "ct": 24
+   },
+   {
+    "skill": "許せないっ!!!",
+    "ct": 38
+   }
+  ]
+ },
+ "smoker-g5-chujo-face-blue": {
+  "name": "スモーカー（海軍GL第5支部／中将）",
+  "skills": [
+   {
+    "skill": "手ェ出してんじゃねェよ!!!",
+    "ct": 43
+   },
+   {
+    "skill": "海賊共と馴れ合うな",
+    "ct": 20
+   }
+  ]
+ },
+ "pell-alabasta-face-blue": {
+  "name": "ペル（アラバスタ王国護衛隊副官）",
+  "skills": [
+   {
+    "skill": "「飛行能力」をご賞味あれ…",
+    "ct": 33
+   },
+   {
+    "skill": "飛爪",
+    "ct": 29
+   }
+  ]
+ },
+ "crocodile-shichibukai-face-blue": {
+  "name": "サー・クロコダイル（王下七武海）",
+  "skills": [
+   {
+    "skill": "浸食輪廻",
+    "ct": 48
+   },
+   {
+    "skill": "砂漠の宝刀",
+    "ct": 20
+   }
+  ]
+ },
+ "miss-goldenweek-bw-face-blue": {
+  "name": "ミス・ゴールデンウィーク",
+  "skills": [
+   {
+    "skill": "\"カラーズトラップ\"『なごみの緑』",
+    "ct": 29
+   },
+   {
+    "skill": "夢の虹色",
+    "ct": 32
+   }
+  ]
+ },
+ "bellamy-captain-face-blue": {
+  "name": "ベラミー（ベラミー海賊団／船長）",
+  "skills": [
+   {
+    "skill": "スプリング跳人",
+    "ct": 39
+   },
+   {
+    "skill": "スプリング狙撃",
+    "ct": 23
+   }
+  ]
+ },
+ "miss-wednesday-bw-face-blue": {
+  "name": "ミス・ウェンズデー",
+  "skills": [
+   {
+    "skill": "魅惑のメマーイダンス",
+    "ct": 20
+   },
+   {
+    "skill": "ムダな抵抗はよしなさいっ!!",
+    "ct": 42
+   }
+  ]
+ },
+ "mr2-bonclay-impeldown-face-blue": {
+  "name": "Mr.2・ボン・クレー（インペルダウン／囚人）",
+  "skills": [
+   {
+    "skill": "あの夏の日の回想録",
+    "ct": 39
+   },
+   {
+    "skill": "お控え・ナ・鞭打",
+    "ct": 35
+   }
+  ]
+ },
+ "kuzan-aokiji-navy-taisho-face-blue": {
+  "name": "クザン",
+  "skills": [
+   {
+    "skill": "氷河時代",
+    "ct": 44
+   },
+   {
+    "skill": "アイスタイムカプセル",
+    "ct": 24
+   }
+  ]
+ },
+ "franosuke-wano-face-blue": {
+  "name": "フラの介（ワノ国）",
+  "skills": [
+   {
+    "skill": "フラの介ロケットランチャー",
+    "ct": 29
+   },
+   {
+    "skill": "フランキーアイアンBOXING",
+    "ct": 28
+   }
+  ]
+ },
+ "rayleigh-roger-vicecaptain-face-blue": {
+  "name": "シルバーズ・レイリー（ロジャー海賊団／副船長）",
+  "skills": [
+   {
+    "skill": "冥王の強襲",
+    "ct": 35
+   },
+   {
+    "skill": "冥王の斬撃",
+    "ct": 28
+   }
+  ]
+ },
+ "kid-law-onigashima-face-blue": {
+  "name": "キッド＆ロー（鬼ヶ島怪物決戦）",
+  "skills": [
+   {
+    "skill": "磁気万力",
+    "ct": 48
+   },
+   {
+    "skill": "電磁砲",
+    "ct": 26
+   },
+   {
+    "skill": "ガンマナイフ",
+    "ct": 18
+   },
+   {
+    "skill": "穿刺波動",
+    "ct": 39
+   }
+  ]
+ },
+ "moria-marineford-face-blue": {
+  "name": "ゲッコー・モリア（頂上戦争）",
+  "skills": [
+   {
+    "skill": "角刀影",
+    "ct": 38
+   },
+   {
+    "skill": "影をよこせ!!!",
+    "ct": 25
+   }
+  ]
+ },
+ "ace-hiken-face-blue": {
+  "name": "ポートガス・D・エース（火拳）",
+  "skills": [
+   {
+    "skill": "コイツの命はやらねェ!!!",
+    "ct": 37
+   },
+   {
+    "skill": "十字火",
+    "ct": 41
+   }
+  ]
+ },
+ "ace-whitebeard-2nd-face-blue": {
+  "name": "ポートガス・D・エース",
+  "skills": [
+   {
+    "skill": "火拳",
+    "ct": 20
+   },
+   {
+    "skill": "神火不知火",
+    "ct": 33
+   }
+  ]
+ },
+ "hancock-kuja-captain-face-blue": {
+  "name": "ボア・ハンコック",
+  "skills": [
+   {
+    "skill": "芳香脚",
+    "ct": 20
+   },
+   {
+    "skill": "メロメロ甘風",
+    "ct": 28
+   }
+  ]
+ },
+ "sengoku-fleet-admiral-face-blue": {
+  "name": "センゴク",
+  "skills": [
+   {
+    "skill": "衝擊波",
+    "ct": 41
+   },
+   {
+    "skill": "砲撃命令",
+    "ct": 37
+   }
+  ]
+ },
+ "jinbe-shichibukai-face-blue": {
+  "name": "ジンベエ（王下七武海）",
+  "skills": [
+   {
+    "skill": "海流一本背負い",
+    "ct": 37
+   },
+   {
+    "skill": "唐草瓦正拳",
+    "ct": 28
+   }
+  ]
+ },
+ "jinbe-onigashima-face-blue": {
+  "name": "ジンベエ（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "槍波群雨",
+    "ct": 26
+   },
+   {
+    "skill": "鬼瓦正拳",
+    "ct": 41
+   }
+  ]
+ },
+ "sengoku-marineford-face-blue": {
+  "name": "センゴク（頂上戦争）",
+  "skills": [
+   {
+    "skill": "何をする気だ！",
+    "ct": 27
+   },
+   {
+    "skill": "殲滅作戦",
+    "ct": 32
+   },
+   {
+    "skill": "君臨する正義",
+    "ct": 29
+   },
+   {
+    "skill": "青二才がァ！！！！",
+    "ct": 35
+   }
+  ]
+ },
+ "sabo-revolutionary-face-blue": {
+  "name": "サボ（革命軍／参謀総長）",
+  "skills": [
+   {
+    "skill": "「竜爪拳」\"竜の息吹\"",
+    "ct": 47
+   },
+   {
+    "skill": "竜の鉤爪",
+    "ct": 29
+   }
+  ]
+ },
+ "kaido-strongest-creature-face-blue": {
+  "name": "カイドウ（最強生物）",
+  "skills": [
+   {
+    "skill": "熱息",
+    "ct": 34
+   },
+   {
+    "skill": "逃がさんぞ",
+    "ct": 28
+   }
+  ]
+ },
+ "reiju-germa66-face-blue": {
+  "name": "ヴィンスモーク・レイジュ（ジェルマ66）",
+  "skills": [
+   {
+    "skill": "桃色毒矢",
+    "ct": 33
+   },
+   {
+    "skill": "ピンクシェルター",
+    "ct": 32
+   }
+  ]
+ },
+ "doflamingo-donquixote-face-blue": {
+  "name": "ドンキホーテ・ドフラミンゴ",
+  "skills": [
+   {
+    "skill": "寄生糸",
+    "ct": 24
+   },
+   {
+    "skill": "\"蜘蛛の巣がき\"\"神誅殺\"",
+    "ct": 40
+   }
+  ]
+ },
+ "hawkins-wano-face-blue": {
+  "name": "バジル・ホーキンス（ワノ国）",
+  "skills": [
+   {
+    "skill": "藁人形ズカード",
+    "ct": 39
+   },
+   {
+    "skill": "\"死相\"が出ている",
+    "ct": 35
+   }
+  ]
+ },
+ "hakuba-rommel-face-blue": {
+  "name": "ハクバ（ロンメルのカマイタチ）",
+  "skills": [
+   {
+    "skill": "ロンメルのカマイタチ",
+    "ct": 21
+   },
+   {
+    "skill": "斬リ裂イテヤル！！！",
+    "ct": 28
+   }
+  ]
+ },
+ "killer-kid-pirates-face-blue": {
+  "name": "キラー",
+  "skills": [
+   {
+    "skill": "鎌連続斬り",
+    "ct": 35
+   },
+   {
+    "skill": "回転鎌突進",
+    "ct": 24
+   }
+  ]
+ },
+ "drake-sword-face-blue": {
+  "name": "X・ドレーク（機密特殊部隊「SWORD」隊長）",
+  "skills": [
+   {
+    "skill": "X狩場",
+    "ct": 31
+   },
+   {
+    "skill": "そこをどけ",
+    "ct": 42
+   }
+  ]
+ },
+ "izo-whitebeard-face-blue": {
+  "name": "イゾウ",
+  "skills": [
+   {
+    "skill": "今はチャンスだ!!",
+    "ct": 39
+   },
+   {
+    "skill": "行かせない!!!",
+    "ct": 22
+   }
+  ]
+ },
+ "gaimon-forest-face-blue": {
+  "name": "ガイモン（森の番人）",
+  "skills": [
+   {
+    "skill": "箱入りがちょっぴり気に入ってるし",
+    "ct": 22
+   }
+  ]
+ },
+ "kikunojo-wano-face-blue": {
+  "name": "菊之丞（ワノ国一の美青年剣士）",
+  "skills": [
+   {
+    "skill": "失礼いたします",
+    "ct": 22
+   },
+   {
+    "skill": "卑しきはあなたの心",
+    "ct": 20
+   }
+  ]
+ },
+ "yamato-okuchi-face-blue": {
+  "name": "ヤマト（大口真神）",
+  "skills": [
+   {
+    "skill": "無侍氷牙",
+    "ct": 29
+   },
+   {
+    "skill": "神足 白蛇駆",
+    "ct": 44
+   }
+  ]
+ },
+ "judge-germa66-face-blue": {
+  "name": "ヴィンスモーク・ジャッジ",
+  "skills": [
+   {
+    "skill": "捩じ伏せろ!!",
+    "ct": 29
+   },
+   {
+    "skill": "\"電磁クラック\"\"ブラスター\"",
+    "ct": 22
+   }
+  ]
+ },
+ "vista-whitebeard-face-blue": {
+  "name": "ビスタ",
+  "skills": [
+   {
+    "skill": "任せとけ",
+    "ct": 34
+   },
+   {
+    "skill": "薔薇輪舞曲",
+    "ct": 29
+   }
+  ]
+ },
+ "adio-odyssey-face-blue": {
+  "name": "アディオ・スエルテ（ODYSSEY）",
+  "skills": [
+   {
+    "skill": "外さねェよ!",
+    "ct": 22
+   },
+   {
+    "skill": "天兵星",
+    "ct": 32
+   }
+  ]
+ },
+ "ulti-tobi-roppo-face-blue": {
+  "name": "うるティ",
+  "skills": [
+   {
+    "skill": "ウル頭銃",
+    "ct": 34
+   },
+   {
+    "skill": "そこにいろって…!!!言ってんだろ!!!",
+    "ct": 22
+   }
+  ]
+ },
+ "jozu-whitebeard-face-blue": {
+  "name": "ジョズ",
+  "skills": [
+   {
+    "skill": "ブリリアント・パンク",
+    "ct": 20
+   },
+   {
+    "skill": "ダイヤモンド・ジョズ",
+    "ct": 32
+   }
+  ]
+ },
+ "hyogoro-family-face-blue": {
+  "name": "ヒョウ五郎",
+  "skills": [
+   {
+    "skill": "怒髪光拝",
+    "ct": 41
+   },
+   {
+    "skill": "斬り倒してくれる!!!",
+    "ct": 27
+   }
+  ]
+ },
+ "cracker-sweet-commander-face-blue": {
+  "name": "シャーロット・クラッカー",
+  "skills": [
+   {
+    "skill": "クラッシュプレッツェル",
+    "ct": 32
+   },
+   {
+    "skill": "無限に生み出せる「ビスケット兵」",
+    "ct": 22
+   }
+  ]
+ },
+ "vander-decken-ix-flying-face-blue": {
+  "name": "バンダー・デッケン九世",
+  "skills": [
+   {
+    "skill": "そォら行けェ〜〜!!!",
+    "ct": 21
+   },
+   {
+    "skill": "おれは的を外さねェ!!ハズだ!!",
+    "ct": 23
+   }
+  ]
+ },
+ "noland-lubnir-face-blue": {
+  "name": "モンブラン・ノーランド",
+  "skills": [
+   {
+    "skill": "もう大丈夫！！！",
+    "ct": 30
+   },
+   {
+    "skill": "やめないか！！！！",
+    "ct": 32
+   }
+  ]
+ },
+ "kalgara-shandora-face-blue": {
+  "name": "カルガラ（シャンドラの大戦士）",
+  "skills": [
+   {
+    "skill": "シャンドラの灯をともせェ！！！！",
+    "ct": 29
+   },
+   {
+    "skill": "排除するのみ・・・！！！",
+    "ct": 31
+   }
+  ]
+ },
+ "hack-revolutionary-face-blue": {
+  "name": "ハック",
+  "skills": [
+   {
+    "skill": "四千枚瓦正拳",
+    "ct": 30
+   },
+   {
+    "skill": "せめて拳で語り合おう!!",
+    "ct": 15
+   }
+  ]
+ },
+ "s-snake-seraphim-face-blue": {
+  "name": "S-スネーク（セラフィム）",
+  "skills": [
+   {
+    "skill": "さわるな無礼者！！！",
+    "ct": 24
+   },
+   {
+    "skill": "メロメロ甘風",
+    "ct": 31
+   }
+  ]
+ },
+ "blueno-cp9-face-blue": {
+  "name": "ブルーノ（CP9）",
+  "skills": [
+   {
+    "skill": "「鉄塊」\"輪\"",
+    "ct": 21
+   },
+   {
+    "skill": "空気開扉",
+    "ct": 35
+   }
+  ]
+ },
+ "niji-germa66-face-blue": {
+  "name": "ヴィンスモーク・ニジ（ジェルマ66）",
+  "skills": [
+   {
+    "skill": "起電光剣",
+    "ct": 21
+   },
+   {
+    "skill": "起電ニードル",
+    "ct": 33
+   }
+  ]
+ },
+ "enel-raijin-face-blue": {
+  "name": "エネル（雷神）",
+  "skills": [
+   {
+    "skill": "1億V\"放電\"",
+    "ct": 37
+   },
+   {
+    "skill": "万雷",
+    "ct": 35
+   }
+  ]
+ },
+ "kuma-shichibukai-face-blue": {
+  "name": "バーソロミュー・くま（王下七武海）",
+  "skills": [
+   {
+    "skill": "つっぱり圧力砲",
+    "ct": 35
+   },
+   {
+    "skill": "熊の衝撃",
+    "ct": 41
+   }
+  ]
+ },
+ "bonney-egghead-face-blue": {
+  "name": "ジュエリー・ボニー（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "跡死突き",
+    "ct": 34
+   },
+   {
+    "skill": "うめ〜〜〜っ！！！",
+    "ct": 25
+   }
+  ]
+ },
+ "issho-fujitora-face-blue": {
+  "name": "イッショウ（藤虎）",
+  "skills": [
+   {
+    "skill": "\"重力刀\"\"猛虎\"",
+    "ct": 34
+   },
+   {
+    "skill": "隕石落とし",
+    "ct": 55
+   }
+  ]
+ },
+ "killer-onigashima-face-blue": {
+  "name": "キラー（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "斬首爪",
+    "ct": 25
+   },
+   {
+    "skill": "鎌阿音撃",
+    "ct": 29
+   }
+  ]
+ },
+ "magellan-impeldown-face-blue": {
+  "name": "マゼラン",
+  "skills": [
+   {
+    "skill": "\"毒の巨兵 地獄の審判 \"",
+    "ct": 45
+   },
+   {
+    "skill": "毒ガス弾",
+    "ct": 20
+   }
+  ]
+ },
+ "kyoshiro-face-blue": {
+  "name": "居眠り狂死郎",
+  "skills": [
+   {
+    "skill": "覚悟は?",
+    "ct": 25
+   },
+   {
+    "skill": "油断が過ぎます",
+    "ct": 21
+   }
+  ]
+ },
+ "kaya-syrup-face-blue": {
+  "name": "カヤ（シロップ村の少女）",
+  "skills": [
+   {
+    "skill": "今日はどんなお話？",
+    "ct": 39
+   },
+   {
+    "skill": "医学勉強中",
+    "ct": 34
+   }
+  ]
+ },
+ "sanji-royal-wedding-face-blue": {
+  "name": "サンジ（ロイヤルウエディング）",
+  "skills": [
+   {
+    "skill": "空中歩行",
+    "ct": 32
+   },
+   {
+    "skill": "誰にも気づかれねェ速度で!!!",
+    "ct": 28
+   }
+  ]
+ },
+ "usopp-2y-sniper-face-blue": {
+  "name": "ウソップ（2年後／狙撃手）",
+  "skills": [
+   {
+    "skill": "必殺緑星\"衝撃狼草\"",
+    "ct": 39
+   },
+   {
+    "skill": "\"緑星\"「ヒューマンドレーク」",
+    "ct": 28
+   }
+  ]
+ },
+ "nami-wholecake-face-blue": {
+  "name": "ナミ（ホールケーキアイランド）",
+  "skills": [
+   {
+    "skill": "出て来い!!「ゼウス」!!",
+    "ct": 27
+   },
+   {
+    "skill": "\"ゼウス\"\"ブリーズ\"\"テンポ\"",
+    "ct": 41
+   }
+  ]
+ },
+ "nami-bride-face-blue": {
+  "name": "ナミ（囚われの花嫁）",
+  "skills": [
+   {
+    "skill": "サイクロン＝テンポ",
+    "ct": 22
+   },
+   {
+    "skill": "サンダーボルト＝テンポ",
+    "ct": 59
+   }
+  ]
+ },
+ "robin-onigashima-face-blue": {
+  "name": "ニコ・ロビン（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "\"巨人咲き\"\"海竜花\"",
+    "ct": 37
+   },
+   {
+    "skill": "\"三本樹\"\"浅葱水仙\"",
+    "ct": 25
+   }
+  ]
+ },
+ "honekichi-wano-face-blue": {
+  "name": "ホネ吉（ワノ国）",
+  "skills": [
+   {
+    "skill": "恨めしやー…",
+    "ct": 15
+   },
+   {
+    "skill": "魂のパラード「アイスバーン」",
+    "ct": 39
+   }
+  ]
+ },
+ "perona-ghost-princess-face-blue": {
+  "name": "ペローナ（ゴーストプリンセス）",
+  "skills": [
+   {
+    "skill": "てめえら全員ここまでだ!!!",
+    "ct": 29
+   },
+   {
+    "skill": "ネガティブゴースト!!",
+    "ct": 39
+   }
+  ]
+ },
+ "arlong-arlong-pirates-face-blue": {
+  "name": "アーロン",
+  "skills": [
+   {
+    "skill": "鮫・ON・DARTS",
+    "ct": 25
+   },
+   {
+    "skill": "キリバチ大回転",
+    "ct": 44
+   }
+  ]
+ },
+ "chinjao-happo-navy-face-blue": {
+  "name": "チンジャオ",
+  "skills": [
+   {
+    "skill": "錐龍錐釘",
+    "ct": 39
+   },
+   {
+    "skill": "武頭回転",
+    "ct": 31
+   }
+  ]
+ },
+ "kid-kid-pirates-face-blue": {
+  "name": "ユースタス・キッド（キッド海賊団／船長）",
+  "skills": [
+   {
+    "skill": "吸引",
+    "ct": 30
+   },
+   {
+    "skill": "反発",
+    "ct": 18
+   }
+  ]
+ },
+ "inazuma-revolutionary-face-blue": {
+  "name": "イナズマ",
+  "skills": [
+   {
+    "skill": "大鋏",
+    "ct": 35
+   },
+   {
+    "skill": "KEEP OUT",
+    "ct": 28
+   }
+  ]
+ },
+ "usopp-onigashima-face-blue": {
+  "name": "ウソップ（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "緑星「眠り草」",
+    "ct": 21
+   },
+   {
+    "skill": "\"必殺緑星\"\"爆ボックリ\"",
+    "ct": 35
+   }
+  ]
+ },
+ "tesoro-film-gold-face-blue": {
+  "name": "ギルド・テゾーロ（FILM GOLD）",
+  "skills": [
+   {
+    "skill": "黄金爆",
+    "ct": 25
+   },
+   {
+    "skill": "黄金の神の裁き",
+    "ct": 34
+   }
+  ]
+ },
+ "otama-komachiyo-wano-face-blue": {
+  "name": "お玉＆狛ちよ（ワノ国）",
+  "skills": [
+   {
+    "skill": "きーびーだんごっ！",
+    "ct": 28
+   },
+   {
+    "skill": "ワン！ワン！！",
+    "ct": 50
+   }
+  ]
+ },
+ "nami-film-red-face-blue": {
+  "name": "ナミ（FILM RED）",
+  "skills": [
+   {
+    "skill": "蜃気楼＝テンポ",
+    "ct": 58
+   },
+   {
+    "skill": "サンダーブリード＝テンポ",
+    "ct": 27
+   }
+  ]
+ },
+ "brook-egghead-face-blue": {
+  "name": "ブルック（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "夜明歌・クー・ドロア",
+    "ct": 30
+   },
+   {
+    "skill": "コールド魂",
+    "ct": 46
+   }
+  ]
+ },
+ "docq-shikushiku-face-blue": {
+  "name": "ドクQ（シクシクの実）",
+  "skills": [
+   {
+    "skill": "さァ⋯行こうストロンガー",
+    "ct": 24
+   },
+   {
+    "skill": "おひとつどうだい",
+    "ct": 33
+   }
+  ]
+ },
+ "beckman-film-red-face-blue": {
+  "name": "ベン・ベックマン（FILM RED）",
+  "skills": [
+   {
+    "skill": "何もするな",
+    "ct": 24
+   },
+   {
+    "skill": "うぬぼれるなよ",
+    "ct": 34
+   }
+  ]
+ },
+ "hancock-stampede-face-blue": {
+  "name": "ボア・ハンコック（STAMPEDE）",
+  "skills": [
+   {
+    "skill": "大芳香脚",
+    "ct": 30
+   },
+   {
+    "skill": "虜の矢",
+    "ct": 21
+   }
+  ]
+ },
+ "franky-shogun-face-blue": {
+  "name": "フランキー将軍（鉄の海賊）",
+  "skills": [
+   {
+    "skill": "特軍砲",
+    "ct": 37
+   },
+   {
+    "skill": "将軍足元危険",
+    "ct": 27
+   }
+  ]
+ },
+ "pica-donquixote-face-blue": {
+  "name": "ピーカ",
+  "skills": [
+   {
+    "skill": "調子に乗るなよ",
+    "ct": 37
+   },
+   {
+    "skill": "舞踏石",
+    "ct": 34
+   }
+  ]
+ },
+ "smoker-stampede-face-blue": {
+  "name": "スモーカー（STAMPEDE）",
+  "skills": [
+   {
+    "skill": "よそ見してんじゃねぇ!!",
+    "ct": 31
+   },
+   {
+    "skill": "行かせるわけねぇだろ!",
+    "ct": 27
+   }
+  ]
+ },
+ "uta-shinjidai-face-blue": {
+  "name": "ウタ（新時代の歌い手）",
+  "skills": [
+   {
+    "skill": "トットムジカ",
+    "ct": 36
+   },
+   {
+    "skill": "歌にしてあげる",
+    "ct": 27
+   }
+  ]
+ },
+ "linlin-kuiwazurai-face-blue": {
+  "name": "シャーロット・リンリン（食いわずらい）",
+  "skills": [
+   {
+    "skill": "よこせェ~~~！！！",
+    "ct": 43
+   },
+   {
+    "skill": "威国",
+    "ct": 42
+   }
+  ]
+ },
+ "bullet-stampede-face-blue": {
+  "name": "ダグラス・バレット（STAMPEDE）",
+  "skills": [
+   {
+    "skill": "武装色の拳",
+    "ct": 22
+   },
+   {
+    "skill": "一撃のもとに消してくれる",
+    "ct": 34
+   }
+  ]
+ },
+ "luffy-snakeman-face-red": {
+  "name": "モンキー・D・ルフィ（ギア4／スネークマン）",
+  "skills": [
+   {
+    "skill": "\"黒い\"\"蛇群\"",
+    "ct": 30
+   },
+   {
+    "skill": "\"ゴムゴムの\"\"王蛇\"",
+    "ct": 25
+   }
+  ]
+ },
+ "luffy-gomugomu-storm-face-red": {
+  "name": "モンキー・D・ルフィ（ゴムゴムの暴風雨）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの暴風雨",
+    "ct": 41
+   },
+   {
+    "skill": "ゴムゴムの銃「散弾」",
+    "ct": 13
+   }
+  ]
+ },
+ "luffy-davyback-face-red": {
+  "name": "モンキー・D・ルフィ（デービーバックファイト）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの銃乱射",
+    "ct": 27
+   },
+   {
+    "skill": "ゴムゴムの連接鎚矛",
+    "ct": 39
+   }
+  ]
+ },
+ "luffy-film-red-face-red": {
+  "name": "モンキー・D・ルフィ（FILM RED）",
+  "skills": [
+   {
+    "skill": "ゴムゴムのJET銃乱打",
+    "ct": 21
+   },
+   {
+    "skill": "ゴムゴムの巨人の銃乱打",
+    "ct": 32
+   }
+  ]
+ },
+ "luffy-mugiwara-captain-face-red": {
+  "name": "モンキー・D・ルフィ（麦わらの一味／船長）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの銃",
+    "ct": 31
+   },
+   {
+    "skill": "ゴムゴムの銃乱打",
+    "ct": 49
+   }
+  ]
+ },
+ "luffy-3000man-face-red": {
+  "name": "モンキー・D・ルフィ（3000万ベリーの賞金首）",
+  "skills": [
+   {
+    "skill": "ゴムゴムの戦斧",
+    "ct": 51
+   },
+   {
+    "skill": "ゴムゴムのロケット",
+    "ct": 22
+   }
+  ]
+ },
+ "zoro-sanzensekai-face-red": {
+  "name": "ロロノア・ゾロ（一大・三千・大千・世界）",
+  "skills": [
+   {
+    "skill": "一大・三千・大千・世界",
+    "ct": 29
+   },
+   {
+    "skill": "千八十煩惱鳳",
+    "ct": 39
+   }
+  ]
+ },
+ "usopp-god-face-red": {
+  "name": "\"ゴッド\"ウソップ（救世主）",
+  "skills": [
+   {
+    "skill": "ドクロ爆発草",
+    "ct": 27
+   },
+   {
+    "skill": "蓑虫星",
+    "ct": 36
+   }
+  ]
+ },
+ "sanji-davyback-face-red": {
+  "name": "サンジ（デービーバックファイト）",
+  "skills": [
+   {
+    "skill": "空軍パワーシュート",
+    "ct": 33
+   },
+   {
+    "skill": "無刀流龍巻き",
+    "ct": 22
+   }
+  ]
+ },
+ "sanji-wholecake-face-red": {
+  "name": "サンジ（ホールケーキアイランド）",
+  "skills": [
+   {
+    "skill": "悪魔風脚\"牛すね肉\"\"ストライク\"",
+    "ct": 29
+   },
+   {
+    "skill": "食いてェ奴にゃ食わせてやる!!",
+    "ct": 34
+   }
+  ]
+ },
+ "nami-onigashima-face-red": {
+  "name": "ナミ（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "雷霆",
+    "ct": 29
+   },
+   {
+    "skill": "\"雷光槍\"=\"テンポ\"",
+    "ct": 39
+   }
+  ]
+ },
+ "robin-2years-archaeologist-face-red": {
+  "name": "ニコ・ロビン（2年後／考古学者）",
+  "skills": [
+   {
+    "skill": "「四本樹」\"スパンク\"",
+    "ct": 18
+   },
+   {
+    "skill": "\"千紫万紅\"\"巨大樹\"\"ストンプ\"",
+    "ct": 46
+   }
+  ]
+ },
+ "chopper-mugiwara-doctor-face-red": {
+  "name": "トニートニー・チョッパー（麦わらの一味／船医）",
+  "skills": [
+   {
+    "skill": "診断",
+    "ct": 52
+   },
+   {
+    "skill": "応急処置",
+    "ct": 34
+   }
+  ]
+ },
+ "chopaemon-wano-face-red": {
+  "name": "チョパえもん（ワノ国）",
+  "skills": [
+   {
+    "skill": "すぐに抗体を見つけるから!!",
+    "ct": 38
+   },
+   {
+    "skill": "忍者〜〜!",
+    "ct": 22
+   }
+  ]
+ },
+ "koby-zatsuyo-face-red": {
+  "name": "コビー（雑用）",
+  "skills": [
+   {
+    "skill": "は…はいすぐに!",
+    "ct": 47
+   },
+   {
+    "skill": "やめて下さいよ!",
+    "ct": 33
+   }
+  ]
+ },
+ "higuma-sanzoku-face-red": {
+  "name": "ヒグマ（山賊／棟梁）",
+  "skills": [
+   {
+    "skill": "くそうっ!!!",
+    "ct": 40
+   },
+   {
+    "skill": "あばよ",
+    "ct": 31
+   }
+  ]
+ },
+ "yosaku-shokinkasegi-face-red": {
+  "name": "ヨサク（賞金稼ぎ）",
+  "skills": [
+   {
+    "skill": "菜斬り刀",
+    "ct": 30
+   },
+   {
+    "skill": "おれ達で何とかするぞ!!",
+    "ct": 45
+   }
+  ]
+ },
+ "gin-krieg-pirates-face-red": {
+  "name": "ギン（クリーク海賊艦隊／戦闘総隊長）",
+  "skills": [
+   {
+    "skill": "鬼人",
+    "ct": 32
+   },
+   {
+    "skill": "もう同情の余地はねェよ",
+    "ct": 50
+   }
+  ]
+ },
+ "jango-kuroneko-face-red": {
+  "name": "ジャンゴ（クロネコ海賊団／船長）",
+  "skills": [
+   {
+    "skill": "ワン・ツー・ジャンゴ",
+    "ct": 52
+   },
+   {
+    "skill": "おれは変じゃねェ!!!",
+    "ct": 37
+   }
+  ]
+ },
+ "hatchan-arlong-pirates-face-red": {
+  "name": "はっちゃん（アーロン一味／幹部）",
+  "skills": [
+   {
+    "skill": "たこはちブラック&突進",
+    "ct": 43
+   },
+   {
+    "skill": "六刀流",
+    "ct": 28
+   }
+  ]
+ },
+ "zeff-baratie-face-red": {
+  "name": "ゼフ（バラティエ／料理長）",
+  "skills": [
+   {
+    "skill": "料理長ドローップ",
+    "ct": 27
+   },
+   {
+    "skill": "赫足",
+    "ct": 47
+   }
+  ]
+ },
+ "buggy-buggy-pirates-face-red": {
+  "name": "バギー（バギー海賊団／船長）",
+  "skills": [
+   {
+    "skill": "バラバラフェスティバル",
+    "ct": 49
+   },
+   {
+    "skill": "バラバラ砲",
+    "ct": 24
+   }
+  ]
+ },
+ "shanks-akagami-face-red": {
+  "name": "シャンクス（赤髪海賊団／大頭）",
+  "skills": [
+   {
+    "skill": "失せろ",
+    "ct": 44
+   },
+   {
+    "skill": "おれは友達を傷つける奴は許さない！！！！",
+    "ct": 20
+   }
+  ]
+ },
+ "vivi-karue-face-red": {
+  "name": "ビビ＆カルー（王女と大切な相棒）",
+  "skills": [
+   {
+    "skill": "孔雀一連スラッシャー逆流",
+    "ct": 27
+   },
+   {
+    "skill": "行くわよカルー!!!",
+    "ct": 32
+   }
+  ]
+ },
+ "tashigi-g5-taisa-face-red": {
+  "name": "たしぎ（海軍GL第5支部／大佐）",
+  "skills": [
+   {
+    "skill": "「剃」",
+    "ct": 14
+   },
+   {
+    "skill": "斬時雨",
+    "ct": 28
+   }
+  ]
+ },
+ "mihawk-shichibukai-face-red": {
+  "name": "ジュラキュール・ミホーク（王下七武海）",
+  "skills": [
+   {
+    "skill": "黒刀『夜』",
+    "ct": 25
+   },
+   {
+    "skill": "この力 慎みはせんぞ…",
+    "ct": 48
+   }
+  ]
+ },
+ "vivi-alabasta-face-red": {
+  "name": "ネフェルタリ・ビビ（アラバスタ王国／王女）",
+  "skills": [
+   {
+    "skill": "この国を愛してるから!!!!",
+    "ct": 38
+   },
+   {
+    "skill": "仲間の印",
+    "ct": 56
+   }
+  ]
+ },
+ "wiper-shandra-face-red": {
+  "name": "ワイパー（シャンドラの戦士）",
+  "skills": [
+   {
+    "skill": "排撃貝",
+    "ct": 30
+   },
+   {
+    "skill": "燃焼砲",
+    "ct": 21
+   }
+  ]
+ },
+ "lucci-cp0-face-red": {
+  "name": "ロブ・ルッチ（CP0）",
+  "skills": [
+   {
+    "skill": "生命帰還 「紙絵武身／解除",
+    "ct": 14
+   },
+   {
+    "skill": "\"最大輪\"「六・王・銃」／六王銃",
+    "ct": 39
+   }
+  ]
+ },
+ "kaku-cp9-face-red": {
+  "name": "カク（CP9）",
+  "skills": [
+   {
+    "skill": "「剃」",
+    "ct": 20
+   },
+   {
+    "skill": "「鼻銃」",
+    "ct": 28
+   }
+  ]
+ },
+ "garp-hero-face-red": {
+  "name": "モンキー・D・ガープ（海軍の英雄）",
+  "skills": [
+   {
+    "skill": "覚悟しろ~~っ！！！",
+    "ct": 32
+   },
+   {
+    "skill": "特大鉄球",
+    "ct": 34
+   }
+  ]
+ },
+ "franky-shipwright-face-red": {
+  "name": "フランキー（麦わらの一味／船大工）",
+  "skills": [
+   {
+    "skill": "ストロングハンマー",
+    "ct": 26
+   },
+   {
+    "skill": "風来砲",
+    "ct": 51
+   }
+  ]
+ },
+ "brook-onigashima-face-red": {
+  "name": "ブルック（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "\"フラーズダルム\"\"管弦楽\"",
+    "ct": 22
+   },
+   {
+    "skill": "黄泉の冷気で斬っちゃいました！！",
+    "ct": 47
+   }
+  ]
+ },
+ "franky-happyholiday-face-red": {
+  "name": "フランキー（ハッピーホリデー）",
+  "skills": [
+   {
+    "skill": "フランキーファイヤーボール",
+    "ct": 43
+   },
+   {
+    "skill": "乳首ライト・スペシャル",
+    "ct": 20
+   }
+  ]
+ },
+ "law-death-surgeon-face-red": {
+  "name": "トラファルガー・ロー（死の外科医）",
+  "skills": [
+   {
+    "skill": "メス",
+    "ct": 25
+   },
+   {
+    "skill": "カウンターショック",
+    "ct": 50
+   }
+  ]
+ },
+ "law-wano-face-red": {
+  "name": "トラファルガー・ロー（ワノ国）",
+  "skills": [
+   {
+    "skill": "ROOM",
+    "ct": 32
+   },
+   {
+    "skill": "ガンマナイフ",
+    "ct": 48
+   }
+  ]
+ },
+ "kid-onigashima-face-red": {
+  "name": "ユースタス・キッド（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "おれ達はおれ達の道を行く！！！",
+    "ct": 27
+   },
+   {
+    "skill": "磁気の鉄渦",
+    "ct": 39
+   }
+  ]
+ },
+ "law-onigashima-face-red": {
+  "name": "トラファルガー・ロー（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "ラジオナイフ",
+    "ct": 26
+   },
+   {
+    "skill": "切断",
+    "ct": 35
+   }
+  ]
+ },
+ "teach-shichibukai-face-red": {
+  "name": "マーシャル・D・ティーチ（王下七武海）",
+  "skills": [
+   {
+    "skill": "闇水",
+    "ct": 27
+   },
+   {
+    "skill": "\"闇穴道'''解放\"",
+    "ct": 52
+   }
+  ]
+ },
+ "jinbe-wholecake-face-red": {
+  "name": "ジンベエ（ホールケーキアイランド）",
+  "skills": [
+   {
+    "skill": "武頼貫",
+    "ct": 31
+   },
+   {
+    "skill": "撃水",
+    "ct": 27
+   }
+  ]
+ },
+ "sakazuki-akainu-face-red": {
+  "name": "【サカズキ】（海軍本部／大将 赤犬）",
+  "skills": [
+   {
+    "skill": "大噴火",
+    "ct": 30
+   },
+   {
+    "skill": "流星火山",
+    "ct": 49
+   }
+  ]
+ },
+ "katakuri-sweet-commander-face-red": {
+  "name": "シャーロット・カタクリ（ビッグ・マム海賊団／スイート3将星）",
+  "skills": [
+   {
+    "skill": "力餅",
+    "ct": 29
+   },
+   {
+    "skill": "雨垂モチ",
+    "ct": 39
+   }
+  ]
+ },
+ "marco-whitebeard-1st-face-red": {
+  "name": "マルコ（白ひげ海賊団／一番隊隊長）",
+  "skills": [
+   {
+    "skill": "いきなり\"キング\"は取れねェだろうよい",
+    "ct": 39
+   },
+   {
+    "skill": "不死鳥の鉤爪",
+    "ct": 20
+   }
+  ]
+ },
+ "sakazuki-fleet-admiral-face-red": {
+  "name": "【サカズキ】（海軍本部／元帥 赤犬）",
+  "skills": [
+   {
+    "skill": "犬噛紅蓮",
+    "ct": 27
+   },
+   {
+    "skill": "流星火山",
+    "ct": 40
+   }
+  ]
+ },
+ "doflamingo-shichibukai-face-red": {
+  "name": "ドンキホーテ・ドフラミンゴ（王下七武海）",
+  "skills": [
+   {
+    "skill": "影騎糸",
+    "ct": 17
+   },
+   {
+    "skill": "大波白糸",
+    "ct": 35
+   }
+  ]
+ },
+ "bege-fire-tank-face-red": {
+  "name": "カポネ・ベッジ（ファイアタンク海賊団／頭目）",
+  "skills": [
+   {
+    "skill": "兵力が違う……!!!",
+    "ct": 20
+   },
+   {
+    "skill": "KXランチャー",
+    "ct": 55
+   }
+  ]
+ },
+ "drake-wano-face-red": {
+  "name": "X・ドレーク（ワノ国）",
+  "skills": [
+   {
+    "skill": "アロサウルスの強襲",
+    "ct": 39
+   },
+   {
+    "skill": "十字切り",
+    "ct": 25
+   }
+  ]
+ },
+ "koala-revolutionary-face-red": {
+  "name": "コアラ（革命軍／幹部）",
+  "skills": [
+   {
+    "skill": "魚人空手",
+    "ct": 22
+   },
+   {
+    "skill": "おれ達は「革命軍」……!!",
+    "ct": 39
+   }
+  ]
+ },
+ "kinemon-kozuki-face-red": {
+  "name": "錦えもん（光月家／家臣）",
+  "skills": [
+   {
+    "skill": "\"狐火流\"\"焔裂き\"",
+    "ct": 34
+   },
+   {
+    "skill": "火柳一閃",
+    "ct": 41
+   }
+  ]
+ },
+ "caesar-clown-face-red": {
+  "name": "シーザー・クラウン（元世界政府／科学班員）",
+  "skills": [
+   {
+    "skill": "無空世界",
+    "ct": 40
+   },
+   {
+    "skill": "スマイリーズ",
+    "ct": 40
+   }
+  ]
+ },
+ "kawamatsu-kozuki-face-red": {
+  "name": "河松（光月家／家臣）",
+  "skills": [
+   {
+    "skill": "滅南無川",
+    "ct": 34
+   },
+   {
+    "skill": "櫓流桜",
+    "ct": 24
+   }
+  ]
+ },
+ "nekomamushi-night-king-face-red": {
+  "name": "ネコマムシ（夜の王）",
+  "skills": [
+   {
+    "skill": "侵入者は逃がさんぜよォ!!!",
+    "ct": 39
+   },
+   {
+    "skill": "ゴロニャーーーゴォ!!!",
+    "ct": 22
+   }
+  ]
+ },
+ "senor-pink-donquixote-face-red": {
+  "name": "セニョール・ピンク（ドンキホーテ海賊団／幹部）",
+  "skills": [
+   {
+    "skill": "ネコ耳パンチ",
+    "ct": 47
+   },
+   {
+    "skill": "おむつ爆弾",
+    "ct": 28
+   }
+  ]
+ },
+ "queen-karakuri-face-red": {
+  "name": "クイーン（絡繰人間）",
+  "skills": [
+   {
+    "skill": "風来拳",
+    "ct": 42
+   },
+   {
+    "skill": "火花QUEEN",
+    "ct": 35
+   }
+  ]
+ },
+ "monet-donquixote-face-red": {
+  "name": "モネ（ドンキホーテ海賊団／幹部）",
+  "skills": [
+   {
+    "skill": "雪垣",
+    "ct": 45
+   },
+   {
+    "skill": "\"たびら雪\"\"肌刀\"",
+    "ct": 27
+   }
+  ]
+ },
+ "pudding-big-mom-face-red": {
+  "name": "シャーロット・プリン（ビッグ・マム海賊団／船員）",
+  "skills": [
+   {
+    "skill": "編集",
+    "ct": 29
+   },
+   {
+    "skill": "初めての協同作業",
+    "ct": 39
+   }
+  ]
+ },
+ "shiryu-kurohige-face-red": {
+  "name": "シリュウ（黒ひげ海賊団／元インペルダウン看守長）",
+  "skills": [
+   {
+    "skill": "斬捨て御免",
+    "ct": 28
+   },
+   {
+    "skill": "雷雨",
+    "ct": 32
+   }
+  ]
+ },
+ "burgess-rikiriki-face-red": {
+  "name": "ジーザス・バージェス（リキリキの実）",
+  "skills": [
+   {
+    "skill": "不沈艦ラリアット",
+    "ct": 20
+   },
+   {
+    "skill": "最高だぜ！！",
+    "ct": 34
+   }
+  ]
+ },
+ "uta-film-red-face-red": {
+  "name": "ウタ（FILM RED）",
+  "skills": [
+   {
+    "skill": "べそかかないでよ",
+    "ct": 25
+   },
+   {
+    "skill": "やっつけちゃうしかないか",
+    "ct": 31
+   }
+  ]
+ },
+ "brulee-big-mom-face-red": {
+  "name": "シャーロット・ブリュレ（ビッグ・マム海賊団／船員）",
+  "skills": [
+   {
+    "skill": "逃げ場なんてないよ!!",
+    "ct": 30
+   },
+   {
+    "skill": "鏡世界",
+    "ct": 36
+   }
+  ]
+ },
+ "oven-big-mom-face-red": {
+  "name": "シャーロット・オーブン（ビッグ・マム海賊団／船員）",
+  "skills": [
+   {
+    "skill": "熱風拳",
+    "ct": 25
+   },
+   {
+    "skill": "許さねえ！",
+    "ct": 30
+   }
+  ]
+ },
+ "elizabello-ii-face-red": {
+  "name": "エリザベローII世（プロデンス王国／国王）",
+  "skills": [
+   {
+    "skill": "ウォーミングアップ",
+    "ct": 22
+   },
+   {
+    "skill": "キング・パンチ",
+    "ct": 3600
+   }
+  ]
+ },
+ "aramaki-ryokugyu-face-red": {
+  "name": "【アラマキ】（禁憎森々・緑牛）",
+  "skills": [
+   {
+    "skill": "よせと言ったよな！？",
+    "ct": 31
+   },
+   {
+    "skill": "禁憎森々",
+    "ct": 37
+   }
+  ]
+ },
+ "belo-betty-face-red": {
+  "name": "ベロ・ベティ（革命軍／\"東軍\"軍隊長）",
+  "skills": [
+   {
+    "skill": "己の運命と戦え！",
+    "ct": 29
+   },
+   {
+    "skill": "己の運命を選べ！",
+    "ct": 48
+   }
+  ]
+ },
+ "ideo-boxer-face-red": {
+  "name": "イデオ（XXX級ボクサー）",
+  "skills": [
+   {
+    "skill": "破壊砲",
+    "ct": 21
+   },
+   {
+    "skill": "XXX級の拳",
+    "ct": 35
+   }
+  ]
+ },
+ "s-hawk-seraphim-face-red": {
+  "name": "S-ホーク（セラフィム）",
+  "skills": [
+   {
+    "skill": "大剣の斬撃",
+    "ct": 29
+   },
+   {
+    "skill": "溜め斬り",
+    "ct": 35
+   }
+  ]
+ },
+ "ichiji-germa66-face-red": {
+  "name": "ヴィンスモーク・イチジ（ジェルマ66）",
+  "skills": [
+   {
+    "skill": "火花フィガー",
+    "ct": 27
+   },
+   {
+    "skill": "火花光拳",
+    "ct": 35
+   }
+  ]
+ },
+ "leo-tontatta-face-red": {
+  "name": "レオ（トンタッタ海賊団／船長）",
+  "skills": [
+   {
+    "skill": "トンタッタコンバット・しっぽハンマー",
+    "ct": 27
+   },
+   {
+    "skill": "高級仕立パッチ★ワーク",
+    "ct": 30
+   }
+  ]
+ },
+ "zoro-hyakuhachi-face-red": {
+  "name": "ロロノア・ゾロ（百八煩悩鳳）",
+  "skills": [
+   {
+    "skill": "百八煩悩鳳",
+    "ct": 53
+   },
+   {
+    "skill": "七十二煩悩鳳",
+    "ct": 28
+   }
+  ]
+ },
+ "smoker-shambles-face-red": {
+  "name": "スモーカー（シャンブルズ）",
+  "skills": [
+   {
+    "skill": "十手乱舞",
+    "ct": 33
+   },
+   {
+    "skill": "海楼石の十手",
+    "ct": 25
+   }
+  ]
+ },
+ "uso-hachi-wano-face-red": {
+  "name": "ウソ八（ワノ国）",
+  "skills": [
+   {
+    "skill": "緑星「トランポリア」",
+    "ct": 15
+   },
+   {
+    "skill": "必殺!!!突撃流星群",
+    "ct": 27
+   }
+  ]
+ },
+ "newgate-whitebeard-face-red": {
+  "name": "エドワード・ニューゲート（白ひげ海賊団／船長\"白ひげ\"）",
+  "skills": [
+   {
+    "skill": "世界を滅ぼすカ",
+    "ct": 51
+   },
+   {
+    "skill": "海震",
+    "ct": 34
+   }
+  ]
+ },
+ "hancock-shichibukai-face-red": {
+  "name": "ボア・ハンコック（王下七武海）",
+  "skills": [
+   {
+    "skill": "メロメロ甘風",
+    "ct": 30
+   },
+   {
+    "skill": "虜の矢",
+    "ct": 32
+   }
+  ]
+ },
+ "robin-enies-lobby-face-red": {
+  "name": "ニコ・ロビン（エニエス・ロビー）",
+  "skills": [
+   {
+    "skill": "\"二十輪咲き\"「金盞花」",
+    "ct": 20
+   },
+   {
+    "skill": "回転蔓",
+    "ct": 36
+   }
+  ]
+ },
+ "franky-2years-shipwright-face-red": {
+  "name": "フランキー（2年後／船大工）",
+  "skills": [
+   {
+    "skill": "フランキー大砲",
+    "ct": 27
+   },
+   {
+    "skill": "フランキーラディカルビーム",
+    "ct": 47
+   }
+  ]
+ },
+ "nami-2years-navigator-face-red": {
+  "name": "ナミ（2年後／航海士）",
+  "skills": [
+   {
+    "skill": "雷雲の罠",
+    "ct": 30
+   },
+   {
+    "skill": "\"サンダー・ブリード\"\"テンポ\"",
+    "ct": 60
+   }
+  ]
+ },
+ "ace-marine-infiltration-face-red": {
+  "name": "ポートガス・D・エース（海軍潜入）",
+  "skills": [
+   {
+    "skill": "火拳",
+    "ct": 25
+   },
+   {
+    "skill": "\"炎戒\"\"火柱\"",
+    "ct": 48
+   }
+  ]
+ },
+ "urouge-captain-face-red": {
+  "name": "ウルージ（破戒僧海賊団／船長 \"怪僧\"）",
+  "skills": [
+   {
+    "skill": "因果晒し",
+    "ct": 30
+   },
+   {
+    "skill": "怪僧の進撃",
+    "ct": 39
+   }
+  ]
+ },
+ "sugar-donquixote-face-red": {
+  "name": "シュガー（ドンキホーテ海賊団／特別幹部）",
+  "skills": [
+   {
+    "skill": "頭割り人形",
+    "ct": 27
+   },
+   {
+    "skill": "子熊玩具",
+    "ct": 33
+   }
+  ]
+ },
+ "zoro-onigashima-face-red": {
+  "name": "ロロノア・ゾロ（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "三刀流煉獄鬼斬り",
+    "ct": 22
+   },
+   {
+    "skill": "鬼気九刀流阿修羅拔剣亡者戲",
+    "ct": 27
+   }
+  ]
+ },
+ "york-punk06-face-red": {
+  "name": "欲【ヨーク】（PUNK-06）",
+  "skills": [
+   {
+    "skill": "Dr.ベガパンクはこの世界に一人でいいよね……",
+    "ct": 20
+   },
+   {
+    "skill": "ねむ♡",
+    "ct": 37
+   }
+  ]
+ },
+ "caribou-captain-face-red": {
+  "name": "カリブー（カリブー海賊団／船長）",
+  "skills": [
+   {
+    "skill": "\"底なし沼\"よォ~~う!!",
+    "ct": 20
+   },
+   {
+    "skill": "ヌマヌマの機関銃",
+    "ct": 34
+   }
+  ]
+ },
+ "momonosuke-shogun-face-red": {
+  "name": "光月モモの助（ワノ国の将軍）",
+  "skills": [
+   {
+    "skill": "負けぬでござる",
+    "ct": 36
+   },
+   {
+    "skill": "ボロブレス",
+    "ct": 34
+   }
+  ]
+ },
+ "nami-egghead-face-red": {
+  "name": "ナミ（エッグヘッド）",
+  "skills": [
+   {
+    "skill": "雷霆",
+    "ct": 35
+   },
+   {
+    "skill": "未来キック",
+    "ct": 22
+   }
+  ]
+ },
+ "sentomaru-guard-face-red": {
+  "name": "戦桃丸（世界一ガードの固い男）",
+  "skills": [
+   {
+    "skill": "全員わいらが連行する！！",
+    "ct": 19
+   },
+   {
+    "skill": "ほいさ！！！",
+    "ct": 34
+   }
+  ]
+ },
+ "franky-onigashima-face-red": {
+  "name": "フランキー（鬼ヶ島討ち入り）",
+  "skills": [
+   {
+    "skill": "自由なライダー",
+    "ct": 28
+   },
+   {
+    "skill": "何かひいちまったぜ！",
+    "ct": 35
+   }
+  ]
+ },
+ "yasopp-film-red-face-red": {
+  "name": "ヤソップ（FILM RED）",
+  "skills": [
+   {
+    "skill": "高速掃射",
+    "ct": 27
+   },
+   {
+    "skill": "追撃者の弾丸",
+    "ct": 34
+   }
+  ]
+ },
+ "usopp-film-red-face-red": {
+  "name": "ウソップ（FILM RED）",
+  "skills": [
+   {
+    "skill": "ラフレシア",
+    "ct": 28
+   },
+   {
+    "skill": "火の鳥星",
+    "ct": 30
+   }
+  ]
+ },
+ "shiki-strong-world-face-red": {
+  "name": "シキ（FILM STRONG WORLD）",
+  "skills": [
+   {
+    "skill": "斬波",
+    "ct": 28
+   },
+   {
+    "skill": "ふざけるな！",
+    "ct": 25
+   }
+  ]
+ },
+ "ace-yamato-face-red": {
+  "name": "エース＆ヤマト（火拳 鬼姫）",
+  "skills": [
+   {
+    "skill": "火銃",
+    "ct": 39
+   },
+   {
+    "skill": "カイドウ以外に用はねえ！",
+    "ct": 42
+   },
+   {
+    "skill": "僕は自由に生きてみたい！",
+    "ct": 39
+   },
+   {
+    "skill": "鳴鏑",
+    "ct": 37
+   }
+  ]
+ },
+ "koby-sword-face-red": {
+  "name": "コビー（海軍本部／SWORD）",
+  "skills": [
+   {
+    "skill": "実直拳骨",
+    "ct": 24
+   },
+   {
+    "skill": "無駄ですよ",
+    "ct": 30
+   }
+  ]
+ },
+ "doll-black": {
+  "name": "ドール",
+  "skills": [
+   {
+    "skill": "音魂の爆発",
+    "ct": 32
+   },
+   {
+    "skill": "中将の蹴撃",
+    "ct": 25
+   }
+  ]
+ },
+ "emeth-face-red": {
+  "name": "エメト",
+  "skills": [
+   {
+    "skill": "オマエヲ死ナセナイ！！！",
+    "ct": 30
+   },
+   {
+    "skill": "オレガ守ル…！！！",
+    "ct": 33
+   }
+  ]
+ }
+}
