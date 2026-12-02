@@ -1,7 +1,13 @@
 {
  "schema": "bounty-rates-drafts/v1",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "drafts": [
+  {
+   "file": "2026-12-02-dorry-brogy.json",
+   "bannerName": "5ステップエッグヘッドガチャ第5弾（ドリー＆ブロギー）",
+   "endsAt": "2026/12/10 13:59",
+   "updatedAt": "2026-12-02"
+  },
   {
    "file": "2026-12-01-season-kinen.json",
    "bannerName": "新シーズン開幕記念ガシャ（12/1開始・内容は要確認）",

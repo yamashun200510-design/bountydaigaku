@@ -1,0 +1,80 @@
+{
+ "schema": "bounty-rates/v2",
+ "bannerName": "5ステップエッグヘッドガチャ第5弾",
+ "endsAt": "2026/12/10 13:59",
+ "type": "step",
+ "normal": {
+  "pickups": [
+   {
+    "tier": "注目キャラ",
+    "names": [
+     "ドリー",
+     "ブロギー"
+    ],
+    "ratePerUnit": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "diamonds": 30,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 2,
+   "diamonds": 30,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 3,
+   "diamonds": 30,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 4,
+   "diamonds": 30,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 5,
+   "diamonds": 30,
+   "pulls": 11,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  }
+ ],
+ "stepLoop": true,
+ "hasBannerImage": null,
+ "memo": "",
+ "draft": {
+  "collectedAt": "2026-12-02",
+  "source": [
+   "Game8「ドリー＆ブロギーガチャは引くべき？エッグヘッド第5弾」: 正式名・期間 12/02 14:00〜12/10 13:59・ピックアップ ドリー／ブロギー・5ステップすべて虹のダイヤ30個で11回・STEP5の次はSTEP1に戻り8周目まで"
+  ],
+  "todo": [
+   "★4の合計（5%か7%か）・ピックアップの率・ほかの★4の範囲と率は未確認",
+   "各ステップの確定枠の有無・内容は未確認（Game8 は『ステップが進むほどおまけのアイテムが増える』とだけ）",
+   "8周目までという上限は、シミュレーターの周回の扱いをむせが判断",
+   "ドリー・ブロギーは12/2にバランス調整あり（work/balance-adjust-2026-12.md）"
+  ]
+ }
+}
