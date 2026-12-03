@@ -1,0 +1,96 @@
+{
+ "schema": "bounty-rates/v2",
+ "bannerName": "エッグヘッドガチャ第6弾（エッグヘッドボニー）",
+ "endsAt": "2026/12/10 13:59",
+ "type": "step",
+ "normal": {
+  "pickups": [
+   {
+    "tier": "新キャラ",
+    "names": [
+     "エッグヘッドボニー"
+    ],
+    "ratePerUnit": 0.01
+   },
+   {
+    "tier": "ピックアップ2",
+    "names": [
+     "イデオ",
+     "ブラックマリア",
+     "ササキ",
+     "ハック",
+     "お玉&狛ちよ",
+     "キャロット（ホールケーキ）",
+     "ガン・フォール",
+     "アトラス",
+     "ヨーク"
+    ],
+    "ratePerUnit": 0.00222
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 2,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 3,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 4,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 5,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  }
+ ],
+ "stepLoop": true,
+ "hasBannerImage": null,
+ "memo": "",
+ "draft": {
+  "collectedAt": "2026-12-03",
+  "source": [
+   "神ゲー攻略「エッグヘッドボニー」ガチャ記事(page/345748688003429459、12/03 20:15更新): 期間 12/2〜12/10 13:59・PUキャラ 1.000%（エッグヘッドボニー）・PUキャラ2 0.222%（9体）・ステップ5で新キャラ確定・ダイヤ 1周190個／2周380個／3周570個・3周まで・チケット 480円で★4確定1枠（ボニー確定ではない）"
+  ],
+  "todo": [
+   "【要確認】Game8 にはこのバナーの記事が無い（12/3時点）。神ゲー攻略だけの情報",
+   "名前の表記: 神ゲー攻略の短い呼び名をそのまま入れた。図鑑表記への読み替え（お玉&狛ちよ・キャロット（ホールケーキ）など）はむせが確認",
+   "各ステップのダイヤ数・回数は未確認（1周190個だけ判明）",
+   "STEP5の『新キャラ確定』を guarantee にどう入れるかは、ステップごとの回数が分かってから",
+   "★4の合計・ほかの★4の範囲は未確認",
+   "chars-listにエッグヘッドボニーがいるか（新キャラ）を確認"
+  ]
+ }
+}

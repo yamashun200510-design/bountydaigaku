@@ -1,12 +1,18 @@
 {
  "schema": "bounty-rates-drafts/v1",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "drafts": [
+  {
+   "file": "2026-12-02-egghead-bonney.json",
+   "bannerName": "エッグヘッドガチャ第6弾（エッグヘッドボニー）",
+   "endsAt": "2026/12/10 13:59",
+   "updatedAt": "2026-12-03"
+  },
   {
    "file": "2026-12-02-dorry-brogy.json",
    "bannerName": "5ステップエッグヘッドガチャ第5弾（ドリー＆ブロギー）",
    "endsAt": "2026/12/10 13:59",
-   "updatedAt": "2026-12-02"
+   "updatedAt": "2026-12-03"
   },
   {
    "file": "2026-12-01-season-kinen.json",
