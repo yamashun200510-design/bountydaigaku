@@ -1,18 +1,18 @@
 {
  "schema": "bounty-rates-drafts/v1",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "drafts": [
   {
-   "file": "2026-12-02-egghead-bonney.json",
-   "bannerName": "エッグヘッドガチャ第6弾（エッグヘッドボニー）",
-   "endsAt": "2026/12/10 13:59",
-   "updatedAt": "2026-12-03"
+   "file": "2026-12-04-mugiwara-4step.json",
+   "bannerName": "4ステップ麦わらの一味ピックアップガシャ（業火拳銃ルフィ＆エッグヘッドチョッパー）",
+   "endsAt": "",
+   "updatedAt": "2026-12-04"
   },
   {
    "file": "2026-12-02-dorry-brogy.json",
    "bannerName": "5ステップエッグヘッドガチャ第5弾（ドリー＆ブロギー）",
    "endsAt": "2026/12/10 13:59",
-   "updatedAt": "2026-12-03"
+   "updatedAt": "2026-12-04"
   },
   {
    "file": "2026-12-01-season-kinen.json",

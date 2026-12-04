@@ -1,0 +1,73 @@
+{
+ "schema": "bounty-rates/v2",
+ "bannerName": "4ステップ麦わらの一味ピックアップガシャ",
+ "endsAt": "",
+ "type": "step",
+ "normal": {
+  "pickups": [
+   {
+    "tier": "注目キャラ",
+    "names": [
+     "業火拳銃 モンキー・D・ルフィ",
+     "エッグヘッド トニートニー・チョッパー"
+    ],
+    "ratePerUnit": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "step": 1,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 2,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 3,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  },
+  {
+   "step": 4,
+   "diamonds": null,
+   "pulls": null,
+   "guarantee": {
+    "kind": "none",
+    "count": 0
+   }
+  }
+ ],
+ "stepLoop": true,
+ "hasBannerImage": null,
+ "memo": "",
+ "draft": {
+  "collectedAt": "2026-12-04",
+  "source": [
+   "Game8 トップ（12/04 17:16更新）・822041（12/04 17:22更新）: 名前（ガチャ記事では『業火拳銃ルフィ＆エッグヘッドチョッパーガチャ』）・開始 2026/12/04 14:00・終了日の記載なし・ピックアップ 業火拳銃ルフィ／エッグヘッドチョッパー・4ステップ・STEP4で★4レジェンダリーキャラ1体確定"
+  ],
+  "todo": [
+   "終了日は未確認",
+   "各ステップのダイヤ数・回数は未確認",
+   "STEP4の『★4レジェンダリー1体確定』を guarantee にどう入れるか（ステップの回数が分かってから）",
+   "★4の合計・ピックアップの率は未確認（Game8に数字なし）",
+   "キャラ名は Game8 の表記。図鑑表記（slug）への読み替えはむせが確認",
+   "神ゲー攻略にはまだ記事なし（12/03 20:13更新の一覧に無い）"
+  ]
+ }
+}
