@@ -1,7 +1,13 @@
 {
  "schema": "bounty-rates-drafts/v1",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-09",
  "drafts": [
+  {
+   "file": "2026-12-09-gaban-fes.json",
+   "bannerName": "【8thアニバーサリー直前】バウンティフェス（ギャバン）",
+   "endsAt": "2026/12/28 13:59",
+   "updatedAt": "2026-12-09"
+  },
   {
    "file": "2026-12-04-mugiwara-4step.json",
    "bannerName": "4ステップ麦わらの一味ピックアップガシャ（業火拳銃ルフィ＆エッグヘッドチョッパー）",
