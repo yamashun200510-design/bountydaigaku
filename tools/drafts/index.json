@@ -1,18 +1,18 @@
 {
  "schema": "bounty-rates-drafts/v1",
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "drafts": [
   {
    "file": "2026-12-10-anniv-step2-king.json",
-   "bannerName": "8thアニバーサリー直前ガチャ第2弾（キング＆ドレーク）",
+   "bannerName": "8thアニバーサリー直前ガチャ第2弾（キング＆X・ドレーク）",
    "endsAt": "2026/12/16 13:59",
-   "updatedAt": "2026-12-10"
+   "updatedAt": "2026-12-11"
   },
   {
    "file": "2026-12-09-gaban-fes.json",
    "bannerName": "【8thアニバーサリー直前】バウンティフェス（ギャバン）",
    "endsAt": "2026/12/28 13:59",
-   "updatedAt": "2026-12-10"
+   "updatedAt": "2026-12-11"
   },
   {
    "file": "2026-12-04-mugiwara-4step.json",
