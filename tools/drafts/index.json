@@ -1,7 +1,13 @@
 {
  "schema": "bounty-rates-drafts/v1",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-16",
  "drafts": [
+  {
+   "file": "2026-12-16-anniv8-event-ticket.json",
+   "bannerName": "8thアニバーサリーイベントチケットガチャ",
+   "endsAt": null,
+   "updatedAt": "2026-12-16"
+  },
   {
    "file": "2026-12-10-anniv-step2-king.json",
    "bannerName": "8thアニバーサリー直前ガチャ第2弾（キング＆X・ドレーク）",
