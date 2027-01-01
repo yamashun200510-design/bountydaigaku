@@ -1,12 +1,30 @@
 {
  "schema": "bounty-rates-drafts/v1",
- "updatedAt": "2026-12-16",
+ "updatedAt": "2027-01-01",
  "drafts": [
+  {
+   "file": "2027-01-01-newyear-gacha2.json",
+   "bannerName": "2027ニューイヤーガチャ第2弾",
+   "endsAt": "2027/01/08 13:59",
+   "updatedAt": "2027-01-01"
+  },
+  {
+   "file": "2026-12-31-elbaf-luffy-fes.json",
+   "bannerName": "5ステップ【2027ニューイヤー】バウンティフェス（エルバフルフィ）",
+   "endsAt": "2027/01/19 13:59",
+   "updatedAt": "2027-01-01"
+  },
+  {
+   "file": "2026-12-28-final-superfes.json",
+   "bannerName": "【2026ファイナル】超バウンティフェス",
+   "endsAt": "2027/01/22 13:59",
+   "updatedAt": "2027-01-01"
+  },
   {
    "file": "2026-12-16-anniv8-event-ticket.json",
    "bannerName": "8thアニバーサリーイベントチケットガチャ",
    "endsAt": null,
-   "updatedAt": "2026-12-16"
+   "updatedAt": "2027-01-01"
   },
   {
    "file": "2026-12-10-anniv-step2-king.json",
